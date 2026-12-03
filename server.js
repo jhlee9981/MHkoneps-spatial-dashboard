@@ -370,7 +370,7 @@ const server = http.createServer(async (req, res) => {
         primaryIp: localIps.length > 0 ? localIps[0].ip : 'localhost',
         dateRange: "2024-01-01 ~ 2026-11-24 (3개년 전체)",
         keyword: "공간정보 (3개년 전체)",
-        cloudUrl: "https://myunghwadev.onrender.com/"
+        cloudUrl: "https://mh-dev.onrender.com/"
       }));
       return;
     }
@@ -1022,7 +1022,7 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 2026 공간정보 사업 분석 웹 서버 가동`);
   console.log(`-------------------------------------------------------`);
   console.log(`💻 PC 브라우저 접속:     http://localhost:${PORT}`);
-  console.log(`🌐 클라우드 배포 주소:   https://myunghwadev.onrender.com/`);
+  console.log(`🌐 클라우드 배포 주소:   https://mh-dev.onrender.com/`);
   localIps.forEach(net => {
     console.log(`📱 모바일 기기 접속:    http://${net.ip}:${PORT}  (${net.name})`);
   });

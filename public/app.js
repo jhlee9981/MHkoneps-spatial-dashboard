@@ -1741,11 +1741,11 @@ async function resetDefaultDataset() {
   }
 }
 
-// 모바일 QR 모달 (배포 주소 https://myunghwadev.onrender.com/ 우선 반영)
+// 모바일 QR 모달 (배포 주소 https://mh-dev.onrender.com/ 우선 반영)
 function openQrModal() {
   const modal = document.getElementById('modal-qr');
   if (!modal) return;
-  const mobileUrl = 'https://myunghwadev.onrender.com/';
+  const mobileUrl = 'https://mh-dev.onrender.com/';
 
   document.getElementById('qr-url-text').innerText = mobileUrl;
   const qrImg = document.getElementById('qr-code-img');
