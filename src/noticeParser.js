@@ -477,11 +477,29 @@ function parseQualificationsFromText(fullText) {
   // 지역제한 문구 확인 (전산에 지역이 누락된 경우 보조 확인용)
   const regionRestrictedInDoc = /(?:주된\s*영업소의?\s*소재지|본사\s*소재지)[^.\n]{0,60}(?:두|있어야|소재한)/.test(compact);
 
+  // 기업규모 제한 문구 확인 (소기업·소상공인 / 중소기업 확인서 요건) - PDF 줄바꿈 분절 대응을 위해 공백 정규화
+  const flat = compact.replace(/\s+/g, ' ');
+  let enterpriseSizeLimit = null;
+  if (/소기업[^.]{0,60}소상공인|소기업\s*또는\s*소상공인|중소기업기본법[^.]{0,60}소기업/.test(flat)) {
+    enterpriseSizeLimit = {
+      type: 'small_enterprise',
+      label: '소기업·소상공인 제한',
+      detail: '소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)'
+    };
+  } else if (/중소기업자\s*간\s*경쟁|중소기업\s*확인서|중[·.\s]*소기업[·.\s]*소상공인\s*확인서|중소기업기본법[^.]{0,60}중소기업/.test(flat)) {
+    enterpriseSizeLimit = {
+      type: 'sme',
+      label: '중소기업 제한',
+      detail: '중소기업 확인서 요건 (자사 보유 충족)'
+    };
+  }
+
   return {
     licenses: foundLicenses,
     groups,
     directProducts,
     regionRestrictedInDoc,
+    enterpriseSizeLimit,
     excerpt: compact.slice(0, 600).trim()
   };
 }
@@ -500,7 +518,8 @@ function parseContentDispositionFilename(cd) {
 }
 
 /**
- * 단일 공고의 공식 공고문 첨부파일(.hwpx 우선, 없으면 .pdf, 없으면 .hwp)을 다운로드하여 입찰참가자격 원문 파싱
+ * 단일 공고의 첨부파일을 우선순위(1: 공고문 -> 2: 제안요청서/규격서 -> 3: 과업지시서)로 탐색해 입찰참가자격 원문 파싱
+ * - 1순위 공고문에서 업종이 추출되지 않으면 제안요청서·과업지시서까지 자동 폴백 탐색
  */
 async function parseBidNoticeQualifications(bid, { fetchBidAttachments, serviceKey }) {
   const cleanNo = (bid.bidNtceNo || '').split('-')[0];
@@ -512,56 +531,114 @@ async function parseBidNoticeQualifications(bid, { fetchBidAttachments, serviceK
     files = await fetchBidAttachments({ bidNtceNo: cleanNo, bidNtceOrd: '000', serviceKey });
   }
   if (!files || files.length === 0) {
-    return { parsed: false, sourceFile: null, licenses: [], groups: {}, directProducts: [] };
+    return { parsed: false, sourceFile: null, licenses: [], groups: {}, directProducts: [], enterpriseSizeLimit: null };
   }
 
-  // 공고문 파일 우선 선별 (과업지시서/특수조건보다 공고문 우선)
-  const noticeFiles = files.filter(f =>
-    ((f.docType || '').includes('공고') || (f.fileName || '').includes('공고')) &&
-    !/특수조건|일반조건|과업/.test(f.fileName || '')
-  );
-  const candidates = noticeFiles.length > 0 ? noticeFiles : files;
+  const extRank = (name = '') => {
+    if (/\.hwpx$/i.test(name)) return 0;
+    if (/\.pdf$/i.test(name)) return 1;
+    if (/\.hwp$/i.test(name)) return 2;
+    return 9;
+  };
+  const docRank = (f) => {
+    const dt = String(f.docType || '');
+    const fn = String(f.fileName || '');
+    if ((dt.includes('공고') || fn.includes('공고')) && !/특수조건|일반조건|과업/.test(fn)) return 0;
+    if (/제안\s*요청서|설계\s*지침서|규격서|RFP/i.test(fn + ' ' + dt)) return 1;
+    if (/과업\s*지시서|과업\s*내용서|과업/.test(fn + ' ' + dt)) return 2;
+    return 3;
+  };
 
-  // 1순위 .hwpx, 2순위 .pdf, 3순위 .hwp
-  const targetFile =
-    candidates.find(f => /\.hwpx$/i.test(f.fileName || '')) ||
-    candidates.find(f => /\.pdf$/i.test(f.fileName || '')) ||
-    candidates.find(f => /\.hwp$/i.test(f.fileName || ''));
+  // 지원 확장자(.hwpx/.pdf/.hwp)만 추리고 우선순위 정렬 + 동일 베이스 파일명 중복 제거(예: 공고문.pdf와 공고문.hwp)
+  const sorted = files
+    .filter(f => f && f.fileUrl && extRank(f.fileName || '') < 9)
+    .sort((a, b) => (docRank(a) - docRank(b)) || (extRank(a.fileName) - extRank(b.fileName)));
 
-  if (!targetFile || !targetFile.fileUrl) {
-    return { parsed: false, sourceFile: null, licenses: [], groups: {}, directProducts: [] };
+  const orderedTargets = [];
+  const seenBase = new Set();
+  for (const f of sorted) {
+    const base = String(f.fileName || '').replace(/\.(hwpx|pdf|hwp)$/i, '').trim().toLowerCase();
+    if (base && seenBase.has(base)) continue;
+    if (base) seenBase.add(base);
+    orderedTargets.push(f);
   }
 
-  try {
-    const res = await fetch(targetFile.fileUrl, {
-      headers: { 'User-Agent': 'Mozilla/5.0' },
-      signal: AbortSignal.timeout(12000)
-    });
-    if (!res.ok) {
-      return { parsed: false, sourceFile: targetFile.fileName, licenses: [], groups: {}, directProducts: [] };
-    }
-    const buf = Buffer.from(await res.arrayBuffer());
-    const text = await extractNoticeText(buf, targetFile.fileName);
-    if (!text || text.trim().length < 30) {
-      return { parsed: false, sourceFile: targetFile.fileName, licenses: [], groups: {}, directProducts: [] };
-    }
-
-    const result = parseQualificationsFromText(text);
-    if (!result) {
-      return { parsed: false, sourceFile: targetFile.fileName, licenses: [], groups: {}, directProducts: [] };
-    }
-
-    return {
-      parsed: true,
-      sourceFile: targetFile.fileName,
-      licenses: result.licenses,
-      groups: result.groups,
-      directProducts: result.directProducts,
-      regionRestrictedInDoc: result.regionRestrictedInDoc
-    };
-  } catch (err) {
-    return { parsed: false, sourceFile: targetFile.fileName, licenses: [], groups: {}, directProducts: [], error: err.message };
+  if (orderedTargets.length === 0) {
+    return { parsed: false, sourceFile: null, licenses: [], groups: {}, directProducts: [], enterpriseSizeLimit: null };
   }
+
+  const licMap = new Map();
+  const dpMap = new Map();
+  let mergedGroups = {};
+  let primarySourceFile = null;
+  let licenseSourceFile = null;
+  let anyRegionNote = false;
+  let enterpriseSizeLimit = null;
+  let parsedAny = false;
+
+  for (const f of orderedTargets.slice(0, 4)) {
+    try {
+      const res = await fetch(f.fileUrl, {
+        headers: { 'User-Agent': 'Mozilla/5.0' },
+        signal: AbortSignal.timeout(12000)
+      });
+      if (!res.ok) continue;
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length > 15 * 1024 * 1024) continue;
+
+      const text = await extractNoticeText(buf, f.fileName);
+      if (!text || text.trim().length < 30) continue;
+
+      const result = parseQualificationsFromText(text);
+      if (!result) continue;
+      parsedAny = true;
+      if (!primarySourceFile) primarySourceFile = f.fileName;
+
+      if (result.regionRestrictedInDoc) anyRegionNote = true;
+      if (result.enterpriseSizeLimit) {
+        // 소기업 제한이 더 구체적이므로 우선 유지
+        if (!enterpriseSizeLimit || result.enterpriseSizeLimit.type === 'small_enterprise') {
+          enterpriseSizeLimit = result.enterpriseSizeLimit;
+        }
+      }
+
+      (result.directProducts || []).forEach(d => {
+        if (!dpMap.has(d.code)) dpMap.set(d.code, d);
+      });
+
+      if (result.licenses && result.licenses.length > 0) {
+        if (!licenseSourceFile) licenseSourceFile = f.fileName;
+        result.licenses.forEach(l => {
+          if (!licMap.has(l.code)) licMap.set(l.code, l);
+        });
+        if (result.groups && Object.keys(result.groups).length > Object.keys(mergedGroups).length) {
+          mergedGroups = result.groups;
+        }
+      }
+
+      // 공고문(0순위) 또는 제안요청서(1순위)에서 업종을 찾았으면 불필요한 후속 다운로드 중단
+      if (licMap.size > 0) break;
+    } catch {
+      continue;
+    }
+  }
+
+  const licenses = Array.from(licMap.values());
+  const directProducts = Array.from(dpMap.values());
+
+  if (licenses.length > 0 && Object.keys(mergedGroups).length === 0) {
+    mergedGroups = { '1': [...licenses] };
+  }
+
+  return {
+    parsed: parsedAny,
+    sourceFile: licenseSourceFile || primarySourceFile || orderedTargets[0].fileName,
+    licenses,
+    groups: mergedGroups,
+    directProducts,
+    regionRestrictedInDoc: anyRegionNote,
+    enterpriseSizeLimit
+  };
 }
 
 /**
@@ -578,6 +655,7 @@ async function parsePreSpecDocumentQualifications(bid) {
   let mergedGroups = {};
   let matchedSourceFile = null;
   let anyRegionNote = false;
+  let enterpriseSizeLimit = null;
   let parsedAnyFile = false;
 
   for (const f of specFiles.slice(0, 3)) {
@@ -610,6 +688,11 @@ async function parsePreSpecDocumentQualifications(bid) {
       if (!result) continue;
 
       if (result.regionRestrictedInDoc) anyRegionNote = true;
+      if (result.enterpriseSizeLimit) {
+        if (!enterpriseSizeLimit || result.enterpriseSizeLimit.type === 'small_enterprise') {
+          enterpriseSizeLimit = result.enterpriseSizeLimit;
+        }
+      }
 
       const hasHits = (result.licenses && result.licenses.length > 0) || (result.directProducts && result.directProducts.length > 0);
       if (hasHits && !matchedSourceFile) {
@@ -657,7 +740,8 @@ async function parsePreSpecDocumentQualifications(bid) {
     licenses,
     groups: mergedGroups,
     directProducts,
-    regionRestrictedInDoc: anyRegionNote
+    regionRestrictedInDoc: anyRegionNote,
+    enterpriseSizeLimit
   };
 }
 

@@ -7,7 +7,9 @@
 const COMPANY_PROFILE = {
   headquartersSido: '경기도',
   headquartersSigungu: '고양시',
-  headquartersLabel: '경기도 고양시'
+  headquartersLabel: '경기도 고양시',
+  hasSmeCertificate: true,
+  smeCertLabel: '중소기업 확인서 보유'
 };
 
 const COMPANY_LICENSES = [
@@ -305,6 +307,7 @@ function evaluateCompanyEligibility(bid) {
     licenseSource,
     noticeSourceFile: bid?.noticeSourceFile || null,
     docDirectProducts,
+    docEnterpriseSizeLimit: bid?.docEnterpriseSizeLimit || null,
     regionStatus: regionEval.status,
     regionLabel: regionEval.label,
     companySido: COMPANY_PROFILE.headquartersSido,
@@ -345,6 +348,13 @@ function evaluateCompanyEligibility(bid) {
       dpNote = ' · 직생(세부품명) 공고서 확인';
     }
 
+    const sizeLimit = bid?.docEnterpriseSizeLimit || null;
+    const sizeNote = sizeLimit
+      ? (sizeLimit.type === 'sme'
+        ? ' · 중소기업 제한 (확인서 보유)'
+        : ' · 소기업·소상공인 제한 (중소기업 확인서 구분 확인)')
+      : '';
+
     if (regionEval.ok) {
       // 전국, 경기도 전역, 또는 경기도 고양시 본사 충족 -> 확실한 지원 가능!
       const rgnTag = regionEval.status === 'ok_sigungu'
@@ -355,7 +365,7 @@ function evaluateCompanyEligibility(bid) {
         status: 'eligible',
         ineligibleType: null,
         label: '지원 가능',
-        reason: `업종 ${totalReq}/${totalReq} 충족${subNote}${srcNote} + ${rgnTag}${dpNote}`
+        reason: `업종 ${totalReq}/${totalReq} 충족${subNote}${srcNote} + ${rgnTag}${dpNote}${sizeNote}`
       };
     }
 

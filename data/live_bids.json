@@ -888,18 +888,49 @@
     "prtcptPsblRgns": [],
     "regionLimitYn": "N",
     "regionLimitLabel": "제한없음",
-    "licenseLimits": [],
-    "licenseLimitGroups": {},
-    "licenseSource": "none",
+    "licenseLimits": [
+      {
+        "rawName": "학술.연구용역/1169",
+        "name": "학술.연구용역",
+        "shortName": "학술·연구용역",
+        "code": "1169",
+        "permitted": "",
+        "groups": [
+          "1"
+        ],
+        "source": "notice_doc"
+      }
+    ],
+    "licenseLimitGroups": {
+      "1": [
+        {
+          "rawName": "학술.연구용역/1169",
+          "name": "학술.연구용역",
+          "shortName": "학술·연구용역",
+          "code": "1169",
+          "permitted": "",
+          "groups": [
+            "1"
+          ],
+          "source": "notice_doc"
+        }
+      ]
+    },
+    "licenseSource": "notice_doc",
     "docQualificationChecked": true,
-    "noticeSourceFile": "입찰공고문_2026년 관광특구 평가를 위한 기초 데이터 분석 및 GIS 정보 구축.pdf",
+    "noticeSourceFile": "제안요청서_2026년 관광특구 평가를 위한 기초 데이터 분석 및 GIS 정보 구축.hwp",
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-03T04:45:49.545Z",
     "ntceKindNm": "등록공고",
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docEnterpriseSizeLimit": {
+      "type": "small_enterprise",
+      "label": "소기업·소상공인 제한",
+      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+    }
   },
   {
     "bidNtceNo": "R26BK01876197-000",
@@ -3178,7 +3209,12 @@
     "docQualificationChecked": true,
     "noticeSourceFile": "공고문.pdf",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-03T05:55:24.510Z"
+    "qualificationFetchedAt": "2026-12-03T05:55:24.510Z",
+    "docEnterpriseSizeLimit": {
+      "type": "small_enterprise",
+      "label": "소기업·소상공인 제한",
+      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+    }
   },
   {
     "bidNtceNo": "R26BK01867495-000",
@@ -12359,7 +12395,8 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "noticeSourceFile": "2.설계서(산척 명서 소규모공공하수처리시설 설치사업 GIS DB구축 용역).hwpx"
   },
   {
     "bidNtceNo": "R26BK01838165-000",
@@ -16082,7 +16119,12 @@
     "docQualificationChecked": true,
     "noticeSourceFile": "입찰공고서_(2026년도 다중군집 위성영상 구매 및 구독).hwpx",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-03T05:55:25.095Z"
+    "qualificationFetchedAt": "2026-12-03T05:55:25.095Z",
+    "docEnterpriseSizeLimit": {
+      "type": "small_enterprise",
+      "label": "소기업·소상공인 제한",
+      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+    }
   },
   {
     "bidNtceNo": "R26BK01821234-000",
@@ -19726,7 +19768,12 @@
     "isPreSpec": false,
     "ntceKindNm": "등록공고",
     "chgNtceRsn": "",
-    "isCancelled": false
+    "isCancelled": false,
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업 확인서 요건 (자사 보유 충족)"
+    }
   },
   {
     "bidNtceNo": "R26BK01809913-000",
@@ -19788,7 +19835,8 @@
     "isPreSpec": false,
     "ntceKindNm": "등록공고",
     "chgNtceRsn": "",
-    "isCancelled": false
+    "isCancelled": false,
+    "noticeSourceFile": "붙임2) 과업지시서_영동 GIS DB 구축.hwp"
   },
   {
     "bidNtceNo": "R26BK01809856-000",

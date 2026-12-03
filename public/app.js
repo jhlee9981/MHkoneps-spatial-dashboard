@@ -497,6 +497,14 @@ function renderLiveQualificationBox(p, isMobile = false) {
   } else if (p.prdctClsfcLmtYn === 'Y') {
     extraTags.push(`<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#e6fcf5] text-[#087f5b] border border-[#96f2d7] whitespace-nowrap">품명(직생): 공고서참조</span>`);
   }
+  const sizeLimit = (ev && ev.docEnterpriseSizeLimit) || p.docEnterpriseSizeLimit || null;
+  if (sizeLimit) {
+    if (sizeLimit.type === 'sme') {
+      extraTags.push(`<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#e6f6f1] text-[#00835f] border border-[#96e3cb] whitespace-nowrap" title="${sizeLimit.detail || '중소기업 확인서 보유'}">중소기업 제한 ✓</span>`);
+    } else {
+      extraTags.push(`<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#fff9db] text-[#b76e00] border border-[#ffe066] whitespace-nowrap" title="${sizeLimit.detail || '소기업·소상공인 제한 공고'}">소기업·소상공인 제한 (확인서 확인)</span>`);
+    }
+  }
 
   if (isMobile) {
     return `
@@ -681,6 +689,12 @@ function renderDetailQualificationTable(p) {
     const dpHint = ev.needsDirectProdCheck
       ? '<div class="mt-1 text-[11px] text-[#087f5b]">· 세부품명(직생) 제한 공고입니다. 당사 보유 직생(8115169901 공간정보DB구축, 8111159901 정보시스템개발)과 첨부 공고문 대조를 권장합니다.</div>'
       : '';
+    const sizeLimit = ev.docEnterpriseSizeLimit || p.docEnterpriseSizeLimit || null;
+    const sizeHint = sizeLimit
+      ? (sizeLimit.type === 'sme'
+        ? '<div class="mt-1 text-[11px] text-[#00835f]">· 중소기업 확인서 요건 공고입니다. (자사 중소기업 확인서 보유)</div>'
+        : '<div class="mt-1 text-[11px] text-[#b76e00]">· 공고문 원문상 <strong>소기업·소상공인(또는 벤처·창업기업)</strong> 제한 공고입니다. 자사 중·소기업·소상공인 확인서의 기업구분(소기업 해당 여부)을 확인해 주세요.</div>')
+      : '';
 
     eligBannerHtml = `
       <div class="w-full mb-2.5 p-3 rounded border ${bannerStyle} text-xs">
@@ -689,12 +703,13 @@ function renderDetailQualificationTable(p) {
             <span class="font-bold">자사 업등록 코드 대조 판정:</span>
             ${getEligibilityBadgeHtml(ev)}
           </div>
-          <span class="text-[10px] opacity-80">경기도 고양시 본사 · 업등록_및_코드_261125.xlsx 기준</span>
+          <span class="text-[10px] opacity-80">경기도 고양시 본사 · 중소기업 확인서 · 업등록_및_코드_261125.xlsx 기준</span>
         </div>
         <div class="mt-1 text-[11px] font-medium">${ev.reason}</div>
         ${matchedHtml}
         ${missingHtml}
         ${dpHint}
+        ${sizeHint}
       </div>
     `;
   }
