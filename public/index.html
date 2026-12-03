@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1543a3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>MYUNGHWA - 나라장터 발주 및 계약 자료 검토</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- SheetJS (xlsx) for Excel Export/Import -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Google Fonts: Pretendard -->
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- KRDS & Custom Styles -->
+  <link rel="stylesheet" href="/style.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            gov: {
+              primary: '#1543a3',
+              navy: '#071952',
+              blue: '#1d58cc',
+              light: '#f8f9fa',
+              border: '#dcdfe3',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-[#f8f9fa] text-[#191f28] antialiased font-sans flex flex-col min-h-screen pb-16 md:pb-0">
+
+
+  <!-- 주 네비게이션 헤더 (data.go.kr 스타일: 순백색 배경, 네이비 엠블럼, 텍스트 탭) -->
+  <header class="gov-header sticky top-0 z-30 bg-white shadow-xs border-b border-[#dcdfe3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- 로고 및 서비스 타이틀 (공공기관 표준 스타일) -->
+      <div class="flex items-center space-x-3.5">
+        <div
+          class="w-9 h-9 bg-[#1543a3] rounded flex flex-col items-center justify-center text-white shadow-xs shrink-0">
+          <span class="text-[10px] font-bold leading-tight tracking-tight">공간</span>
+          <span class="text-[10px] font-black leading-tight tracking-wider">정보</span>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-base sm:text-lg font-extrabold text-[#071952] tracking-tight whitespace-nowrap">조달발주사업 검토
+            </h1>
+          </div>
+          <p class="text-[11px] text-[#6c757d] hidden sm:block">조달청 나라장터 2024~2026년 3개년 계약 실적 및 입찰 자료</p>
+        </div>
+      </div>
+
+      <!-- 데스크톱 텍스트 탭 메뉴 (아이콘 없는 순수 공공 표준 네비게이션) -->
+      <nav class="hidden md:flex items-center space-x-1">
+        <button onclick="switchTab('projects')" id="desktop-tab-projects"
+          class="nav-tab active px-3.5 py-2 text-sm font-semibold transition-colors">
+          <span>사업 목록</span>
+          <span id="badge-total-count"
+            class="ml-1 px-1.5 py-0.2 text-[10px] bg-[#eef4ff] text-[#1543a3] font-bold border border-[#cfdfff] rounded">--</span>
+        </button>
+        <button onclick="switchTab('recurring')" id="desktop-tab-recurring"
+          class="nav-tab px-3.5 py-2 text-sm font-medium transition-colors">
+          <span>3개년 계속사업</span>
+        </button>
+        <button onclick="switchTab('data')" id="desktop-tab-data"
+          class="nav-tab px-3.5 py-2 text-sm font-medium transition-colors">
+          <span>데이터 연동</span>
+        </button>
+      </nav>
+
+      <!-- 우측 빠른 도구 (단정한 테두리 버튼) -->
+      <div class="flex items-center space-x-2">
+        <button onclick="openQrModal()"
+          class="px-3 py-1.5 text-xs font-semibold bg-white hover:bg-[#f8f9fa] text-[#333d4b] border border-[#ced4da] rounded transition-colors"
+          title="모바일 기기에서 바로 접속하기 위한 안내">
+          모바일 접속 안내
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨텐츠 영역 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 space-y-5">
+
+    <!-- TAB 1: 사업 목록 탐색기 (PROJECTS LIST & BIDS) -->
+    <section id="tab-projects" class="tab-content space-y-4 active">
+      <!-- 데이터셋 조회 모드 전환 바 (모바일 가로 스크롤 없는 3분할 꽉 찬 세그먼트) -->
+      <div
+        class="gov-card p-3 sm:p-3.5 bg-white border border-[#dcdfe3] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center flex-wrap gap-x-2 gap-y-0.5">
+          <span class="text-xs font-bold text-[#071952] shrink-0">데이터 조회 모드:</span>
+          <span class="text-xs text-[#6c757d] break-keep">조달청 OpenAPI 실시간 연계 (공간정보 · 도로대장 · GIS · 지하시설물 · 항공사진 · 위성영상)</span>
+        </div>
+
+        <!-- 4단 전환 세그먼트 버튼 (접수중 / 마감 / 계약완료 / 전체 통합) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 w-full sm:w-auto bg-[#f1f3f5] p-1 rounded border border-[#ced4da]">
+          <button id="btn-project-mode-live" onclick="setProjectViewSource('live')"
+            class="py-2 px-1 sm:px-3 rounded text-[11px] sm:text-xs font-bold transition-all shadow-xs bg-[#1543a3] text-white text-center whitespace-nowrap">
+            접수중 (<span id="badge-live-count">0</span>)
+          </button>
+          <button id="btn-project-mode-closed" onclick="setProjectViewSource('closed')"
+            class="py-2 px-1 sm:px-3 rounded text-[11px] sm:text-xs font-medium text-[#495057] hover:text-[#212529] transition-all text-center whitespace-nowrap">
+            마감 (<span id="badge-closed-count">0</span>)
+          </button>
+          <button id="btn-project-mode-past" onclick="setProjectViewSource('past')"
+            class="py-2 px-1 sm:px-3 rounded text-[11px] sm:text-xs font-medium text-[#495057] hover:text-[#212529] transition-all text-center whitespace-nowrap">
+            계약완료 (<span id="badge-past-count">419</span>)
+          </button>
+          <button id="btn-project-mode-all" onclick="setProjectViewSource('all')"
+            class="py-2 px-1 sm:px-3 rounded text-[11px] sm:text-xs font-medium text-[#495057] hover:text-[#212529] transition-all text-center whitespace-nowrap">
+            전체 통합 (<span id="badge-all-combined-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- 실시간 공고 요약 대시보드 스트립 -->
+      <div id="live-bids-summary-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-3 bg-white p-3.5 sm:p-4 gov-card">
+        <div class="p-3 bg-[#f8f9fa] rounded border border-[#dee2e6]">
+          <span id="strip-live-title" class="text-[11px] font-semibold text-[#495057] block mb-0.5">현재 접수중 공고</span>
+          <div class="flex items-baseline space-x-1">
+            <span id="strip-live-count" class="text-xl sm:text-2xl font-black text-[#1543a3]">12</span>
+            <span class="text-xs text-[#1543a3] font-bold">건</span>
+          </div>
+          <span class="text-[10px] text-[#6c757d]">공간정보 · 도로대장 · GIS · 지하시설물 · 항공사진 · 위성영상</span>
+        </div>
+        <div class="p-3 bg-[#f8f9fa] rounded border border-[#dee2e6]">
+          <span class="text-[11px] font-semibold text-[#495057] block mb-0.5">합산 배정예산</span>
+          <div class="flex items-baseline space-x-1">
+            <span id="strip-live-budget" class="text-xl sm:text-2xl font-black text-[#00835f]">24.3</span>
+            <span class="text-xs text-[#00835f] font-bold">억 원</span>
+          </div>
+          <span id="strip-live-avg-label" class="text-[10px] text-[#6c757d]">평균 2.0억 / 공고</span>
+        </div>
+        <div class="p-3 bg-[#f8f9fa] rounded border border-[#dee2e6]">
+          <span id="strip-live-dday3-label" class="text-[11px] font-semibold text-[#d9383a] block mb-0.5">3일 이내 마감 임박</span>
+          <div class="flex items-baseline space-x-1">
+            <span id="strip-live-dday3" class="text-xl sm:text-2xl font-black text-[#d9383a]">4</span>
+            <span class="text-xs text-[#d9383a] font-bold">건</span>
+          </div>
+          <span id="strip-live-dday3-sub" class="text-[10px] text-[#8b95a1]">제안서 제출 서둘러야 할 공고</span>
+        </div>
+        <div class="p-3 bg-[#f8f9fa] rounded border border-[#dee2e6] flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold text-[#495057] block mb-0.5">소액 수의계약 대상 (5천만 이하)</span>
+            <div class="flex items-baseline space-x-1">
+              <span id="strip-live-small" class="text-xl sm:text-2xl font-black text-[#212529]">5</span>
+              <span class="text-xs text-[#6c757d] font-bold">건</span>
+            </div>
+          </div>
+          <button id="btn-refresh-live-now" onclick="refreshLiveBidsNow()"
+            class="mt-1.5 px-2.5 py-1 text-[11px] font-semibold bg-[#1543a3] hover:bg-[#0f3282] text-white rounded transition-colors flex items-center justify-center">
+            실시간 즉시 갱신
+          </button>
+        </div>
+      </div>
+
+      <!-- 자사 기준 대조: 핵심 2단 토글만 컴팩트 노출 (세부구분·보유코드는 상세 검색 서랍에 통합) -->
+      <div id="live-eligibility-bar" class="gov-card p-3 sm:p-3.5 bg-white border border-[#cfdfff]">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center justify-between sm:justify-start gap-2">
+            <span class="text-xs font-bold text-[#071952]">자사 기준 대조</span>
+            <span
+              class="text-[11px] font-semibold text-[#1543a3] bg-[#eef4ff] border border-[#cfdfff] px-2 py-0.5 rounded">경기도
+              고양시 본사 · 업등록 12종</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1 w-full sm:w-auto bg-[#f1f3f5] p-1 rounded border border-[#ced4da]">
+            <button id="btn-elig-main-all" onclick="selectTopLiveMode('all')"
+              class="px-2 sm:px-3 py-1.5 rounded text-[11px] sm:text-xs font-bold bg-[#1543a3] text-white transition-all whitespace-nowrap text-center">
+              전체 (<span id="badge-elig-all">0</span>)
+            </button>
+            <button id="btn-elig-main-eligible" onclick="selectTopLiveMode('eligible')"
+              class="px-2 sm:px-3 py-1.5 rounded text-[11px] sm:text-xs font-semibold text-[#00835f] hover:bg-white transition-all whitespace-nowrap text-center">
+              지원가능 (<span id="badge-elig-eligible">0</span>)
+            </button>
+            <button id="btn-elig-main-prespec" onclick="selectTopLiveMode('prespec')"
+              class="px-2 sm:px-3 py-1.5 rounded text-[11px] sm:text-xs font-semibold text-[#d9480f] hover:bg-white transition-all whitespace-nowrap text-center">
+              사전규격 (<span id="badge-elig-prespec">0</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 검색 및 인라인 접이식 상세 검색 서랍 -->
+      <div class="gov-card p-3 sm:p-4 space-y-2.5">
+        <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1">
+            <input type="text" id="input-search" placeholder="공고명, 수요기관, 지역, 업종코드 검색 (예: 공간정보, GIS, 1468)..."
+              class="w-full pl-3 pr-8 py-2 text-sm bg-white border border-[#ced4da] rounded focus:outline-none focus:border-[#1543a3] transition-colors">
+            <button id="btn-clear-search" onclick="clearSearch()"
+              class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-[#adb5bd] hover:text-[#495057] hidden">
+              ✕
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap sm:flex-nowrap">
+            <select id="select-sort" onchange="applyFilters()"
+              class="flex-1 sm:flex-none text-xs sm:text-sm bg-white border border-[#ced4da] rounded px-2.5 py-2 focus:outline-none focus:border-[#1543a3] text-[#495057] font-medium">
+              <option value="date_desc">공고일 최신순</option>
+              <option value="date_asc">공고일 과거순</option>
+              <option value="budget_desc">예산 높은순</option>
+              <option value="budget_asc">예산 낮은순</option>
+            </select>
+
+            <button type="button" id="btn-toggle-advanced-search" onclick="toggleAdvancedSearchDrawer()"
+              class="px-3 py-2 text-xs sm:text-sm bg-[#eef4ff] hover:bg-[#dfeaff] text-[#1543a3] border border-[#cfdfff] font-bold rounded transition-colors flex items-center space-x-1.5 shrink-0">
+              <span>상세 검색</span>
+              <span id="badge-adv-filter-count"
+                class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#1543a3] text-white">0</span>
+              <svg id="icon-adv-search-chevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div class="hidden sm:flex border border-[#ced4da] rounded overflow-hidden p-0.5 bg-[#f8f9fa]">
+              <button id="btn-view-card" onclick="setViewMode('card')"
+                class="px-2.5 py-1.5 rounded text-xs text-[#6c757d] hover:text-[#212529] transition-colors"
+                title="카드 뷰">
+                카드
+              </button>
+              <button id="btn-view-table" onclick="setViewMode('table')"
+                class="px-2.5 py-1.5 rounded text-xs text-[#1543a3] font-bold active bg-white shadow-xs border border-[#dee2e6]"
+                title="테이블 뷰">
+                목록
+              </button>
+            </div>
+
+            <button onclick="exportToExcel()"
+              class="px-2.5 sm:px-3 py-2 text-xs sm:text-sm bg-[#ffffff] hover:bg-[#f8f9fa] text-[#1543a3] border border-[#1543a3] font-semibold rounded transition-colors shrink-0"
+              title="현재 조회된 목록을 엑셀로 다운로드">
+              <span>엑셀</span><span class="hidden sm:inline"> 다운로드</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 적용된 상세 조건 요약 한 줄 (필터 적용 시 노출) -->
+        <div id="active-filters-summary-bar"
+          class="hidden pt-2 border-t border-[#eef1f4] flex items-center justify-between gap-2 text-[11px]">
+          <div id="active-filters-tags" class="flex items-center flex-wrap gap-1 flex-1 min-w-0"></div>
+          <button type="button" onclick="resetAllAdvancedFilters()"
+            class="shrink-0 px-2 py-0.5 text-[11px] font-semibold text-[#495057] bg-[#f1f3f5] hover:bg-[#e9ecef] border border-[#dee2e6] rounded">
+            초기화
+          </button>
+        </div>
+
+        <!-- 인라인 접이식 상세 검색 서랍 본문 (모바일 기본 접힘, PC 기본 펼침) -->
+        <div id="advanced-search-drawer" class="hidden sm:block space-y-2.5 pt-2.5 border-t border-[#e5e8eb]">
+          <!-- 자사 기준 세부구분 & 보유 업등록 코드 (접수중 모드 전용) -->
+          <div id="live-elig-detail-block" class="p-2.5 bg-[#f8faff] border border-[#dce6fb] rounded space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-bold text-[#071952]">자사 지원가능 세부구분</span>
+              <button type="button" onclick="toggleCompanyLicenseDrawer()"
+                class="px-2 py-1 text-[11px] font-semibold text-[#1543a3] bg-white hover:bg-[#eef4ff] border border-[#cfdfff] rounded transition-colors whitespace-nowrap">
+                <span id="btn-company-lic-drawer-text">자사 보유 업등록 코드 보기 (12종 · 직생 2종)</span>
+              </button>
+            </div>
+            <div class="flex items-center space-x-1.5 overflow-x-auto pb-0.5 text-xs no-scrollbar">
+              <button onclick="setLiveEligibilityFilter('all')" data-elig-mode="all"
+                class="elig-chip active shrink-0 px-2.5 py-1 rounded text-[11px] font-semibold border border-[#1543a3] bg-[#eef4ff] text-[#1543a3]">전체
+                (<span id="badge-elig-chip-all">0</span>)</button>
+              <button onclick="setLiveEligibilityFilter('eligible')" data-elig-mode="eligible"
+                class="elig-chip shrink-0 px-2.5 py-1 rounded text-[11px] border border-[#b2e7d7] bg-[#e6f6f1] text-[#00835f] font-semibold">지원
+                가능 (<span id="badge-elig-chip-eligible">0</span>)</button>
+              <button onclick="setLiveEligibilityFilter('eligible_nationwide')" data-elig-mode="eligible_nationwide"
+                class="elig-chip shrink-0 px-2.5 py-1 rounded text-[11px] border border-[#dee2e6] bg-white text-[#495057]">지원
+                가능 · 전국 (<span id="badge-elig-chip-eligible-nat">0</span>)</button>
+              <button onclick="setLiveEligibilityFilter('eligible_gyeonggi')" data-elig-mode="eligible_gyeonggi"
+                class="elig-chip shrink-0 px-2.5 py-1 rounded text-[11px] border border-[#dee2e6] bg-white text-[#495057]">지원
+                가능 · 경기도 (<span id="badge-elig-chip-eligible-gg">0</span>)</button>
+              <button onclick="setLiveEligibilityFilter('partial_joint')" data-elig-mode="partial_joint"
+                class="elig-chip shrink-0 px-2.5 py-1 rounded text-[11px] border border-[#dee2e6] bg-white text-[#495057]">공동수급
+                검토 (<span id="badge-elig-chip-partial">0</span>)</button>
+              <button onclick="setLiveEligibilityFilter('check_doc')" data-elig-mode="check_doc"
+                class="elig-chip shrink-0 px-2.5 py-1 rounded text-[11px] border border-[#dee2e6] bg-white text-[#495057]">공고서·시군
+                확인 (<span id="badge-elig-chip-checkdoc">0</span>)</button>
+              <button onclick="setLiveEligibilityFilter('ineligible')" data-elig-mode="ineligible"
+                class="elig-chip shrink-0 px-2.5 py-1 rounded text-[11px] border border-[#dee2e6] bg-white text-[#495057]">지원
+                불가 (<span id="badge-elig-chip-ineligible">0</span>)</button>
+            </div>
+            <!-- 자사 보유 업등록 코드 접이식 패널 -->
+            <div id="company-license-drawer" class="hidden pt-2 border-t border-[#dce6fb] text-[11px] space-y-2">
+              <div class="text-[#6c757d]">기준: <strong class="text-[#1543a3]">자사 본사 [경기도 고양시]</strong> + <strong
+                  class="text-[#212529]">업등록_및_코드_261125.xlsx</strong> (조달청 공식 지역제한·면허제한 AND/OR 및 허용업종 대체 규정을 자동 대조합니다)
+              </div>
+              <div id="company-license-drawer-body" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+            </div>
+          </div>
+
+          <!-- 실시간 검색 키워드 필터 칩 -->
+          <div id="live-keyword-filters"
+            class="flex items-center space-x-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+            <span class="text-[#071952] font-bold shrink-0 px-1 py-0.5">검색키워드:</span>
+            <button onclick="setLiveKeywordFilter('all')"
+              class="live-kw-chip active shrink-0 px-2.5 py-1 rounded text-xs font-semibold border border-[#1543a3] bg-[#eef4ff] text-[#1543a3]"
+              data-live-kw="all">전체 (<span id="badge-live-kw-all">0</span>)</button>
+            <button onclick="setLiveKeywordFilter('공간정보')"
+              class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-kw="공간정보">공간정보 (<span id="badge-live-kw-공간정보">0</span>)</button>
+            <button onclick="setLiveKeywordFilter('도로대장')"
+              class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-kw="도로대장">도로대장 (<span id="badge-live-kw-도로대장">0</span>)</button>
+            <button onclick="setLiveKeywordFilter('GIS')"
+              class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-kw="GIS">GIS (<span id="badge-live-kw-GIS">0</span>)</button>
+            <button onclick="setLiveKeywordFilter('지하시설물')"
+              class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-kw="지하시설물">지하시설물 (<span id="badge-live-kw-지하시설물">0</span>)</button>
+            <button onclick="setLiveKeywordFilter('항공사진')"
+              class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-kw="항공사진">항공사진 (<span id="badge-live-kw-항공사진">0</span>)</button>
+            <button onclick="setLiveKeywordFilter('위성영상')"
+              class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-kw="위성영상">위성영상 (<span id="badge-live-kw-위성영상">0</span>)</button>
+          </div>
+
+          <!-- 실시간 지역제한 필터 칩 -->
+          <div id="live-region-filters" class="flex items-center space-x-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+            <span class="text-[#071952] font-bold shrink-0 px-1 py-0.5">지역제한:</span>
+            <button onclick="setLiveRegionFilter('all')"
+              class="live-rgn-chip active shrink-0 px-2.5 py-1 rounded text-xs font-semibold border border-[#1543a3] bg-[#eef4ff] text-[#1543a3]"
+              data-live-rgn="all">전체 (<span id="badge-live-rgn-all">0</span>)</button>
+            <button onclick="setLiveRegionFilter('nationwide')"
+              class="live-rgn-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-rgn="nationwide">전국·제한없음 (<span id="badge-live-rgn-nationwide">0</span>)</button>
+            <button onclick="setLiveRegionFilter('restricted')"
+              class="live-rgn-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-rgn="restricted">지역제한 (<span id="badge-live-rgn-restricted">0</span>)</button>
+            <select id="select-live-region" onchange="setLiveRegionSelect(this.value)"
+              class="shrink-0 text-xs bg-white border border-[#ced4da] rounded px-2 py-1 text-[#495057] focus:outline-none focus:border-[#1543a3]">
+              <option value="all">시·도 지역 선택 (전체)</option>
+            </select>
+          </div>
+
+          <!-- 실시간 전용 빠른 칩 필터 -->
+          <div id="live-quick-filters" class="flex items-center space-x-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+            <span class="text-[#071952] font-bold shrink-0 px-1 py-0.5">빠른필터:</span>
+            <button onclick="setLiveQuickFilter('all')"
+              class="live-chip active shrink-0 px-2.5 py-1 rounded text-xs font-semibold" data-live-filter="all">전체 실시간
+              (<span id="badge-live-pill-all">12</span>)</button>
+            <button onclick="setLiveQuickFilter('dday3')" class="live-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-live-filter="dday3">마감임박 D-3 (<span id="badge-live-pill-dday3">4</span>)</button>
+            <button onclick="setLiveQuickFilter('small')" class="live-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-live-filter="small">소액 수의시담 (<span id="badge-live-pill-small">5</span>)</button>
+            <button onclick="setLiveQuickFilter('single_corp')" class="live-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-live-filter="single_corp">중소기업 단독(1~3억) (<span id="badge-live-pill-single">4</span>)</button>
+            <button onclick="setLiveQuickFilter('matched')" class="live-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-live-filter="matched">전년도 실적 연계 매칭 (<span id="badge-live-pill-matched">5</span>)</button>
+          </div>
+
+          <!-- 계약실적 연도별 빠른 칩 필터 (접수중 모드에서는 자동 숨김) -->
+          <div id="project-year-filters"
+            class="hidden flex items-center space-x-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+            <span class="text-[#071952] font-bold shrink-0 px-1 py-0.5">발주연도:</span>
+            <button onclick="filterProjectYear('all')"
+              class="filter-year-chip active shrink-0 px-2.5 py-1 rounded text-xs font-semibold" data-year="all">3개년 전체
+              (<span id="badge-year-all-count">419</span>)</button>
+            <button onclick="filterProjectYear('2026')" class="filter-year-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-year="2026">2026년 (<span id="badge-year-2026-count">109</span>)</button>
+            <button onclick="filterProjectYear('2025')" class="filter-year-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-year="2025">2025년 (<span id="badge-year-2025-count">156</span>)</button>
+            <button onclick="filterProjectYear('2024')" class="filter-year-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-year="2024">2024년 (<span id="badge-year-2024-count">154</span>)</button>
+          </div>
+
+          <div class="flex items-center space-x-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+            <span class="text-[#071952] font-bold shrink-0 px-1 py-0.5">예산구간:</span>
+            <button onclick="filterBudgetRange('전체')"
+              class="filter-budget-chip active shrink-0 px-2.5 py-1 rounded text-xs font-semibold"
+              data-budget="전체">전체</button>
+            <button onclick="filterBudgetRange('5천만 미만')"
+              class="filter-budget-chip shrink-0 px-2.5 py-1 rounded text-xs" data-budget="5천만 미만">5천만 미만</button>
+            <button onclick="filterBudgetRange('5천만 ~ 1억')"
+              class="filter-budget-chip shrink-0 px-2.5 py-1 rounded text-xs" data-budget="5천만 ~ 1억">5천만 ~ 1억</button>
+            <button onclick="filterBudgetRange('1억 ~ 3억')"
+              class="filter-budget-chip shrink-0 px-2.5 py-1 rounded text-xs" data-budget="1억 ~ 3억">1억 ~ 3억</button>
+            <button onclick="filterBudgetRange('3억 ~ 5억')"
+              class="filter-budget-chip shrink-0 px-2.5 py-1 rounded text-xs" data-budget="3억 ~ 5억">3억 ~ 5억</button>
+            <button onclick="filterBudgetRange('5억 이상')" class="filter-budget-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-budget="5억 이상">5억 이상</button>
+          </div>
+
+          <!-- 공고단계 (본공고 vs 사전규격) & 계약방식 빠른 필터 -->
+          <div class="flex items-center space-x-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+            <span class="text-[#071952] font-bold shrink-0 px-1 py-0.5">공고단계:</span>
+            <button onclick="filterStage('전체')"
+              class="filter-stage-chip active shrink-0 px-2.5 py-1 rounded text-xs font-semibold" data-stage="전체">
+              전체 (<span id="badge-stage-all">0</span>)
+            </button>
+            <button onclick="filterStage('본공고')" class="filter-stage-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-stage="본공고">
+              본공고 (<span id="badge-stage-main">0</span>)
+            </button>
+            <button onclick="filterStage('재공고')" class="filter-stage-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-stage="재공고">
+              재공고 (<span id="badge-stage-renotice">0</span>)
+            </button>
+            <button onclick="filterStage('사전규격')" class="filter-stage-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-stage="사전규격">
+              사전규격 (<span id="badge-stage-prespec">0</span>)
+            </button>
+
+            <span class="text-[#dee2e6] shrink-0">|</span>
+
+            <span class="text-[#071952] font-bold shrink-0 px-1 py-0.5">계약방법:</span>
+            <button onclick="filterContractMethod('전체')"
+              class="filter-contract-chip active shrink-0 px-2.5 py-1 rounded text-xs font-semibold" data-contract="전체">
+              전체
+            </button>
+            <button onclick="filterContractMethod('제한경쟁')"
+              class="filter-contract-chip shrink-0 px-2.5 py-1 rounded text-xs" data-contract="제한경쟁">
+              제한경쟁 (업종·직생 요건)
+            </button>
+            <button onclick="filterContractMethod('수의계약')"
+              class="filter-contract-chip shrink-0 px-2.5 py-1 rounded text-xs" data-contract="수의계약">
+              수의계약
+            </button>
+            <button onclick="filterContractMethod('일반/협상')"
+              class="filter-contract-chip shrink-0 px-2.5 py-1 rounded text-xs" data-contract="일반/협상">
+              일반/협상
+            </button>
+          </div>
+
+          <div class="flex items-center space-x-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+            <span class="text-[#6c757d] font-medium shrink-0 px-1 py-0.5">사업분류:</span>
+            <button onclick="filterCategory('전체')" class="filter-chip active shrink-0 px-2.5 py-1 rounded text-xs"
+              data-cat="전체">전체</button>
+            <button onclick="filterCategory('유지보수/운영')" class="filter-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-cat="유지보수/운영">유지보수/운영</button>
+            <button onclick="filterCategory('시스템/SW구축')" class="filter-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-cat="시스템/SW구축">시스템/SW구축</button>
+            <button onclick="filterCategory('DB/데이터구축')" class="filter-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-cat="DB/데이터구축">DB/데이터구축</button>
+            <button onclick="filterCategory('디지털트윈/융합')" class="filter-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-cat="디지털트윈/융합">디지털트윈/융합</button>
+            <button onclick="filterCategory('기획/연구/ISP')" class="filter-chip shrink-0 px-2.5 py-1 rounded text-xs"
+              data-cat="기획/연구/ISP">기획/연구/ISP</button>
+
+            <span class="text-[#dee2e6] shrink-0">|</span>
+            <button onclick="toggleBookmarkOnly()" id="btn-filter-bookmark"
+              class="shrink-0 px-2.5 py-1 rounded border border-[#ced4da] text-[#495057] bg-white hover:bg-[#f8f9fa] text-xs font-medium">
+              관심 등록 사업만
+            </button>
+          </div>
+
+          <!-- 서랍 하단 액션 바 (초기화 + 서랍 접기) -->
+          <div class="pt-2 border-t border-[#eef1f4] flex items-center justify-between gap-2">
+            <button type="button" onclick="resetAllAdvancedFilters()"
+              class="px-3 py-1.5 text-xs font-semibold text-[#495057] bg-[#f1f3f5] hover:bg-[#e9ecef] border border-[#dee2e6] rounded transition-colors">
+              필터 초기화
+            </button>
+            <button type="button" onclick="toggleAdvancedSearchDrawer(false)"
+              class="px-3.5 py-1.5 text-xs font-bold text-white bg-[#1543a3] hover:bg-[#0f3282] rounded transition-colors">
+              상세 검색 접기 (<span id="badge-adv-drawer-result">0</span>건 보기)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between text-xs sm:text-sm text-[#6c757d] px-1 gap-1">
+        <div class="flex items-center flex-wrap gap-1">
+          <span>검색 결과: <strong id="search-filtered-count" class="text-[#1543a3] font-bold">--</strong> 건</span>
+          <span class="text-[#ced4da] mx-1">|</span>
+          <span>합산 예산: <strong id="search-filtered-budget" class="text-[#00835f] font-bold">--</strong></span>
+        </div>
+        <div class="text-[#8b95a1] text-[11px] sm:text-xs break-keep">
+          항목 클릭 시 상세 과업 내용과 나라장터 공고문을 확인하실 수 있습니다.
+        </div>
+      </div>
+
+      <div id="projects-container">
+        <!-- 공공데이터포털 표준 테이블 레이아웃 (상단 2px 네이비 강조선) -->
+        <div id="table-view-container" class="gov-card overflow-hidden">
+          <div class="overflow-x-auto no-scrollbar">
+            <table class="krds-table min-w-[850px] text-left text-sm">
+              <thead>
+                <tr>
+                  <th scope="col" class="py-3 px-3 w-12 text-center whitespace-nowrap">관심</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">공고번호 / 게시일</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">입찰공고명</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">수요기관 (지자체)</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">계약·낙찰방법 / 분류</th>
+                  <th scope="col" class="py-3 px-4 text-right whitespace-nowrap">배정예산</th>
+                  <th scope="col" class="py-3 px-4 text-center whitespace-nowrap">진행상태</th>
+                </tr>
+              </thead>
+              <tbody id="projects-table-body" class="bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="card-view-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 hidden"></div>
+
+        <div id="empty-state" class="hidden gov-card p-12 text-center">
+          <h3 class="text-base font-bold text-[#212529] mb-1">조건에 맞는 공고가 없습니다</h3>
+          <p class="text-xs text-[#6c757d] mb-4">예산 구간이나 필터를 초기화해 보세요.</p>
+          <button onclick="resetAllFilters()" class="px-4 py-2 text-xs font-semibold bg-[#1543a3] text-white rounded">
+            필터 초기화
+          </button>
+        </div>
+      </div>
+
+      <div id="pagination-controls" class="flex items-center justify-between gov-card px-4 py-3">
+        <button id="btn-prev-page" onclick="changePage(-1)"
+          class="px-3 py-1.5 text-xs font-medium text-[#495057] bg-white hover:bg-[#f8f9fa] rounded border border-[#ced4da] transition-colors disabled:opacity-40">이전</button>
+        <span id="page-indicator" class="text-xs text-[#6c757d] font-semibold">1 / 1 페이지</span>
+        <button id="btn-next-page" onclick="changePage(1)"
+          class="px-3 py-1.5 text-xs font-medium text-[#495057] bg-white hover:bg-[#f8f9fa] rounded border border-[#ced4da] transition-colors disabled:opacity-40">다음</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: 데이터 연동 및 관리 (DATA CENTER) -->
+    <section id="tab-data" class="tab-content space-y-5 hidden">
+      <div class="gov-card p-5 sm:p-6">
+        <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-[#e5e8eb]">
+          <div>
+            <h3 class="gov-section-title">나라장터 엑셀(XLSX/CSV) 파일 직접 업로드</h3>
+            <p class="text-xs text-[#8b95a1] mt-0.5">나라장터 포털에서 다운로드한 엑셀 파일을 드래그하여 분석 데이터셋에 즉시 반영합니다.</p>
+          </div>
+        </div>
+
+        <div
+          class="border-2 border-dashed border-[#ced4da] rounded p-6 text-center hover:border-[#1543a3] transition-colors bg-[#f8f9fa]"
+          id="drop-zone" ondragover="handleDragOver(event)" ondrop="handleFileDrop(event)">
+          <p class="text-sm font-semibold text-[#343a40] mb-1">엑셀 파일(XLSX, XLS, CSV)을 이곳에 끌어다 놓으세요</p>
+          <input type="file" id="input-file-excel" accept=".xlsx,.xls,.csv" class="hidden"
+            onchange="handleFileSelect(event)">
+          <button onclick="document.getElementById('input-file-excel').click()"
+            class="mt-2 px-4 py-2 bg-white border border-[#ced4da] rounded text-xs font-semibold text-[#333d4b] hover:bg-[#f8f9fa] shadow-xs">
+            파일 선택하기
+          </button>
+          <p id="file-upload-status" class="text-xs text-[#1543a3] mt-2 font-medium"></p>
+        </div>
+      </div>
+
+      <div class="gov-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="gov-section-title">2024~2026년 조달청 공식 투찰·계약 데이터셋 복원</h3>
+          <p class="text-xs text-[#8b95a1] mt-0.5">조달청 나라장터 공식 3개년 실측 데이터(총 419건) 기반으로 원상복구합니다.</p>
+        </div>
+        <button onclick="resetDefaultDataset()"
+          class="px-4 py-2 bg-[#f1f3f5] hover:bg-[#dee2e6] text-[#333d4b] text-xs font-semibold rounded border border-[#ced4da] transition-colors shrink-0">
+          기본 데이터셋으로 초기화
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 5: 과거 3개년 계속사업 심층분석 (RECURRING PROJECTS) -->
+    <section id="tab-recurring" class="tab-content space-y-5 hidden">
+      <!-- 핵심 요약 KPI 카드 그리드 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div class="gov-card p-4 sm:p-5 border-t-2 border-t-[#1543a3]">
+          <div class="text-xs sm:text-sm font-semibold text-[#4e5968] mb-2">3개년 계속사업군</div>
+          <div class="flex items-baseline space-x-1">
+            <span id="kpi-rec-total-count"
+              class="text-2xl sm:text-3xl font-extrabold text-[#1543a3] tracking-tight">48</span>
+            <span class="text-xs sm:text-sm text-[#4e5968] font-semibold">개 군</span>
+          </div>
+          <p id="kpi-rec-scope-desc" class="text-[11px] sm:text-xs text-[#8b95a1] mt-2">전체 48개 계속사업군 (2024~2026 실측)</p>
+        </div>
+
+        <div class="gov-card p-4 sm:p-5 border-t-2 border-t-[#00835f]">
+          <div class="text-xs sm:text-sm font-semibold text-[#4e5968] mb-2">3개년 누적 예산</div>
+          <div class="flex items-baseline space-x-1">
+            <span id="kpi-rec-total-budget"
+              class="text-2xl sm:text-3xl font-extrabold text-[#191f28] tracking-tight">636.7</span>
+            <span class="text-xs sm:text-sm text-[#00835f] font-bold">억 원</span>
+          </div>
+          <p id="kpi-rec-2026-budget" class="text-[11px] sm:text-xs text-[#8b95a1] mt-2">2026년 당해 268.7억 원</p>
+        </div>
+
+        <div class="gov-card p-4 sm:p-5 border-t-2 border-t-[#b76e00]">
+          <div class="text-xs sm:text-sm font-semibold text-[#4e5968] mb-2">사업자 교체 기회</div>
+          <div class="flex items-baseline space-x-1">
+            <span id="kpi-rec-churn-count"
+              class="text-2xl sm:text-3xl font-extrabold text-[#b76e00] tracking-tight">25</span>
+            <span class="text-xs sm:text-sm text-[#4e5968] font-semibold">건</span>
+          </div>
+          <p id="kpi-rec-churn-ratio" class="text-[11px] sm:text-xs text-[#b76e00] font-medium mt-2">전체의 52.1% (수주 진입
+            유망)</p>
+        </div>
+
+        <div class="gov-card p-4 sm:p-5 border-t-2 border-t-[#495057]">
+          <div class="text-xs sm:text-sm font-semibold text-[#4e5968] mb-2">2027년 1분기 발주예상</div>
+          <div class="flex items-baseline space-x-1">
+            <span id="kpi-rec-early2027-count"
+              class="text-2xl sm:text-3xl font-extrabold text-[#343a40] tracking-tight">22</span>
+            <span class="text-xs sm:text-sm text-[#4e5968] font-semibold">건</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-[#6c757d] font-medium mt-2">1~3월 집중 재공고 대비 필요</p>
+        </div>
+      </div>
+
+      <!-- 심층 시각화 차트 그리드 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- 3개년 연도별 예산 추이 차트 -->
+        <div class="gov-card p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-1.5">
+            <div>
+              <h3 class="gov-section-title">3개년(2024~2026) 예산 추이</h3>
+              <p class="text-xs text-[#8b95a1] mt-0.5">계속사업 연도별 총 예산(억 원) 및 전년 대비 증감</p>
+            </div>
+            <span id="rec-trend-growth-badge"
+              class="px-2 py-0.5 text-xs font-semibold bg-[#e6f6f1] text-[#00835f] rounded border border-[#b2e7d7] whitespace-nowrap shrink-0 self-start sm:self-auto">연평균
+              +26.3% 성장</span>
+          </div>
+          <div class="h-64 relative">
+            <canvas id="chart-recurring-trend"></canvas>
+          </div>
+        </div>
+
+        <!-- 3개년 주요 수주업체 점유 현황 차트 -->
+        <div class="gov-card p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-1.5">
+            <div>
+              <h3 class="gov-section-title">계속사업 주요 수주기업 점유 순위</h3>
+              <p class="text-xs text-[#8b95a1] mt-0.5">2026년 기준 계속사업 수주 총액 TOP 기업</p>
+            </div>
+            <span
+              class="px-2 py-0.5 text-xs font-semibold bg-[#eef4ff] text-[#1543a3] rounded border border-[#cfdfff] whitespace-nowrap shrink-0 self-start sm:self-auto">수주
+              실적 기준</span>
+          </div>
+          <div class="h-64 relative">
+            <canvas id="chart-recurring-market"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 계속사업 필터 툴바 & 검색바 -->
+      <div class="gov-card p-4 sm:p-5 space-y-4">
+        <!-- 빠른 필터 탭 칩 -->
+        <div class="flex items-center space-x-2 overflow-x-auto pb-1 text-xs no-scrollbar">
+          <button onclick="setRecurringQuickFilter('all')" id="rec-filter-all"
+            class="rec-filter-btn px-3 py-1.5 rounded font-bold bg-[#1543a3] text-white whitespace-nowrap">
+            전체 (<span id="badge-rec-all-count">48</span>)
+          </button>
+          <button onclick="setRecurringQuickFilter('churn')" id="rec-filter-churn"
+            class="rec-filter-btn px-3 py-1.5 rounded font-semibold bg-white text-[#495057] hover:bg-[#f8f9fa] border border-[#ced4da] whitespace-nowrap transition-all">
+            사업자 교체 (<span id="badge-rec-churn-count">25</span>)
+          </button>
+          <button onclick="setRecurringQuickFilter('locked')" id="rec-filter-locked"
+            class="rec-filter-btn px-3 py-1.5 rounded font-semibold bg-white text-[#495057] hover:bg-[#f8f9fa] border border-[#ced4da] whitespace-nowrap transition-all">
+            3년 연속 독점 (<span id="badge-rec-locked-count">23</span>)
+          </button>
+          <button onclick="setRecurringQuickFilter('high_growth')" id="rec-filter-high_growth"
+            class="rec-filter-btn px-3 py-1.5 rounded font-semibold bg-white text-[#495057] hover:bg-[#f8f9fa] border border-[#ced4da] whitespace-nowrap transition-all">
+            예산 급증 (+10%↑)
+          </button>
+          <button onclick="setRecurringQuickFilter('early_2027')" id="rec-filter-early_2027"
+            class="rec-filter-btn px-3 py-1.5 rounded font-semibold bg-white text-[#495057] hover:bg-[#f8f9fa] border border-[#ced4da] whitespace-nowrap transition-all">
+            2027년 1분기 발주예상 (<span id="badge-rec-early-count">22</span>)
+          </button>
+        </div>
+
+        <!-- 세부 드롭다운 및 검색어 (중복 제거) -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 pt-1">
+          <div>
+            <label class="block text-[11px] font-semibold text-[#6c757d] mb-1">분야/카테고리</label>
+            <select id="rec-select-category" onchange="applyRecurringFilters()"
+              class="w-full text-xs bg-white border border-[#ced4da] rounded px-3 py-2 text-[#495057] focus:outline-none focus:border-[#1543a3]">
+              <option value="전체">전체 카테고리</option>
+              <option value="유지보수/운영">유지보수/운영</option>
+              <option value="DB/데이터구축">DB/데이터구축</option>
+              <option value="시스템/SW구축">시스템/SW구축</option>
+              <option value="디지털트윈/융합">디지털트윈/융합</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#6c757d] mb-1">예산 규모 / 구간 필터</label>
+            <select id="rec-select-tier" onchange="applyRecurringFilters()"
+              class="w-full text-xs bg-white border border-[#ced4da] rounded px-3 py-2 text-[#495057] focus:outline-none focus:border-[#1543a3]">
+              <option value="전체" selected>전체 예산 (48건)</option>
+              <option value="5천만 미만">5천만 미만</option>
+              <option value="5천만~1억">5천만 ~ 1억</option>
+              <option value="1억~3억">1억 ~ 3억</option>
+              <option value="3억~5억">3억 ~ 5억</option>
+              <option value="5억 이상">5억 이상</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#6c757d] mb-1">정렬 기준</label>
+            <select id="rec-select-sort" onchange="applyRecurringFilters()"
+              class="w-full text-xs bg-white border border-[#ced4da] rounded px-3 py-2 text-[#495057] focus:outline-none focus:border-[#1543a3]">
+              <option value="growth_desc">예산 증가율 높은순</option>
+              <option value="budget_desc">3개년 총 예산 큰순</option>
+              <option value="next_date">2027년 발주 임박순</option>
+              <option value="budget_asc">예산 낮은순</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#6c757d] mb-1">사업명 / 지자체 / 수주사 검색</label>
+            <input type="text" id="rec-search-input" oninput="applyRecurringFilters()" placeholder="예: 의왕시, 지오메트릭스..."
+              class="w-full text-xs bg-white border border-[#ced4da] rounded px-3 py-2 text-[#495057] focus:outline-none focus:border-[#1543a3]">
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between pt-2 border-t border-[#e5e8eb] text-xs gap-2">
+          <div class="text-[#6c757d] font-medium">
+            검색 결과: <strong id="rec-filtered-count" class="text-[#1543a3] font-bold">48</strong>건
+          </div>
+          <button onclick="exportRecurringToExcel()"
+            class="px-3 py-1.5 bg-white hover:bg-[#f8f9fa] text-[#1543a3] border border-[#1543a3] rounded font-semibold transition-colors shrink-0 whitespace-nowrap">
+            계속사업 분석표 CSV 다운로드
+          </button>
+        </div>
+      </div>
+
+      <!-- 계속사업 패밀리 카드 리스트 컨테이너 -->
+      <div id="recurring-families-container" class="space-y-4">
+        <!-- JS로 동적 렌더링 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 하단 모바일 내비게이션 바 (공공 표준 간결 텍스트 탭) -->
+  <nav
+    class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#ced4da] shadow-lg px-2 py-1.5 flex items-center justify-around safe-bottom">
+    <button onclick="switchTab('projects')" id="mobile-tab-projects"
+      class="mobile-nav-btn active flex flex-col items-center py-1 px-3 text-[#1543a3]">
+      <span class="text-xs font-bold">사업목록</span>
+    </button>
+    <button onclick="switchTab('recurring')" id="mobile-tab-recurring"
+      class="mobile-nav-btn flex flex-col items-center py-1 px-2 text-[#6c757d]">
+      <span class="text-xs font-medium">계속사업</span>
+    </button>
+    <button onclick="switchTab('data')" id="mobile-tab-data"
+      class="mobile-nav-btn flex flex-col items-center py-1 px-2 text-[#6c757d]">
+      <span class="text-xs font-medium">데이터</span>
+    </button>
+  </nav>
+
+  <!-- 상세 정보 모달 / 바텀 시트 (data.go.kr 스타일) -->
+  <div id="modal-project-detail"
+    class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs hidden opacity-0 transition-opacity duration-200"
+    onclick="closeDetailModal(event)">
+    <div
+      class="bg-white w-full sm:max-w-2xl sm:rounded-lg rounded-t-lg max-h-[90vh] flex flex-col shadow-xl overflow-hidden transform transition-transform duration-200 translate-y-full sm:translate-y-0 border border-[#ced4da]"
+      onclick="event.stopPropagation()">
+      <div class="px-5 py-4 border-b border-[#e5e8eb] flex items-start justify-between bg-[#f8f9fa]">
+        <div>
+          <div class="flex items-center space-x-2 mb-1.5">
+            <span id="modal-stage-badge"
+              class="px-2 py-0.5 text-xs font-bold rounded bg-[#eef4ff] text-[#1543a3] border border-[#cfdfff] whitespace-nowrap shrink-0">본공고</span>
+            <span id="modal-tier-badge"
+              class="px-2 py-0.5 text-xs font-bold rounded bg-[#eef4ff] text-[#1543a3] border border-[#cfdfff] whitespace-nowrap shrink-0">예산구간</span>
+            <span id="modal-category-badge"
+              class="px-2 py-0.5 text-xs font-semibold rounded bg-[#f1f3f5] text-[#495057] border border-[#dee2e6] whitespace-nowrap shrink-0">시스템/SW구축</span>
+            <span id="modal-contract-badge"
+              class="px-2 py-0.5 text-xs font-medium rounded bg-[#f1f3f5] text-[#495057] border border-[#dee2e6] whitespace-nowrap shrink-0">제한경쟁</span>
+          </div>
+          <h3 id="modal-title" class="text-base sm:text-lg font-bold text-[#071952] leading-snug break-keep">공고 제목</h3>
+        </div>
+        <button onclick="closeDetailModal()"
+          class="p-1 rounded text-[#6c757d] hover:text-[#212529] hover:bg-[#dee2e6] transition-colors text-sm font-bold shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-[#f8f9fa] p-3 rounded border border-[#dee2e6]">
+          <div>
+            <span class="text-[#6c757d] block text-xs">배정예산 (원)</span>
+            <span id="modal-budget" class="text-base sm:text-lg font-extrabold text-[#1543a3] whitespace-nowrap">--
+              원</span>
+          </div>
+          <div>
+            <span class="text-[#6c757d] block text-xs">추정가격 (원)</span>
+            <span id="modal-presmpt" class="text-base font-bold text-[#495057] whitespace-nowrap">-- 원</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 border-t border-b border-[#e5e8eb] py-3 text-[#495057]">
+          <div>
+            <span class="text-[#8b95a1] block text-xs">수요기관 (지자체)</span>
+            <strong id="modal-dminstt" class="text-[#212529]">--</strong>
+          </div>
+          <div>
+            <span class="text-[#8b95a1] block text-xs">공고기관</span>
+            <span id="modal-ntceinstt">--</span>
+          </div>
+          <div>
+            <span class="text-[#8b95a1] block text-xs">공고번호</span>
+            <div class="flex items-center space-x-1.5 mt-0.5">
+              <span id="modal-bidno" class="font-mono text-[#212529] font-bold">--</span>
+              <button onclick="copyBidNo()"
+                class="px-1.5 py-0.5 bg-[#f1f3f5] hover:bg-[#dee2e6] text-[#495057] rounded text-[10px] font-semibold border border-[#ced4da] transition-colors">
+                <span id="btn-copy-bidno-text">복사</span>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="text-[#8b95a1] block text-xs">계약체결방법</span>
+            <strong id="modal-contract" class="text-[#212529]">--</strong>
+          </div>
+          <div class="col-span-2">
+            <span class="text-[#8b95a1] block text-xs">낙찰방법</span>
+            <span id="modal-award-method" class="font-semibold text-[#1543a3]">--</span>
+          </div>
+          <div>
+            <span id="modal-noticedt-label" class="text-[#8b95a1] block text-xs">입찰공고일시</span>
+            <span id="modal-noticedt">--</span>
+          </div>
+          <div>
+            <span id="modal-closedt-label" class="text-[#8b95a1] block text-xs">입찰마감일시</span>
+            <span id="modal-closedt" class="font-semibold text-[#d9383a]">--</span>
+          </div>
+        </div>
+
+        <div id="modal-winner-box" class="bg-[#e6f6f1] border border-[#b2e7d7] rounded p-3 text-[#00835f] hidden">
+          <div class="font-bold text-xs mb-1">낙찰 및 수주 결과</div>
+          <div class="flex justify-between text-xs mt-1">
+            <span>수주업체: <strong id="modal-winner-corp">--</strong></span>
+            <span>낙찰금액: <strong id="modal-winner-amt">--</strong></span>
+          </div>
+        </div>
+
+        <!-- 실시간 공고 ↔ 과거 계속사업 크로스 분석 상자 -->
+        <div id="modal-cross-analysis-box" class="bg-[#f8f9fa] border border-[#cfdfff] rounded p-4 space-y-2.5 hidden">
+          <div class="flex items-center justify-between">
+            <div class="text-[#071952] font-bold text-xs sm:text-sm">
+              과거 3개년 수주 실적 크로스 분석 (투찰 전략)
+            </div>
+            <span id="modal-cross-match-badge"
+              class="px-2 py-0.5 text-[10px] font-bold rounded bg-[#eef4ff] text-[#1543a3] border border-[#cfdfff] whitespace-nowrap shrink-0">연계
+              완료</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
+            <div class="bg-white p-2.5 rounded border border-[#dee2e6]">
+              <span class="text-[#8b95a1] block text-[11px]">전년도/기존 수주 기업</span>
+              <strong id="modal-cross-incumbent"
+                class="text-[#071952] font-bold text-xs sm:text-sm break-keep">--</strong>
+            </div>
+            <div class="bg-white p-2.5 rounded border border-[#dee2e6]">
+              <span class="text-[#8b95a1] block text-[11px]">과거 실적 기반 추천 투찰가</span>
+              <div class="flex items-baseline space-x-1 flex-wrap">
+                <strong id="modal-cross-recommended-price"
+                  class="text-[#00835f] font-bold text-xs sm:text-sm break-keep">--</strong>
+                <span id="modal-cross-avg-rate" class="text-[10px] text-[#6c757d] font-medium shrink-0">(--%)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-2.5 rounded border border-[#dee2e6] space-y-1">
+            <span class="text-[#8b95a1] block text-[10px] font-semibold">과거 3개년 수주 이력</span>
+            <div id="modal-cross-history" class="text-xs text-[#495057] space-y-0.5">--</div>
+          </div>
+
+          <p id="modal-cross-advice"
+            class="text-xs text-[#071952] leading-relaxed font-medium bg-[#eef4ff] p-2.5 rounded border border-[#cfdfff]">
+            전략 조언 내용
+          </p>
+        </div>
+
+        <!-- 실시간 첨부파일 & 공동도급의무지역 박스 -->
+        <div id="modal-atch-container" class="bg-[#f8f9fa] border border-[#ced4da] rounded p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="text-[#071952] font-bold text-xs sm:text-sm">
+              조달청 실시간 첨부서류 (과업지시서 · 공고서)
+            </div>
+            <span id="modal-atch-status-badge"
+              class="px-2 py-0.5 text-[10px] font-bold rounded bg-[#f1f3f5] text-[#495057] border border-[#dee2e6]">조회중...</span>
+          </div>
+
+          <!-- 첨부파일 다운로드 리스트 -->
+          <div id="modal-atch-list" class="space-y-1.5 text-xs">
+            <div class="text-[#8b95a1] text-xs">조달청 첨부파일 정보를 불러오는 중입니다...</div>
+          </div>
+
+          <!-- 지역의무공동도급 및 가산지역 정보 -->
+          <div id="modal-joint-contract-box"
+            class="hidden pt-2 border-t border-[#dee2e6] text-xs text-[#495057] flex flex-wrap items-center gap-2">
+            <span class="font-bold text-[#071952]">공동도급 / 지역의무:</span>
+            <span id="modal-joint-contract-text"
+              class="px-2 py-0.5 bg-white rounded border border-[#ced4da] font-medium"></span>
+          </div>
+        </div>
+
+        <!-- 나라장터 보안 안내 알림 박스 -->
+        <div class="bg-[#eef4ff] border border-[#cfdfff] rounded p-3 text-xs text-[#1543a3] flex items-start space-x-2">
+          <div class="leading-relaxed">
+            <strong class="font-bold">나라장터 연동 안내:</strong> 나라장터 보안 세션 정책으로 인해 외부 직링크 진입 시 메인으로 리다이렉트됩니다.
+            아래 <strong>[나라장터 열기]</strong>를 누르시면 <strong>공고명이 자동 복사</strong>되어 검색창에 바로 붙여넣기(<kbd
+              class="px-1 py-0.5 bg-white border border-[#cfdfff] rounded font-mono">Ctrl+V</kbd>)하실 수 있습니다.
+          </div>
+        </div>
+
+        <div>
+          <span class="text-[#8b95a1] block text-xs mb-1.5">핵심 기술 및 과업 키워드</span>
+          <div id="modal-themes" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="modal-licenses-box" class="hidden">
+          <span class="text-[#071952] font-bold block text-xs sm:text-sm mb-1.5">입찰자격 (조달청 공식 API)</span>
+          <div id="modal-licenses" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div>
+          <span class="text-[#8b95a1] block text-xs mb-1">사업 개요 및 주요 과업</span>
+          <p id="modal-summary"
+            class="bg-[#f8f9fa] p-3 rounded border border-[#e5e8eb] text-[#333d4b] leading-relaxed text-xs sm:text-sm">
+            내용 요약
+          </p>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-[#f8f9fa] border-t border-[#e5e8eb] flex items-center justify-between">
+        <button id="modal-btn-bookmark" onclick="toggleCurrentBookmark()"
+          class="px-3 py-2 text-xs font-semibold border border-[#ced4da] rounded hover:bg-white text-[#495057] transition-colors">
+          <span id="modal-bookmark-text">관심 등록</span>
+        </button>
+        <div class="flex items-center space-x-2">
+          <button onclick="openPortalSearch()"
+            class="px-3 py-2 text-xs font-semibold text-[#495057] bg-white border border-[#ced4da] rounded hover:bg-[#f8f9fa] transition-colors"
+            title="포털에서 공고문 원문 검색">
+            공고문 검색
+          </button>
+          <button onclick="openKonepsWithClipboard()"
+            class="px-4 py-2 text-xs font-bold text-white bg-[#1543a3] hover:bg-[#0f3282] rounded shadow-xs transition-colors">
+            나라장터 열기 (공고명 자동복사)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모바일 접속 안내 모달 -->
+  <div id="modal-qr"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs hidden opacity-0 transition-opacity duration-200"
+    onclick="closeQrModal(event)">
+    <div class="bg-white w-full max-w-sm rounded-lg p-6 shadow-xl text-center border border-[#ced4da]"
+      onclick="event.stopPropagation()">
+      <h3 class="text-base font-bold text-[#071952] mb-1">모바일 스마트폰으로 접속하기</h3>
+      <p class="text-xs text-[#6c757d] mb-4">휴대폰 카메라로 비추면 배포 주소로 즉시 이동합니다.</p>
+
+      <div class="bg-[#f8f9fa] p-4 rounded inline-block border border-[#dee2e6] mb-3">
+        <img id="qr-code-img" src="" alt="Mobile QR Code" class="w-48 h-48 mx-auto rounded shadow-xs">
+      </div>
+
+      <div class="bg-[#f1f3f5] rounded p-2.5 text-xs font-mono text-[#1543a3] font-bold break-all mb-4 select-all"
+        id="qr-url-text">
+        https://myunghwadev.onrender.com/
+      </div>
+
+      <div class="flex gap-2">
+        <a href="https://myunghwadev.onrender.com/" target="_blank"
+          class="flex-1 py-2.5 bg-[#1543a3] hover:bg-[#0f3282] text-white font-bold text-xs rounded transition-colors text-center">
+          새 탭에서 열기
+        </a>
+        <button onclick="closeQrModal()"
+          class="flex-1 py-2.5 bg-[#343a40] hover:bg-[#212529] text-white font-medium text-xs rounded transition-colors">
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 공공데이터포털 OpenAPI 실시간 연동 모달 -->
+  <div id="modal-openapi-key"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs hidden opacity-0 transition-opacity duration-200"
+    onclick="closeOpenApiKeyModal(event)">
+    <div
+      class="bg-white w-full max-w-lg rounded-lg p-5 sm:p-6 shadow-xl overflow-hidden space-y-4 border border-[#ced4da]"
+      onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-3 border-b border-[#e5e8eb]">
+        <div>
+          <h3 class="text-base font-bold text-[#071952]">나라장터 OpenAPI 실시간 공고 연동</h3>
+          <p class="text-xs text-[#8b95a1]">공공데이터포털(data.go.kr) '입찰공고정보서비스' 연계</p>
+        </div>
+        <button onclick="closeOpenApiKeyModal()" class="text-[#6c757d] hover:text-[#212529] p-1 text-sm font-bold">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="bg-[#f8f9fa] p-3 rounded border border-[#dee2e6] text-[#4e5968] text-xs leading-relaxed space-y-1">
+          <p class="font-bold text-[#071952]">실시간 연동 안내:</p>
+          <p>• 기본적으로 <strong>현재 접수 중인 공간정보 전체 실시간 조달청 공고</strong>가 연계 탑재되어 있습니다.</p>
+          <p>• 공공데이터포털 <strong>일반 인증키(ServiceKey)</strong>를 통해 나라장터 서버에서 최신 공고를 지금 즉시 호출하여 갱신합니다.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#333d4b] mb-1">공공데이터포털 일반 인증키 (ServiceKey, 선택사항)</label>
+          <input type="password" id="input-openapi-servicekey" value=""
+            placeholder="미입력 시 서버 환경변수 기본 인증키를 안전하게 사용합니다..."
+            class="w-full text-xs font-mono bg-white border border-[#ced4da] rounded px-3 py-2 text-[#212529] focus:outline-none focus:border-[#1543a3]">
+          <p class="text-[11px] text-[#8b95a1] mt-1">※ 보안을 위해 기본 키는 서버 환경변수(KONEPS_API_KEY)에 은닉되어 있습니다. 개별 인증키 사용 시에만
+            입력하세요.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-[#6c757d] mb-1">검색 키워드 (쉼표 구분)</label>
+            <input type="text" id="input-openapi-keyword" value="공간정보, 도로대장, GIS, 지하시설물, 항공사진, 위성영상"
+              class="w-full text-xs bg-white border border-[#ced4da] rounded px-3 py-2 text-[#212529]">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#6c757d] mb-1">최대 페이지 수</label>
+            <select id="select-openapi-pages"
+              class="w-full text-xs bg-white border border-[#ced4da] rounded px-3 py-2 text-[#212529]">
+              <option value="2">2페이지 (최대 100건)</option>
+              <option value="3" selected>3페이지 (최대 150건)</option>
+              <option value="5">5페이지 (최대 250건)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="openapi-refresh-status" class="text-xs font-medium text-[#1543a3] hidden"></div>
+      </div>
+
+      <div class="pt-3 border-t border-[#e5e8eb] flex items-center justify-between">
+        <button onclick="restoreDefaultLiveBids()"
+          class="px-3 py-2 text-xs text-[#495057] hover:text-[#212529] bg-[#f1f3f5] rounded font-medium border border-[#dee2e6]">
+          기본 실시간 공고로 복원
+        </button>
+        <div class="flex items-center space-x-2">
+          <button onclick="closeOpenApiKeyModal()"
+            class="px-3 py-2 text-xs text-[#6c757d] hover:text-[#212529] font-medium">
+            닫기
+          </button>
+          <button id="btn-submit-openapi-refresh" onclick="executeOpenApiRefresh()"
+            class="px-4 py-2 text-xs font-bold bg-[#1543a3] hover:bg-[#0f3282] text-white rounded transition-colors">
+            지금 실시간 공고 가져오기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 메인 프론트엔드 스크립트 -->
+  <script src="/app.js"></script>
+</body>
+
+</html>

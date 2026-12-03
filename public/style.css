@@ -1,0 +1,399 @@
+/* ==========================================================================
+   KRDS (Korea Republic Design System) & data.go.kr (공공데이터포털) 테마 스타일
+   공공데이터포털 공통 규격 준수: 단정하고 신뢰감 높은 공공 포털 디자인
+   ========================================================================== */
+
+:root {
+  --krds-primary: #1543a3;
+  --krds-primary-hover: #0f3282;
+  --krds-primary-active: #09215c;
+  --krds-primary-light: #eef4ff;
+  --krds-primary-border: #cfdfff;
+
+  --krds-navy-dark: #071952;
+  --krds-blue: #1d58cc;
+  --krds-blue-light: #e8f1fc;
+  --krds-blue-border: #bfd7f7;
+
+  --krds-success: #00835f;
+  --krds-success-light: #e6f6f1;
+  --krds-success-border: #b2e7d7;
+
+  --krds-danger: #d9383a;
+  --krds-danger-light: #fdeeed;
+  --krds-danger-border: #f9c9c8;
+
+  --krds-warning: #b76e00;
+  --krds-warning-light: #fdf3e7;
+  --krds-warning-border: #fae2c3;
+
+  --krds-gray-50: #f8f9fa;
+  --krds-gray-100: #f1f3f5;
+  --krds-gray-200: #e9ecef;
+  --krds-gray-300: #dee2e6;
+  --krds-gray-400: #ced4da;
+  --krds-gray-500: #adb5bd;
+  --krds-gray-600: #6c757d;
+  --krds-gray-700: #495057;
+  --krds-gray-800: #343a40;
+  --krds-gray-900: #212529;
+
+  --krds-border: #dcdfe3;
+  --krds-border-light: #e5e8eb;
+  --krds-text-primary: #191f28;
+  --krds-text-secondary: #4e5968;
+  --krds-text-muted: #8b95a1;
+}
+
+body {
+  background-color: var(--krds-gray-50);
+  color: var(--krds-text-primary);
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 모바일 Safe Area */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .safe-bottom {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   공공데이터포털 GNB & 헤더 스타일
+   -------------------------------------------------------------------------- */
+.gov-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--krds-border);
+}
+
+.gov-top-bar {
+  background-color: var(--krds-gray-50);
+  border-bottom: 1px solid var(--krds-gray-200);
+  font-size: 11px;
+  color: var(--krds-gray-600);
+}
+
+/* GNB 네비게이션 탭 (data.go.kr 스타일: 하단 3px 보더 인디케이터) */
+.nav-tab {
+  position: relative;
+  font-weight: 600;
+  color: var(--krds-gray-700);
+  padding: 0.65rem 0.95rem;
+  border-radius: 4px;
+  transition: all 0.15s ease-in-out;
+  border-bottom: 3px solid transparent;
+}
+
+.nav-tab:hover {
+  color: var(--krds-primary);
+  background-color: var(--krds-primary-light);
+}
+
+.nav-tab.active {
+  color: var(--krds-primary);
+  font-weight: 700;
+  background-color: transparent;
+  border-bottom: 3px solid var(--krds-primary);
+  border-radius: 4px 4px 0 0;
+}
+
+/* 모바일 네비게이션 버튼 */
+.mobile-nav-btn {
+  color: var(--krds-gray-600);
+  transition: color 0.15s ease-in-out;
+}
+
+.mobile-nav-btn.active {
+  color: var(--krds-primary);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   공공데이터포털 표준 테이블 (상단 2px 네이비 강조선)
+   -------------------------------------------------------------------------- */
+.krds-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--krds-primary);
+}
+
+.krds-table thead th {
+  background-color: var(--krds-gray-50);
+  color: var(--krds-gray-800);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--krds-gray-300);
+  letter-spacing: -0.01em;
+}
+
+.krds-table tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--krds-border-light);
+  font-size: 13px;
+  color: var(--krds-gray-800);
+}
+
+.krds-table tbody tr:hover {
+  background-color: #f4f8fe !important;
+}
+
+/* --------------------------------------------------------------------------
+   공공데이터포털 섹션 타이틀 (좌측 네이비 엑센트 바)
+   -------------------------------------------------------------------------- */
+.gov-section-title {
+  position: relative;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--krds-navy-dark);
+  padding-left: 0.75rem;
+  line-height: 1.4;
+}
+
+.gov-section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 4px;
+  background-color: var(--krds-primary);
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   필터 칩 & 버튼 (단정한 사각형태)
+   -------------------------------------------------------------------------- */
+.gov-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--krds-gray-700);
+  background-color: #ffffff;
+  border: 1px solid var(--krds-border);
+  border-radius: 4px;
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gov-chip:hover {
+  background-color: var(--krds-gray-50);
+  border-color: var(--krds-gray-400);
+  color: var(--krds-navy-dark);
+}
+
+.gov-chip.active,
+.filter-chip.active,
+.filter-budget-chip.active,
+.filter-year-chip.active,
+.live-chip.active,
+.rec-filter-btn.active {
+  background-color: var(--krds-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--krds-primary) !important;
+  font-weight: 600;
+}
+
+/* 기본 필터 칩 레거시 호환 */
+.filter-chip,
+.filter-org-chip,
+.filter-budget-chip,
+.filter-year-chip,
+.live-chip,
+.rec-filter-btn {
+  border-radius: 4px !important;
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--krds-border);
+  background-color: #ffffff;
+  color: var(--krds-gray-700);
+  transition: all 0.15s ease-in-out;
+}
+
+.filter-chip:hover,
+.filter-budget-chip:hover,
+.filter-year-chip:hover,
+.live-chip:hover,
+.rec-filter-btn:hover {
+  background-color: var(--krds-gray-50);
+  border-color: var(--krds-gray-400);
+}
+
+/* 기본 카드 규격 (data.go.kr 스타일: 백색 배경, 1px 보더, 6px 라운딩) */
+.gov-card {
+  background-color: #ffffff;
+  border: 1px solid var(--krds-border);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+}
+
+.gov-card:hover {
+  border-color: #b5c7eb;
+  box-shadow: 0 2px 6px 0 rgba(21, 67, 163, 0.08);
+}
+
+/* 안내 배너 (data.go.kr 공지 배너 스타일) */
+.gov-notice-banner {
+  background-color: #eef4ff;
+  border: 1px solid #cfdfff;
+  color: #1543a3;
+  border-radius: 6px;
+}
+
+/* 태그 & 뱃지 (단정하고 깔끔한 사각 뱃지) */
+.gov-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 3px;
+  line-height: 1.3;
+}
+
+.gov-badge-navy {
+  background-color: var(--krds-primary-light);
+  color: var(--krds-primary);
+  border: 1px solid var(--krds-primary-border);
+}
+
+.gov-badge-gray {
+  background-color: var(--krds-gray-100);
+  color: var(--krds-gray-700);
+  border: 1px solid var(--krds-gray-300);
+}
+
+.gov-badge-danger {
+  background-color: var(--krds-danger-light);
+  color: var(--krds-danger);
+  border: 1px solid var(--krds-danger-border);
+}
+
+.gov-badge-success {
+  background-color: var(--krds-success-light);
+  color: var(--krds-success);
+  border: 1px solid var(--krds-success-border);
+}
+
+.gov-badge-warning {
+  background-color: var(--krds-warning-light);
+  color: var(--krds-warning);
+  border: 1px solid var(--krds-warning-border);
+}
+
+/* 스크롤바 커스텀 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f3f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #ced4da;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #adb5bd;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 한글 단어 단위 줄바꿈 및 모바일 레이아웃 최적화 */
+.break-keep {
+  word-break: keep-all;
+}
+.break-all {
+  word-break: break-all;
+}
+.whitespace-nowrap {
+  white-space: nowrap !important;
+}
+
+/* 화폐 단위 및 금액 줄바꿈 금지 전용 클래스 */
+.money-text, .amount-text, [data-money] {
+  white-space: nowrap !important;
+  word-break: keep-all;
+}
+
+/* 터치 가로스크롤 부드럽게 */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 모바일 카드 텍스트 여백 및 가독성 향상 */
+@media (max-width: 640px) {
+  .gov-section-title {
+    font-size: 0.95rem !important;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+    line-height: 1.35;
+  }
+  .gov-card {
+    padding: 0.875rem 0.875rem !important;
+    border-radius: 6px;
+  }
+  .krds-table th, .krds-table td {
+    padding: 0.5rem 0.5rem !important;
+  }
+}
+
+/* 터치 제스처 최적화 */
+button, select, input {
+  touch-action: manipulation;
+}
+
+/* 탭 전환 애니메이션 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tab-content.active {
+  animation: fadeIn 0.18s ease-out forwards;
+}
+
+/* 모달 표시용 클래스 */
+.modal-open {
+  opacity: 1 !important;
+  display: flex !important;
+}
+
+.modal-open > div {
+  transform: translateY(0) !important;
+}
+
+/* 공고단계 및 계약방식 필터 칩 */
+.filter-stage-chip, .filter-contract-chip {
+  padding: 0.3rem 0.65rem;
+  border-radius: 4px;
+  border: 1px solid var(--krds-gray-300);
+  background-color: #fff;
+  color: var(--krds-gray-700);
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+}
+
+.filter-stage-chip:hover, .filter-contract-chip:hover {
+  background-color: #f8f9fa;
+  border-color: #ced4da;
+}
+
+.filter-stage-chip.active, .filter-contract-chip.active {
+  background-color: var(--krds-primary) !important;
+  color: #fff !important;
+  border-color: var(--krds-primary) !important;
+  font-weight: 700 !important;
+}
