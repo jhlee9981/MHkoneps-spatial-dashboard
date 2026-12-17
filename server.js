@@ -246,8 +246,19 @@ function mergeLiveBidRecords(diskBids, freshBids, freshPreSpecs = []) {
   return Array.from(map.values()).sort((a, b) => (b.bidNtceDt || '').localeCompare(a.bidNtceDt || ''));
 }
 
+function parseKstDate(dtStr) {
+  if (!dtStr) return null;
+  const s = String(dtStr).trim().replace(' ', 'T');
+  const withTz = /([Zz]|[+-]\d{2}:?\d{2})$/.test(s) ? s : `${s}+09:00`;
+  const d = new Date(withTz);
+  return isNaN(d.getTime()) ? null : d;
+}
+
 function runRealtimeRefreshTask({ includeApiFetch = true, sourceLabel = '실시간' } = {}) {
-  const promise = (async () => {
+  let promise = null;
+  promise = (async () => {
+    // 마이크로태스크 양보로 inFlightRealtimePromise = promise 할당 완료 후 본문·finally 실행 보장 (TDZ 크래시 원천 방지)
+    await Promise.resolve();
     lastLiveAttemptTime = Date.now();
     try {
       let merged = (cachedLiveBids && cachedLiveBids.length > 0)
@@ -339,8 +350,12 @@ async function getLiveBidsRealtime(force = false) {
 
   // 3. 강제 갱신이 아니고 이미 캐시가 있는 경우: 즉시 캐시 반환 후 백그라운드 비동기 갱신 + 자격 보강 (프론트는 isRefreshing 플래그로 자동 재조회)
   if (cachedLiveBids && cachedLiveBids.length > 0) {
+    if (!DEFAULT_SERVICE_KEY && isExpired && !hasMissingQuals) {
+      lastLiveFetchError = 'KONEPS_API_KEY 환경변수가 설정되지 않았습니다.';
+      return cachedLiveBids;
+    }
     if (!inFlightRealtimePromise && !inRetryCooldown) {
-      runRealtimeRefreshTask({ includeApiFetch: isExpired, sourceLabel: '백그라운드 비동기' });
+      runRealtimeRefreshTask({ includeApiFetch: isExpired && Boolean(DEFAULT_SERVICE_KEY), sourceLabel: '백그라운드 비동기' });
     }
     return cachedLiveBids;
   }
@@ -500,8 +515,8 @@ const server = http.createServer(async (req, res) => {
         let isClosed = false;
         let ddayText = isPreSpec ? '규격공개' : '접수중';
         if (effectiveCloseDt) {
-          const closeDate = new Date(effectiveCloseDt.replace(' ', 'T'));
-          if (!isNaN(closeDate.getTime())) {
+          const closeDate = parseKstDate(effectiveCloseDt);
+          if (closeDate) {
             const diffMs = closeDate - now;
             if (diffMs < 0) {
               isClosed = true;
@@ -619,7 +634,8 @@ const server = http.createServer(async (req, res) => {
 
       const totalBudget = bids.reduce((s, b) => s + (b.assignBdgtAmt || b.presmptPrce || 0), 0);
       const dday3Count = rawBids.filter(b => {
-        const closeDate = new Date((b.bidClseDt || "").replace(' ', 'T'));
+        const closeDate = parseKstDate(b.bidClseDt || '');
+        if (!closeDate) return false;
         const diffDays = Math.ceil((closeDate - now) / (1000 * 60 * 60 * 24));
         return diffDays >= 0 && diffDays <= 3;
       }).length;

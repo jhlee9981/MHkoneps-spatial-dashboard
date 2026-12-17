@@ -2531,6 +2531,10 @@ async function fetchLiveBids(force = false, { isBackgroundPoll = false } = {}) {
           }
         }
       }
+    } else {
+      console.error('실시간 공고 HTTP 오류:', res.status);
+      clearLiveRefreshPoll();
+      setLiveRefreshIndicator(false, false);
     }
   } catch (err) {
     console.error('실시간 공고 로드 실패:', err);
@@ -2546,7 +2550,8 @@ function isBidClosed(b) {
   if (typeof b.isClosed === 'boolean') return b.isClosed;
   const eff = b.effectiveCloseDt || b.bidClseDt || b.opengDt || '';
   if (!eff) return false;
-  const dt = new Date(String(eff).replace(' ', 'T'));
+  const s = String(eff).trim().replace(' ', 'T');
+  const dt = new Date(/([Zz]|[+-]\d{2}:?\d{2})$/.test(s) ? s : `${s}+09:00`);
   if (isNaN(dt.getTime())) return false;
   return dt < new Date();
 }
