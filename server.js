@@ -85,8 +85,11 @@ function saveProjects(projects) {
 // 실시간 라이브 공고 캐시 & 실시간 API 수신기 (모듈 스코프, Single-Flight 패턴)
 let cachedLiveBids = null;
 let lastLiveFetchTime = 0;
+let lastLiveAttemptTime = 0;
+let lastLiveFetchError = null;
 let liveDataVersion = 0;
 const LIVE_CACHE_TTL_MS = 15 * 60 * 1000; // 15분 캐시 (Stale-While-Revalidate 패턴)
+const LIVE_RETRY_COOLDOWN_MS = 60 * 1000; // 실패/0건 수신 시 1분 뒤 재시도 허용
 let inFlightRealtimePromise = null;
 let inFlightIncludesApiFetch = false;
 
@@ -248,6 +251,7 @@ function mergeLiveBidRecords(diskBids, freshBids, freshPreSpecs = []) {
 
 function runRealtimeRefreshTask({ includeApiFetch = true, sourceLabel = '실시간' } = {}) {
   const promise = (async () => {
+    lastLiveAttemptTime = Date.now();
     try {
       let merged = (cachedLiveBids && cachedLiveBids.length > 0)
         ? cachedLiveBids
@@ -256,26 +260,41 @@ function runRealtimeRefreshTask({ includeApiFetch = true, sourceLabel = '실시�
       let freshBidsCount = 0;
       let freshPreSpecsCount = 0;
       if (includeApiFetch) {
-        console.log(`🌐 [${sourceLabel}] 조달청 OpenAPI 실시간 본공고 + 사전규격 동시 호출 중 (키워드: ${DEFAULT_SEARCH_KEYWORDS.join(', ')})...`);
-        const [freshBids, freshPreSpecs] = await Promise.all([
-          fetchKonepsBids({ keywords: DEFAULT_SEARCH_KEYWORDS }),
-          fetchKonepsPreSpecs({ keywords: DEFAULT_SEARCH_KEYWORDS })
-        ]);
-        freshBidsCount = (freshBids || []).length;
-        freshPreSpecsCount = (freshPreSpecs || []).length;
-        if (freshBidsCount > 0 || freshPreSpecsCount > 0) {
-          merged = mergeLiveBidRecords(loadLiveBids(), freshBids || [], freshPreSpecs || []);
+        if (!DEFAULT_SERVICE_KEY) {
+          lastLiveFetchError = 'KONEPS_API_KEY 환경변수가 설정되지 않았습니다.';
+          console.warn(`⚠️ [${sourceLabel}] ${lastLiveFetchError}`);
+        } else {
+          console.log(`🌐 [${sourceLabel}] 조달청 OpenAPI 실시간 본공고 + 사전규격 동시 호출 중 (키워드: ${DEFAULT_SEARCH_KEYWORDS.join(', ')})...`);
+          const [freshBids, freshPreSpecs] = await Promise.all([
+            fetchKonepsBids({ keywords: DEFAULT_SEARCH_KEYWORDS }),
+            fetchKonepsPreSpecs({ keywords: DEFAULT_SEARCH_KEYWORDS })
+          ]);
+          freshBidsCount = (freshBids || []).length;
+          freshPreSpecsCount = (freshPreSpecs || []).length;
+          if (freshBidsCount > 0 || freshPreSpecsCount > 0) {
+            merged = mergeLiveBidRecords(loadLiveBids(), freshBids || [], freshPreSpecs || []);
+            lastLiveFetchError = null;
+          } else {
+            lastLiveFetchError = '조달청 OpenAPI 응답 0건 (인증키 유효성 또는 네트워크 확인 필요)';
+            console.warn(`⚠️ [${sourceLabel}] ${lastLiveFetchError}`);
+          }
         }
       }
 
-      await enrichBidsWithQualifications(merged, { concurrency: 3, delayMs: 350 });
-      saveLiveBids(merged);
-      cachedLiveBids = merged;
-      lastLiveFetchTime = Date.now();
-      liveDataVersion += 1;
-      console.log(`✅ [${sourceLabel}] 조달청 OpenAPI 갱신 완료: 본공고 ${freshBidsCount}건, 사전규격 ${freshPreSpecsCount}건 (누적 ${merged.length}건, v${liveDataVersion})`);
+      const apiSucceeded = !includeApiFetch || freshBidsCount > 0 || freshPreSpecsCount > 0;
+      if (apiSucceeded) {
+        await enrichBidsWithQualifications(merged, { concurrency: 3, delayMs: 350 });
+        saveLiveBids(merged);
+        cachedLiveBids = merged;
+        lastLiveFetchTime = Date.now();
+        liveDataVersion += 1;
+        console.log(`✅ [${sourceLabel}] 조달청 OpenAPI 갱신 완료: 본공고 ${freshBidsCount}건, 사전규격 ${freshPreSpecsCount}건 (누적 ${merged.length}건, v${liveDataVersion})`);
+      } else {
+        cachedLiveBids = merged;
+      }
       return merged;
     } catch (err) {
+      lastLiveFetchError = err.message;
       console.error(`[${sourceLabel}] OpenAPI 갱신 오류:`, err.message);
       return cachedLiveBids || filterValidLiveBids(loadLiveBids());
     } finally {
@@ -296,7 +315,9 @@ async function getLiveBidsRealtime(force = false) {
     cachedLiveBids = filterValidLiveBids(loadLiveBids());
   }
 
-  const isExpired = (Date.now() - lastLiveFetchTime) > LIVE_CACHE_TTL_MS;
+  const nowMs = Date.now();
+  const isExpired = (nowMs - lastLiveFetchTime) > LIVE_CACHE_TTL_MS;
+  const inRetryCooldown = Boolean(lastLiveFetchError) && ((nowMs - lastLiveAttemptTime) < LIVE_RETRY_COOLDOWN_MS);
   const hasMissingQuals = cachedLiveBids.some(b =>
     (b.isPreSpec || b.stageType === '사전규격') ? !b.specDocParsed : !b.qualificationFetched
   );
@@ -321,7 +342,7 @@ async function getLiveBidsRealtime(force = false) {
 
   // 3. 강제 갱신이 아니고 이미 캐시가 있는 경우: 즉시 캐시 반환 후 백그라운드 비동기 갱신 + 자격 보강 (프론트는 isRefreshing 플래그로 자동 재조회)
   if (cachedLiveBids && cachedLiveBids.length > 0) {
-    if (!inFlightRealtimePromise) {
+    if (!inFlightRealtimePromise && !inRetryCooldown) {
       runRealtimeRefreshTask({ includeApiFetch: isExpired, sourceLabel: '백그라운드 비동기' });
     }
     return cachedLiveBids;
@@ -650,6 +671,8 @@ const server = http.createServer(async (req, res) => {
           isRefreshing: Boolean(inFlightRealtimePromise),
           isStale: Boolean(inFlightRealtimePromise) || ((Date.now() - lastLiveFetchTime) > LIVE_CACHE_TTL_MS),
           dataVersion: liveDataVersion,
+          konepsApiKeyConfigured: Boolean(DEFAULT_SERVICE_KEY),
+          lastFetchError: lastLiveFetchError,
           isLiveRealtime: true
         },
         data: bids

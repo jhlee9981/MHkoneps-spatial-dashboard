@@ -10,7 +10,21 @@
  * 5. getBidPblancSubsiCnsttyIndstrytyListInfo02: 부공종 정보조회 분리 오퍼레이션
  */
 
-const DEFAULT_SERVICE_KEY = process.env.KONEPS_API_KEY || "";
+function normalizeServiceKey(key) {
+  const raw = String(key || "").trim();
+  if (!raw) return "";
+  // 공공데이터포털 Encoding 키(%2B, %2F, %3D 포함)가 들어온 경우 URLSearchParams 이중 인코딩 방지
+  if (/%[0-9A-Fa-f]{2}/.test(raw)) {
+    try {
+      return decodeURIComponent(raw);
+    } catch {
+      return raw;
+    }
+  }
+  return raw;
+}
+
+const DEFAULT_SERVICE_KEY = normalizeServiceKey(process.env.KONEPS_API_KEY || "");
 const BASE_ENDPOINT = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService02";
 const PRESPEC_BASE_ENDPOINT = "https://apis.data.go.kr/1230000/ao/HrcspSsstndrdInfoService";
 const DEFAULT_SEARCH_KEYWORDS = ["공간정보", "도로대장", "GIS", "지하시설물", "항공사진", "위성영상", "측량", "드론", "BIM"];
@@ -172,9 +186,9 @@ async function fetchKonepsBids({
   keywords = null,
   beginDate = null,
   endDate = null,
-  maxPages = 1
+  maxPages = 3
 } = {}) {
-  const cleanKey = (serviceKey || DEFAULT_SERVICE_KEY || "").trim();
+  const cleanKey = normalizeServiceKey(serviceKey || DEFAULT_SERVICE_KEY);
   if (!cleanKey) {
     console.warn('⚠️ KONEPS_API_KEY 환경변수가 설정되지 않아 실시간 OpenAPI 조회를 건너뜁니다.');
     return [];
@@ -212,46 +226,56 @@ async function fetchKonepsBids({
       const baseUrl = `${BASE_ENDPOINT}/${op}`;
       for (const chunk of chunks) {
         tasks.push((async () => {
-          const params = new URLSearchParams({
-            serviceKey: cleanKey,
-            numOfRows: "100",
-            pageNo: "1",
-            inqryDiv: "1",
-            inqryBgnDt: chunk.bgn,
-            inqryEndDt: chunk.end,
-            bidNtceNm: kw,
-            type: "json"
-          });
-
-          const targetUrl = `${baseUrl}?${params.toString()}`;
-          try {
-            const response = await fetch(targetUrl, {
-              headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" },
-              signal: AbortSignal.timeout(8000)
+          const collected = [];
+          const pageLimit = Math.max(1, Math.min(5, Number(maxPages) || 1));
+          for (let pageNo = 1; pageNo <= pageLimit; pageNo++) {
+            const params = new URLSearchParams({
+              serviceKey: cleanKey,
+              numOfRows: "100",
+              pageNo: String(pageNo),
+              inqryDiv: "1",
+              inqryBgnDt: chunk.bgn,
+              inqryEndDt: chunk.end,
+              bidNtceNm: kw,
+              type: "json"
             });
 
-            const rawText = await response.text();
-            let data = null;
+            const targetUrl = `${baseUrl}?${params.toString()}`;
             try {
-              data = JSON.parse(rawText);
-            } catch (err) {
-              return [];
-            }
+              const response = await fetch(targetUrl, {
+                headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" },
+                signal: AbortSignal.timeout(10000)
+              });
 
-            if (data?.nkoneps?.com?.response?.ResponseError) {
-              return [];
-            }
+              const rawText = await response.text();
+              let data = null;
+              try {
+                data = JSON.parse(rawText);
+              } catch (err) {
+                break;
+              }
 
-            const body = data?.response?.body;
-            if (!body || !body.items) {
-              return [];
-            }
+              if (data?.nkoneps?.com?.response?.ResponseError) {
+                break;
+              }
 
-            const items = Array.isArray(body.items) ? body.items : [body.items];
-            return items.map(item => ({ item, workType, matchedKeyword: kw }));
-          } catch (e) {
-            return [];
+              const body = data?.response?.body;
+              if (!body || !body.items) {
+                break;
+              }
+
+              const items = Array.isArray(body.items) ? body.items : [body.items];
+              items.forEach(item => collected.push({ item, workType, matchedKeyword: kw }));
+
+              const totalCount = Number(body.totalCount || 0);
+              if (items.length < 100 || (totalCount > 0 && pageNo * 100 >= totalCount)) {
+                break;
+              }
+            } catch (e) {
+              break;
+            }
           }
+          return collected;
         })());
       }
     }
@@ -343,7 +367,7 @@ async function fetchKonepsBids({
  * 과업지시서, 제안요청서, 공고서 원문 다운로드 URL 추출
  */
 async function fetchBidAttachments({ bidNtceNo, bidNtceOrd = "000", serviceKey = DEFAULT_SERVICE_KEY }) {
-  const cleanKey = (serviceKey || DEFAULT_SERVICE_KEY).trim();
+  const cleanKey = normalizeServiceKey(serviceKey || DEFAULT_SERVICE_KEY);
   const cleanNo = (bidNtceNo || "").split("-")[0];
   const cleanOrd = (bidNtceOrd || "000").split("-").pop();
 
@@ -383,7 +407,7 @@ async function fetchBidAttachments({ bidNtceNo, bidNtceOrd = "000", serviceKey =
  * 지역의무공동도급비율 및 공동도급의무지역명 조회
  */
 async function fetchBidJointContract({ bidNtceNo, bidNtceOrd = "000", serviceKey = DEFAULT_SERVICE_KEY }) {
-  const cleanKey = (serviceKey || DEFAULT_SERVICE_KEY).trim();
+  const cleanKey = normalizeServiceKey(serviceKey || DEFAULT_SERVICE_KEY);
   const cleanNo = (bidNtceNo || "").split("-")[0];
   const cleanOrd = (bidNtceOrd || "000").split("-").pop();
 
@@ -419,7 +443,7 @@ async function fetchBidJointContract({ bidNtceNo, bidNtceOrd = "000", serviceKey
  * 4. [신규 02 오퍼레이션] getBidPblancIncntvRgnListInfo02 (가산지역 정보조회)
  */
 async function fetchBidIncentiveRegion({ bidNtceNo, bidNtceOrd = "000", serviceKey = DEFAULT_SERVICE_KEY }) {
-  const cleanKey = (serviceKey || DEFAULT_SERVICE_KEY).trim();
+  const cleanKey = normalizeServiceKey(serviceKey || DEFAULT_SERVICE_KEY);
   const cleanNo = (bidNtceNo || "").split("-")[0];
   const cleanOrd = (bidNtceOrd || "000").split("-").pop();
 
@@ -497,7 +521,7 @@ async function fetchJsonWithRetry(url, maxRetries = 2) {
  * 5. [공식 02 오퍼레이션] getBidPblancListInfoPrtcptPsblRgn02 (참가가능지역 정보조회)
  */
 async function fetchBidPrtcptPsblRgn({ bidNtceNo, bidNtceOrd = "000", serviceKey = DEFAULT_SERVICE_KEY }) {
-  const cleanKey = (serviceKey || DEFAULT_SERVICE_KEY).trim();
+  const cleanKey = normalizeServiceKey(serviceKey || DEFAULT_SERVICE_KEY);
   if (!cleanKey) return { ok: false, regions: [] };
   const cleanNo = (bidNtceNo || "").split("-")[0];
   const cleanOrd = (bidNtceOrd || "000").split("-").pop();
@@ -528,7 +552,7 @@ async function fetchBidPrtcptPsblRgn({ bidNtceNo, bidNtceOrd = "000", serviceKey
  * 6. [공식 02 오퍼레이션] getBidPblancListInfoLicenseLimit02 (면허제한 정보조회)
  */
 async function fetchBidLicenseLimit({ bidNtceNo, bidNtceOrd = "000", serviceKey = DEFAULT_SERVICE_KEY }) {
-  const cleanKey = (serviceKey || DEFAULT_SERVICE_KEY).trim();
+  const cleanKey = normalizeServiceKey(serviceKey || DEFAULT_SERVICE_KEY);
   if (!cleanKey) return { ok: false, list: [], groups: {} };
   const cleanNo = (bidNtceNo || "").split("-")[0];
   const cleanOrd = (bidNtceOrd || "000").split("-").pop();
@@ -603,7 +627,7 @@ async function enrichBidsWithQualifications(bids = [], {
   delayMs = 350,
   force = false
 } = {}) {
-  const cleanKey = (serviceKey || DEFAULT_SERVICE_KEY).trim();
+  const cleanKey = normalizeServiceKey(serviceKey || DEFAULT_SERVICE_KEY);
   if (!cleanKey || !Array.isArray(bids) || bids.length === 0) return bids;
 
   const mainTargets = bids.filter(b => !(b.isPreSpec || b.stageType === "사전규격") && (force || !b.qualificationFetched));
@@ -719,7 +743,7 @@ async function fetchKonepsPreSpecs({
   endDate = null,
   daysBack = 21
 } = {}) {
-  const cleanKey = (serviceKey || DEFAULT_SERVICE_KEY || "").trim();
+  const cleanKey = normalizeServiceKey(serviceKey || DEFAULT_SERVICE_KEY);
   if (!cleanKey) {
     return [];
   }

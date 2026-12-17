@@ -70,7 +70,7 @@ function isValidKeywordMatchUI(title, kw) {
 }
 let currentLiveRegionFilter = 'all'; // 'all' | 'nationwide' | 'restricted' | 'sido:<시도명>'
 let currentLiveEligibilityFilter = 'all'; // 'all' | 'eligible' | 'eligible_nationwide' | 'eligible_gyeonggi' | 'partial_joint' | 'check_doc' | 'ineligible'
-let COMPANY_LICENSE_CODE_SET_UI = new Set(['5021', '5022', '5026', '5027', '5028', '5029', '5031', '1169', '1468', '1426', '1469', '1470']);
+let COMPANY_LICENSE_CODE_SET_UI = new Set(['5021', '5022', '5026', '5027', '5028', '5029', '5031', '1259', '6039', '1169', '1468', '1426', '1469', '1470']);
 
 function getEligibilityBadgeHtml(ev) {
   if (!ev) return '';
@@ -103,7 +103,7 @@ function isCompanyHeldLicenseItem(l) {
 function renderCompanyLicenseDrawer(licenses, directProducts) {
   const body = document.getElementById('company-license-drawer-body');
   if (!body) return;
-  const groups = { '측량업': [], '학술연구': [], 'SW사업자': [] };
+  const groups = { '측량업': [], '항공·드론사업': [], '학술연구': [], 'SW사업자': [] };
   (licenses || []).forEach(l => {
     if (!groups[l.category]) groups[l.category] = [];
     groups[l.category].push(l);
@@ -272,7 +272,7 @@ function toggleCompanyLicenseDrawer() {
   const willOpen = drawer.classList.contains('hidden');
   drawer.classList.toggle('hidden', !willOpen);
   if (txt) {
-    txt.innerText = willOpen ? '자사 보유 업등록 코드 닫기' : '자사 보유 업등록 코드 보기 (12종 · 직생 2종)';
+    txt.innerText = willOpen ? '자사 보유 업등록 코드 닫기' : '자사 보유 업등록 코드 보기 (14종 · 직생 2종)';
   }
 }
 
