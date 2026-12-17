@@ -71,6 +71,7 @@ function isValidKeywordMatchUI(title, kw) {
 let currentLiveRegionFilter = 'all'; // 'all' | 'nationwide' | 'restricted' | 'sido:<시도명>'
 let currentLiveEligibilityFilter = 'all'; // 'all' | 'eligible' | 'eligible_nationwide' | 'eligible_gyeonggi' | 'partial_joint' | 'check_doc' | 'ineligible'
 let COMPANY_LICENSE_CODE_SET_UI = new Set(['5021', '5022', '5026', '5027', '5028', '5029', '5031', '1259', '6039', '1169', '1468', '1426', '1469', '1470']);
+let COMPANY_DIRECT_PRODUCT_CODE_SET_UI = new Set(['8115169901', '8111159901', '8111159801']);
 
 function getEligibilityBadgeHtml(ev) {
   if (!ev) return '';
@@ -272,7 +273,7 @@ function toggleCompanyLicenseDrawer() {
   const willOpen = drawer.classList.contains('hidden');
   drawer.classList.toggle('hidden', !willOpen);
   if (txt) {
-    txt.innerText = willOpen ? '자사 보유 업등록 코드 닫기' : '자사 보유 업등록 코드 보기 (14종 · 직생 2종)';
+    txt.innerText = willOpen ? '자사 보유 업등록 코드 닫기' : '자사 보유 업등록 코드 보기 (14종 · 직생 3종)';
   }
 }
 
@@ -404,7 +405,7 @@ function renderLiveQualificationBox(p, isMobile = false) {
     }
 
     const dpTags = docDps.slice(0, 2).map(d => {
-      const isHeld = d.held !== undefined ? d.held : (d.code === '8115169901' || d.code === '8111159901');
+      const isHeld = d.held !== undefined ? d.held : COMPANY_DIRECT_PRODUCT_CODE_SET_UI.has(String(d.code || '').trim());
       if (isHeld) {
         return `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#e6f6f1] text-[#00835f] border border-[#96e3cb] whitespace-nowrap" title="규격서 원문 추출 · 자사 보유 직생: ${d.code} ${d.name}">직생: [${String(d.code).slice(0, 4)}] ${d.name} ✓</span>`;
       }
@@ -524,9 +525,9 @@ function renderLiveQualificationBox(p, isMobile = false) {
   const sizeLimit = (ev && ev.docEnterpriseSizeLimit) || p.docEnterpriseSizeLimit || null;
   if (sizeLimit) {
     if (sizeLimit.type === 'sme') {
-      extraTags.push(`<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#e6f6f1] text-[#00835f] border border-[#96e3cb] whitespace-nowrap" title="${sizeLimit.detail || '중소기업 확인서 보유'}">중소기업 제한 ✓</span>`);
+      extraTags.push(`<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#e6f6f1] text-[#00835f] border border-[#96e3cb] whitespace-nowrap" title="${sizeLimit.detail || '중소기업(중기업) 확인서 보유 충족'}">중소기업 제한 ✓</span>`);
     } else {
-      extraTags.push(`<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#fff9db] text-[#b76e00] border border-[#ffe066] whitespace-nowrap" title="${sizeLimit.detail || '소기업·소상공인 제한 공고'}">소기업·소상공인 제한 (확인서 확인)</span>`);
+      extraTags.push(`<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#fff0f0] text-[#c92a2a] border border-[#ffc9c9] whitespace-nowrap" title="${sizeLimit.detail || '소기업·소상공인 한정 (자사 중기업 불가)'}">소기업·소상공인 제한 ✕</span>`);
     }
   }
 
@@ -599,7 +600,7 @@ function renderDetailQualificationTable(p) {
 
     const dpHtml = docDps.length > 0
       ? `<div class="flex flex-wrap gap-1">` + docDps.map(d => {
-        const isHeld = d.held !== undefined ? d.held : (d.code === '8115169901' || d.code === '8111159901');
+        const isHeld = d.held !== undefined ? d.held : COMPANY_DIRECT_PRODUCT_CODE_SET_UI.has(String(d.code || '').trim());
         if (isHeld) {
           return `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#e6f6f1] text-[#00835f] border border-[#96e3cb]">[${d.code}] ${d.name} (자사 보유 ✓)</span>`;
         }
@@ -711,13 +712,13 @@ function renderDetailQualificationTable(p) {
       ev.missingCodes.map(m => `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-white border border-[#ffc9c9] text-[#c92a2a]">[${m.code}] ${m.name} ✕</span>`).join('') + '</div>'
       : '';
     const dpHint = ev.needsDirectProdCheck
-      ? '<div class="mt-1 text-[11px] text-[#087f5b]">· 세부품명(직생) 제한 공고입니다. 당사 보유 직생(8115169901 공간정보DB구축, 8111159901 정보시스템개발)과 첨부 공고문 대조를 권장합니다.</div>'
+      ? '<div class="mt-1 text-[11px] text-[#087f5b]">· 세부품명(직생) 제한 공고입니다. 당사 보유 직생(8115169901 공간정보DB구축, 8111159901 정보시스템개발, 8111159801 패키지SW개발및도입)과 첨부 공고문 대조를 권장합니다.</div>'
       : '';
     const sizeLimit = ev.docEnterpriseSizeLimit || p.docEnterpriseSizeLimit || null;
     const sizeHint = sizeLimit
       ? (sizeLimit.type === 'sme'
-        ? '<div class="mt-1 text-[11px] text-[#00835f]">· 중소기업 확인서 요건 공고입니다. (자사 중소기업 확인서 보유)</div>'
-        : '<div class="mt-1 text-[11px] text-[#b76e00]">· 공고문 원문상 <strong>소기업·소상공인(또는 벤처·창업기업)</strong> 제한 공고입니다. 자사 중·소기업·소상공인 확인서의 기업구분(소기업 해당 여부)을 확인해 주세요.</div>')
+        ? '<div class="mt-1 text-[11px] text-[#00835f]">· 중소기업 확인서 요건 공고입니다. (자사 중소기업·중기업 확인서 보유 충족)</div>'
+        : '<div class="mt-1 text-[11px] text-[#c92a2a]">· 공고문 원문상 <strong>소기업·소상공인 한정</strong> 입찰입니다. 자사는 <strong>중기업</strong>에 해당하므로 참여 불가합니다.</div>')
       : '';
 
     eligBannerHtml = `
@@ -727,7 +728,7 @@ function renderDetailQualificationTable(p) {
             <span class="font-bold">자사 업등록 코드 대조 판정:</span>
             ${getEligibilityBadgeHtml(ev)}
           </div>
-          <span class="text-[10px] opacity-80">경기도 고양시 본사 · 중소기업 확인서 · 업등록_및_코드_261125.xlsx 기준</span>
+          <span class="text-[10px] opacity-80">경기도 고양시 본사 · 중기업(중소기업) · 업등록 14종 기준</span>
         </div>
         <div class="mt-1 text-[11px] font-medium">${ev.reason}</div>
         ${matchedHtml}
@@ -2490,6 +2491,9 @@ async function fetchLiveBids(force = false, { isBackgroundPoll = false } = {}) {
       const versionChanged = lastLiveDataVersion !== -1 && nextVersion !== lastLiveDataVersion;
       lastLiveDataVersion = nextVersion;
 
+      if (summary.companyDirectProducts) {
+        COMPANY_DIRECT_PRODUCT_CODE_SET_UI = new Set(summary.companyDirectProducts.map(d => String(d.code || '').trim()).filter(Boolean));
+      }
       if (summary.companyLicenses) {
         COMPANY_LICENSE_CODE_SET_UI = new Set(summary.companyLicenses.map(l => String(l.code || '').trim()).filter(Boolean));
         renderCompanyLicenseDrawer(summary.companyLicenses, summary.companyDirectProducts);

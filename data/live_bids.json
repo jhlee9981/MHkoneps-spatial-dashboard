@@ -81,7 +81,9 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-17T04:18:13.406Z"
+    "qualificationFetchedAt": "2026-12-17T04:18:13.406Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "과업지시서(26년도 수소드론 수리_수정).hwpx"
   },
   {
     "bidNtceNo": "R26BK01910942-000",
@@ -769,7 +771,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:15.345Z"
@@ -1667,7 +1669,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:16.783Z"
@@ -1735,9 +1737,9 @@
     "docQualificationChecked": true,
     "noticeSourceFile": "입찰공고문(노후2차5_드론)).pdf",
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:17.357Z"
@@ -1925,9 +1927,9 @@
       }
     ],
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:17.915Z"
@@ -2583,7 +2585,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:18.891Z"
@@ -3575,9 +3577,10 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
-    "specDocParsedAt": "2026-12-17T04:18:55.010Z"
+    "specDocParsedAt": "2026-12-17T04:18:55.010Z",
+    "docQualificationChecked": true
   },
   {
     "bidNtceNo": "R26BK01900177-000",
@@ -5625,7 +5628,14 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-17T04:18:23.886Z"
+    "qualificationFetchedAt": "2026-12-17T04:18:23.886Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고문(재난안전상황실 드론 데이터 상황실 연계 구축).hwpx",
+    "docEnterpriseSizeLimit": {
+      "type": "small_enterprise",
+      "label": "소기업·소상공인 제한",
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
+    }
   },
   {
     "bidNtceNo": "R26BK01899206-000",
@@ -5730,7 +5740,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:24.106Z"
@@ -5945,7 +5955,9 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-17T04:18:24.491Z"
+    "qualificationFetchedAt": "2026-12-17T04:18:24.491Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "수의계약 공고문__[수의시담]2027년 K-GIS 솔루션 유지보수.hwpx"
   },
   {
     "bidNtceNo": "R26BK01895634-000",
@@ -6169,7 +6181,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:24.705Z"
@@ -6396,7 +6408,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:24.681Z"
@@ -6765,7 +6777,20 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-17T04:18:25.731Z"
+    "qualificationFetchedAt": "2026-12-17T04:18:25.731Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "☆입찰공고문_2027년 K-AMI GIS 및 Platform 시스템 유지보수 용역_재공고.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111229901",
+        "name": "소프트웨어유지및지원서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01896586-000",
@@ -7000,7 +7025,9 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-17T04:18:26.556Z"
+    "qualificationFetchedAt": "2026-12-17T04:18:26.556Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "1. 입찰공고문.hwpx"
   },
   {
     "bidNtceNo": "R26BK01895800-000",
@@ -7212,7 +7239,28 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-17T04:18:26.550Z"
+    "qualificationFetchedAt": "2026-12-17T04:18:26.550Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고문(2027년 가평군 공간정보통합관리시스템 SW 유지관리 용역).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      },
+      {
+        "code": "8111229901",
+        "name": "소프트웨어유지및지원서비스"
+      },
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "small_enterprise",
+      "label": "소기업·소상공인 제한",
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
+    }
   },
   {
     "bidNtceNo": "R26BK01896179-000",
@@ -7586,7 +7634,20 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-17T04:18:26.941Z"
+    "qualificationFetchedAt": "2026-12-17T04:18:26.941Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "입찰공고서(지방_1468_온서_공동_중기간(공간정보)_장기).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01893686-000",
@@ -7744,7 +7805,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:27.764Z"
@@ -7814,7 +7875,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:27.910Z"
@@ -7901,7 +7962,28 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-17T04:18:27.558Z"
+    "qualificationFetchedAt": "2026-12-17T04:18:27.558Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고문 [2027년 상수도 GIS 시스템 유지보수 용역].hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111159901",
+        "name": "정보시스템개발서비스"
+      },
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      },
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01892948-000",
@@ -8087,7 +8169,20 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-17T04:18:28.345Z"
+    "qualificationFetchedAt": "2026-12-17T04:18:28.345Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고문_공간정보 안심구역 포털 유지관리_하도급, 공동수급 허용.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01893001-000",
@@ -8192,7 +8287,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:28.463Z"
@@ -8841,7 +8936,7 @@
     "docEnterpriseSizeLimit": {
       "type": "sme",
       "label": "중소기업 제한",
-      "detail": "중소기업 확인서 요건 (자사 보유 충족)"
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:29.455Z"
@@ -9035,7 +9130,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:30.050Z"
@@ -9409,12 +9504,8 @@
     "summary": "공간정보산업진흥원에서 사전규격 공개 중인 2027년 공간정보 오픈플랫폼 유지보수사업입니다. (담당: 박정웅 / 070-4056-7866)",
     "noticeSourceFile": "2027년 공간정보 오픈플랫폼 유지보수 사업 제안요청서.hwpx",
     "regionRestrictedInDoc": false,
-    "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
-    },
-    "specDocParsedAt": "2026-12-17T04:18:55.554Z"
+    "specDocParsedAt": "2026-12-17T04:18:55.554Z",
+    "docQualificationChecked": true
   },
   {
     "bidNtceNo": "R26BK01889824-000",
@@ -9603,9 +9694,9 @@
     "docQualificationChecked": true,
     "noticeSourceFile": "입찰공고문(규격가격)_고정밀 작업지 공간정보 획득용 전동 플랫폼.hwpx",
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:31.208Z"
@@ -10002,7 +10093,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:31.833Z"
@@ -10089,7 +10180,9 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-17T04:18:32.230Z"
+    "qualificationFetchedAt": "2026-12-17T04:18:32.230Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "(재공고서) 27년 국가공간정보통합플랫폼(K-GeoP) 유지관리 및 운영지원.pdf"
   },
   {
     "bidNtceNo": "R26BK01888630-000",
@@ -10173,7 +10266,14 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-17T04:18:32.231Z"
+    "qualificationFetchedAt": "2026-12-17T04:18:32.231Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "1. 입찰공고(재공고).pdf",
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01888013-000",
@@ -10321,7 +10421,9 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-17T04:18:32.684Z"
+    "qualificationFetchedAt": "2026-12-17T04:18:32.684Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "[재공고] [보안] 2027년 국토위성영상 보안처리.hwpx"
   },
   {
     "bidNtceNo": "R26BK01887292-000",
@@ -10545,7 +10647,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:32.954Z"
@@ -11190,9 +11292,9 @@
       }
     ],
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:34.315Z"
@@ -11523,11 +11625,6 @@
         "name": "공간정보DB구축서비스"
       }
     ],
-    "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
-    },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:34.903Z"
   },
@@ -12488,7 +12585,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:36.122Z"
@@ -13340,9 +13437,9 @@
       }
     ],
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:37.095Z"
@@ -13568,9 +13665,9 @@
       }
     ],
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:37.971Z"
@@ -13853,9 +13950,9 @@
     "docQualificationChecked": true,
     "noticeSourceFile": "입찰공고문(재)-페이로드.hwpx",
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:38.995Z"
@@ -15221,7 +15318,24 @@
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-03T04:57:21.830Z",
     "reNtceYn": "Y",
-    "isReNotice": true
+    "isReNotice": true,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "1. 용역 입찰공고(재공고, 협상에의한계약) - 2027~2028년도 공간정보시스템 유지관리 용역(장기계속).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      },
+      {
+        "code": "8111229901",
+        "name": "소프트웨어유지및지원서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01876520-000",
@@ -15357,9 +15471,9 @@
     "docQualificationChecked": true,
     "noticeSourceFile": "[재공고문] AI·드론 산불감시시스템 구축.hwpx",
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:39.560Z"
@@ -15809,7 +15923,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고문(백연리 농어촌마을하수도 정비사업(GIS DB구축 용역)).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01876343-000",
@@ -15904,7 +16031,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     }
   },
   {
@@ -16033,7 +16160,19 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "Y",
-    "isReNotice": true
+    "isReNotice": true,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "입찰공고문2026-103(재공고).pdf",
+    "docDirectProducts": [
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      },
+      {
+        "code": "8111159901",
+        "name": "정보시스템개발서비스"
+      }
+    ]
   },
   {
     "bidNtceNo": "R26BK01876021-000",
@@ -16117,7 +16256,24 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "Y",
-    "isReNotice": true
+    "isReNotice": true,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "★(재공고)입찰공고문.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111159901",
+        "name": "정보시스템개발서비스"
+      },
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BD00310861",
@@ -16532,7 +16688,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "Y",
-    "isReNotice": true
+    "isReNotice": true,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "(재공고서) 용역_협상_SWO_국가_제한_국내_유지관리_1468_5억미만_공동,하도X,차등X,부정당위탁_서면(수정).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01873765-000",
@@ -17242,7 +17411,28 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고문(2027년 고양시 스마트 공간정보 통합플랫폼 유지보수).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      },
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      },
+      {
+        "code": "8111229901",
+        "name": "소프트웨어유지및지원서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "small_enterprise",
+      "label": "소기업·소상공인 제한",
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
+    }
   },
   {
     "bidNtceNo": "R26BK01872174-000",
@@ -17654,9 +17844,10 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
-    "specDocParsedAt": "2026-12-17T04:18:55.630Z"
+    "specDocParsedAt": "2026-12-17T04:18:55.630Z",
+    "docQualificationChecked": true
   },
   {
     "bidNtceNo": "R26BK01871104-000",
@@ -18057,7 +18248,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:41.510Z"
@@ -18525,9 +18716,9 @@
       }
     ],
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:42.092Z"
@@ -18599,7 +18790,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:42.450Z"
@@ -18882,9 +19073,9 @@
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-03T05:55:24.510Z",
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     }
   },
   {
@@ -19474,7 +19665,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고문.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01866448-000",
@@ -20779,7 +20983,14 @@
     "chgNtceRsn": "[변경공고] 공간정보 현행화 및 공간 사용현황 분석 용역",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공간정보 현행화 및 공간 사용현황 분석 용역 - (협상)입찰공고문.pdf",
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01861841-000",
@@ -21170,7 +21381,7 @@
     "docEnterpriseSizeLimit": {
       "type": "sme",
       "label": "중소기업 제한",
-      "detail": "중소기업 확인서 요건 (자사 보유 충족)"
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:43.790Z"
@@ -21429,7 +21640,14 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "입찰공고문(공간정보산업 해외진출 활성화 방안 마련 연구).hwpx",
+    "docEnterpriseSizeLimit": {
+      "type": "small_enterprise",
+      "label": "소기업·소상공인 제한",
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
+    }
   },
   {
     "bidNtceNo": "R26BK01862086-000",
@@ -21650,7 +21868,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:45.852Z"
@@ -22056,9 +22274,9 @@
     "docQualificationChecked": true,
     "noticeSourceFile": "산학협력단입찰공고 제2026-22호(구미드론특별자유화구역 소형 드론 스테이션 인프라 구축 용역).pdf",
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:45.362Z"
@@ -22650,7 +22868,24 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "전자공개 수의계약 견적제출 안내 공고(2027년 과천시 공간정보통합관리시스템 유지관리 용역).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      },
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "small_enterprise",
+      "label": "소기업·소상공인 제한",
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
+    }
   },
   {
     "bidNtceNo": "R26BK01858782-000",
@@ -23576,7 +23811,9 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "Y",
-    "isReNotice": true
+    "isReNotice": true,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "[재공고] 2027년 지도인쇄·공급 및 공간정보 활용도움터 운영.pdf"
   },
   {
     "bidNtceNo": "R26BK01853902-000",
@@ -23787,9 +24024,9 @@
       }
     ],
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:48.442Z"
@@ -23861,7 +24098,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:48.623Z"
@@ -23948,7 +24185,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "입찰공고서_R26BK01855524.pdf",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01855103-000",
@@ -24226,7 +24476,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고문[공도 진사도로(대로3 21호선) 개설공사 외 3개소 GIS DB 구축 용역].hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "small_enterprise",
+      "label": "소기업·소상공인 제한",
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
+    }
   },
   {
     "bidNtceNo": "R26BK01841060-000",
@@ -24739,7 +25002,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:49.530Z"
@@ -24826,7 +25089,27 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "[공고문] 2027년 전남광주통합특별시 공간정보시스템 통합 유지보수 용역.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111159901",
+        "name": "정보시스템개발서비스"
+      },
+      {
+        "code": "8111229901",
+        "name": "소프트웨어유지및지원서비스"
+      },
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      },
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ]
   },
   {
     "bidNtceNo": "R26BK01853590-000",
@@ -25561,7 +25844,20 @@
     "chgNtceRsn": "[변경공고] 2027년 공간정보시스템 통합유지보수 용역",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "☆(정정)공고문[2027년 공간정보시스템 통합유지보수 용역].hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01851657-000",
@@ -26560,7 +26856,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고서(지방_협상_대행_공동).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01849404-000",
@@ -26780,9 +27089,9 @@
       }
     ],
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:50.853Z"
@@ -27005,9 +27314,9 @@
       }
     ],
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:50.783Z"
@@ -27348,7 +27657,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:51.623Z"
@@ -27436,7 +27745,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "Y",
-    "isReNotice": true
+    "isReNotice": true,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "(붙임1) 재공고문-2027년 IFEZ 3차원공간정보서비스 유지보수 용역.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "small_enterprise",
+      "label": "소기업·소상공인 제한",
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
+    }
   },
   {
     "bidNtceNo": "R26BK01847795-000",
@@ -27614,7 +27936,15 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "2. 공고문(염곡지구 하수관로 정비사업 외 2개사업 GIS DB 구축 용역_최종).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ]
   },
   {
     "bidNtceNo": "R26BK01847755-000",
@@ -27792,7 +28122,9 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "2. 공고문(수리지구 하수관리 정비사업 외 5개사업 GIS DB 구축 용역_최종).hwpx"
   },
   {
     "bidNtceNo": "R26BK01848121-000",
@@ -28068,7 +28400,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:52.185Z"
@@ -28136,9 +28468,9 @@
     "docQualificationChecked": true,
     "noticeSourceFile": "입찰공고문-페이로드.hwpx",
     "docEnterpriseSizeLimit": {
-      "type": "small_enterprise",
-      "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:52.421Z"
@@ -30032,7 +30364,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:54.443Z"
@@ -30170,7 +30502,7 @@
     "docEnterpriseSizeLimit": {
       "type": "sme",
       "label": "중소기업 제한",
-      "detail": "중소기업 확인서 요건 (자사 보유 충족)"
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     },
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:54.449Z"
@@ -30900,7 +31232,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고문[대포지구 농어촌마을하수도 증설사업 GIS DB구축 용역].hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01841320-000",
@@ -31377,7 +31722,24 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "★(긴급)입찰공고문.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111159901",
+        "name": "정보시스템개발서비스"
+      },
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01839854-000",
@@ -31650,7 +32012,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "입찰공고서_R26BK01838911.pdf",
+    "docDirectProducts": [
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01839087-000",
@@ -31801,7 +32176,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고서(지방_협상_대행_장기_공동_1468_기술지원).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01837698-000",
@@ -32245,7 +32633,19 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-03T05:55:24.911Z"
+    "qualificationFetchedAt": "2026-12-03T05:55:24.911Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "1.입찰재공고문(2027년 항공사진통합플랫폼 유지보수 용역).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      },
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ]
   },
   {
     "bidNtceNo": "R26BK01836025-000",
@@ -32329,7 +32729,24 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "1. 용역 입찰공고(협상에의한계약) - 2027~2028년도 공간정보시스템 유지관리 용역(장기계속)_최종.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      },
+      {
+        "code": "8111229901",
+        "name": "소프트웨어유지및지원서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01837632-000",
@@ -32432,7 +32849,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "Y",
-    "isReNotice": true
+    "isReNotice": true,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "☆입찰공고문_INOS 2.0(응용SW)_재공고.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111229901",
+        "name": "소프트웨어유지및지원서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01836161-000",
@@ -32516,7 +32946,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "Y",
-    "isReNotice": true
+    "isReNotice": true,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "(재공고서) 용역_협상_SWO_국가_제한_국내_유지관리_1468_20억미만_공동이행_하도급사전승인_차등3점_자체.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01835143-000",
@@ -32600,7 +33043,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "Y",
-    "isReNotice": true
+    "isReNotice": true,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "재공고서(지방_협상_1468_공동_온서_유지관리)_의정부시.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01835915-000",
@@ -32684,7 +33140,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "입찰공고서.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01833663-000",
@@ -33156,7 +33625,20 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-03T05:55:24.911Z"
+    "qualificationFetchedAt": "2026-12-03T05:55:24.911Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "입찰공고서_(2027년 위성영상분석시스템 유지관리 용역).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01832175-000",
@@ -33240,7 +33722,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "Y",
-    "isReNotice": true
+    "isReNotice": true,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "(재)공고문(공간정보 품질관리시스템 운영 및 유지관리).pdf",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01830982-000",
@@ -33606,7 +34101,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "(붙임1) 공고문-2027년 IFEZ 3차원공간정보서비스 유지보수 용역.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "small_enterprise",
+      "label": "소기업·소상공인 제한",
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
+    }
   },
   {
     "bidNtceNo": "R26BK01826878-000",
@@ -34427,7 +34935,19 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "1. 입찰공고문2026-103.pdf",
+    "docDirectProducts": [
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      },
+      {
+        "code": "8111159901",
+        "name": "정보시스템개발서비스"
+      }
+    ]
   },
   {
     "bidNtceNo": "R26BK01823916-000",
@@ -34511,7 +35031,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고서(지방_협상_대행_공동_1468).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01824802-000",
@@ -34595,7 +35128,24 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "Y",
-    "isReNotice": true
+    "isReNotice": true,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "1. 입찰공고문_서울특별시 재무공고 제2026-2560호.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      },
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01824584-000",
@@ -34778,7 +35328,14 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "Y",
-    "isReNotice": true
+    "isReNotice": true,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "1. 입찰공고문.hwpx",
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01819376-000",
@@ -34934,7 +35491,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "(공고서)서천군 종천 당정지구 농어촌마을하수도 정비사업 GIS DB 구축 용역_261111.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01821974-000",
@@ -35256,7 +35826,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "01 공고문.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01821886-000",
@@ -35325,7 +35908,7 @@
     "docEnterpriseSizeLimit": {
       "type": "small_enterprise",
       "label": "소기업·소상공인 제한",
-      "detail": "소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)"
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
     }
   },
   {
@@ -35857,7 +36440,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "(공고서) 용역_협상_SWO_국가_제한_국내_유지관리_1468_5억미만_공동,하도X,차등X,부정당위탁_서면(수정).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01819331-000",
@@ -35976,7 +36572,9 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-03T05:55:25.739Z"
+    "qualificationFetchedAt": "2026-12-03T05:55:25.739Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "붙임. 공고문(긴급).pdf"
   },
   {
     "bidNtceNo": "R26BK01819309-000",
@@ -36822,7 +37420,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "입찰공고문(2027년 공간정보사업 공유 및 관리시스템 유지관리).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01814013-000",
@@ -37080,7 +37691,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "☆입찰공고문_INOS 2.0(응용SW).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111229901",
+        "name": "소프트웨어유지및지원서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01815440-000",
@@ -37164,7 +37788,19 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-03T05:55:25.745Z"
+    "qualificationFetchedAt": "2026-12-03T05:55:25.745Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "1.입찰공고문(2027년 항공사진통합플랫폼 유지보수 용역).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      },
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ]
   },
   {
     "bidNtceNo": "R26BK01813104-000",
@@ -37639,7 +38275,20 @@
     },
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
-    "qualificationFetchedAt": "2026-12-03T05:55:25.487Z"
+    "qualificationFetchedAt": "2026-12-03T05:55:25.487Z",
+    "docQualificationChecked": true,
+    "noticeSourceFile": "입찰공고문(2027 항공사진 판독시스템)(수정).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "small_enterprise",
+      "label": "소기업·소상공인 제한",
+      "detail": "소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)"
+    }
   },
   {
     "bidNtceNo": "R26BK01812769-000",
@@ -38413,7 +39062,9 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "(공고서) 27년 국가공간정보통합플랫폼(K-GeoP) 유지관리 및 운영지원.pdf"
   },
   {
     "bidNtceNo": "R26BK01810655-000",
@@ -38593,7 +39244,20 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고문(문산 파주 하수관로 정비사업 전산화용역(GIS DB구축)(전체분)).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01811777-000",
@@ -38742,7 +39406,47 @@
     "chgNtceRsn": "",
     "isCancelled": false,
     "reNtceYn": "N",
-    "isReNotice": false
+    "isReNotice": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "1.입찰공고문(2027년 공간정보시스템 통합유지보수 용역).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111159801",
+        "name": "패키지소프트웨어개발및도입서비스"
+      },
+      {
+        "code": "8111159901",
+        "name": "정보시스템개발서비스"
+      },
+      {
+        "code": "8111179901",
+        "name": "세부품명(8111179901)"
+      },
+      {
+        "code": "8111181101",
+        "name": "운영위탁서비스"
+      },
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      },
+      {
+        "code": "8111200201",
+        "name": "세부품명(8111200201)"
+      },
+      {
+        "code": "8111200202",
+        "name": "세부품명(8111200202)"
+      },
+      {
+        "code": "8111219901",
+        "name": "세부품명(8111219901)"
+      },
+      {
+        "code": "8111229901",
+        "name": "소프트웨어유지및지원서비스"
+      }
+    ]
   },
   {
     "bidNtceNo": "R26BK01810587-000",
@@ -38824,7 +39528,24 @@
     "isPreSpec": false,
     "ntceKindNm": "등록공고",
     "chgNtceRsn": "",
-    "isCancelled": false
+    "isCancelled": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "붙임_공고서(2027년 새만금 공간정보시스템 관리 및 기능개선 용역).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      },
+      {
+        "code": "8111159901",
+        "name": "정보시스템개발서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01810156-000",
@@ -38906,7 +39627,24 @@
     "isPreSpec": false,
     "ntceKindNm": "재공고",
     "chgNtceRsn": "",
-    "isCancelled": false
+    "isCancelled": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "1. 입찰공고문_서울특별시 재무공고 제2026-2418호.hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111159901",
+        "name": "정보시스템개발서비스"
+      },
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01810165-000",
@@ -38974,7 +39712,7 @@
     "docEnterpriseSizeLimit": {
       "type": "sme",
       "label": "중소기업 제한",
-      "detail": "중소기업 확인서 요건 (자사 보유 충족)"
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
     }
   },
   {
@@ -39644,7 +40382,20 @@
     "isPreSpec": false,
     "ntceKindNm": "등록공고",
     "chgNtceRsn": "",
-    "isCancelled": false
+    "isCancelled": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고문(파주시 노후 하수관로 정비사업(GIS DB구축 용역)(전체분)).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01807680-000",
@@ -40125,7 +40876,20 @@
     "isPreSpec": false,
     "ntceKindNm": "등록공고",
     "chgNtceRsn": "",
-    "isCancelled": false
+    "isCancelled": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "입찰공고서(지방+1468+유지관리+조평(온서)+공동).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01801584-000",
@@ -40188,7 +40952,20 @@
     "licenseSource": "koneps_api",
     "ntceKindNm": "등록공고",
     "chgNtceRsn": "",
-    "isCancelled": false
+    "isCancelled": false,
+    "docQualificationChecked": true,
+    "noticeSourceFile": "공고서((긴급)2027년 안산시 공간정보시스템 통합 운영·유지관리 용역(협상에 의한 계약)).hwpx",
+    "docDirectProducts": [
+      {
+        "code": "8111189901",
+        "name": "정보시스템유지관리서비스"
+      }
+    ],
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    }
   },
   {
     "bidNtceNo": "R26BK01801364-001",

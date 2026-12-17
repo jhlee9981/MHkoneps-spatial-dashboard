@@ -29,6 +29,7 @@ const BASE_ENDPOINT = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService02
 const PRESPEC_BASE_ENDPOINT = "https://apis.data.go.kr/1230000/ao/HrcspSsstndrdInfoService";
 const DEFAULT_SEARCH_KEYWORDS = ["공간정보", "도로대장", "GIS", "지하시설물", "항공사진", "위성영상", "측량", "드론", "BIM"];
 const { parseBidNoticeQualifications, parsePreSpecDocumentQualifications } = require('./noticeParser');
+const { evaluateCompanyEligibility } = require('./companyEligibility');
 
 function isCancelledNotice(item) {
   if (!item) return false;
@@ -656,13 +657,19 @@ async function enrichBidsWithQualifications(bids = [], {
           b.licenseLimitGroups = licRes.groups || {};
           b.licenseSource = b.licenseLimits.length > 0 ? "koneps_api" : "none";
 
-          // 전산 업종코드가 비어있는 경우 공식 공고문 첨부파일(.hwpx/.pdf/.hwp) 원문에서 입찰참가자격 파싱 보강
-          if (b.licenseLimits.length === 0) {
+          // 1) 전산 업종코드가 비어있는 경우: 공식 공고문 첨부파일 원문에서 업종·직생·기업규모 파싱 보강
+          // 2) 전산 업종코드가 있더라도 지역·업종을 충족(지원 가능 후보)하는 경우: 공고문 원문에서 '소기업·소상공인 한정' 여부 보강 확인
+          const needsNoticeDocForLicenses = b.licenseLimits.length === 0;
+          const needsNoticeDocForEnterpriseSize =
+            !needsNoticeDocForLicenses &&
+            evaluateCompanyEligibility({ ...b, qualificationFetched: true }).status === 'eligible';
+
+          if (needsNoticeDocForLicenses || needsNoticeDocForEnterpriseSize) {
             const docRes = await parseBidNoticeQualifications(b, { fetchBidAttachments, serviceKey: cleanKey });
             b.docQualificationChecked = true;
             if (docRes && docRes.parsed) {
               b.noticeSourceFile = docRes.sourceFile || null;
-              if (docRes.licenses && docRes.licenses.length > 0) {
+              if (needsNoticeDocForLicenses && docRes.licenses && docRes.licenses.length > 0) {
                 b.licenseLimits = docRes.licenses;
                 b.licenseLimitGroups = docRes.groups || {};
                 b.licenseSource = "notice_doc";
@@ -673,7 +680,7 @@ async function enrichBidsWithQualifications(bids = [], {
               if (docRes.enterpriseSizeLimit) {
                 b.docEnterpriseSizeLimit = docRes.enterpriseSizeLimit;
               }
-              if (docRes.regionRestrictedInDoc) {
+              if (needsNoticeDocForLicenses && docRes.regionRestrictedInDoc) {
                 b.regionRestrictedInDoc = true;
               }
             }

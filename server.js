@@ -637,7 +637,8 @@ const server = http.createServer(async (req, res) => {
         checkDoc: bids.filter(b => b.companyEligibility?.status === 'check_doc').length,
         ineligible: bids.filter(b => b.companyEligibility?.status === 'ineligible').length,
         ineligibleRegion: bids.filter(b => b.companyEligibility?.status === 'ineligible' && b.companyEligibility.ineligibleType === 'region').length,
-        ineligibleLicense: bids.filter(b => b.companyEligibility?.status === 'ineligible' && b.companyEligibility.ineligibleType === 'license').length
+        ineligibleLicense: bids.filter(b => b.companyEligibility?.status === 'ineligible' && b.companyEligibility.ineligibleType === 'license').length,
+        ineligibleEnterpriseSize: bids.filter(b => b.companyEligibility?.status === 'ineligible' && b.companyEligibility.ineligibleType === 'enterprise_size').length
       };
 
       const stageSummary = {

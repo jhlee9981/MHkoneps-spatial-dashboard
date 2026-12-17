@@ -480,20 +480,36 @@ function parseQualificationsFromText(fullText) {
   // 지역제한 문구 확인 (전산에 지역이 누락된 경우 보조 확인용)
   const regionRestrictedInDoc = /(?:주된\s*영업소의?\s*소재지|본사\s*소재지)[^.\n]{0,60}(?:두|있어야|소재한)/.test(compact);
 
-  // 기업규모 제한 문구 확인 (소기업·소상공인 / 중소기업 확인서 요건) - PDF 줄바꿈 분절 대응을 위해 공백 정규화
+  // 기업규모 제한 문구 확인 (소기업·소상공인 한정 vs 중소기업 제한) - PDF 줄바꿈 분절 대응을 위해 공백 정규화
   const flat = compact.replace(/\s+/g, ' ');
+  // '중·소기업', '중소기업', '중기업, 소기업' 등 중기업 포함 표현은 소기업 한정 오매칭 방지를 위해 치환 후 판별
+  const withoutSmeCompound = flat
+    .replace(/중\s*[·ㆍ•∙‧・.,/\-]\s*소기업/g, '중소기업')
+    .replace(/중기업\s*(?:[·ㆍ•∙‧・.,/\-]|및|또는)\s*소기업/g, '중소기업')
+    .replace(/중소기업/g, 'SME_TERM');
+
+  const isStrictSmallEnterprise =
+    /(?:따른|의한)\s*소기업(?:자)?(?:\s*[,·ㆍ•∙‧・/]|\s*또는|\s*및|\s*\()/.test(withoutSmeCompound) ||
+    /(?:^|[\s(「『'"])소기업(?:자)?\s*(?:또는|및|,)\s*(?:「[^」]{0,35}」[^.]{0,25})?소상공인/.test(withoutSmeCompound) ||
+    /소기업\s*[·ㆍ•∙‧・/]\s*소상공인\s*(?:제한|한정|간\s*(?:제한\s*)?경쟁|으로\s*제한|만\s*참가|대상)/.test(withoutSmeCompound) ||
+    /소기업\s*\(\s*소상공인\s*포함\s*\)/.test(withoutSmeCompound) ||
+    /(?:국가계약법|국가를\s*당사자로\s*하는\s*계약에\s*관한\s*법률)\s*시행령\s*제21조제1항제10호/.test(flat);
+
+  const isGeneralSme =
+    /중소기업자\s*간\s*(?:제한\s*)?경쟁|중\s*[·ㆍ•∙‧・.,/\-]?\s*소기업자|중(?:기업\s*(?:[·ㆍ•∙‧・.,/\-]|및|또는)|[·ㆍ•∙‧・.,/\-])?\s*소기업\s*(?:[·ㆍ•∙‧・.,/\-]|및|또는)\s*소상공인\s*확인서|중소기업\s*(?:\(소상공인\)\s*)?확인서|중소기업\s*(?:또는|및)\s*소상공인/.test(flat);
+
   let enterpriseSizeLimit = null;
-  if (/소기업[^.]{0,60}소상공인|소기업\s*또는\s*소상공인|중소기업기본법[^.]{0,60}소기업/.test(flat)) {
+  if (isStrictSmallEnterprise) {
     enterpriseSizeLimit = {
       type: 'small_enterprise',
       label: '소기업·소상공인 제한',
-      detail: '소기업·소상공인·벤처·창업기업 확인서 요건 (중소기업 확인서 기업구분 확인)'
+      detail: '소기업·소상공인 한정 입찰 (자사 중기업 참여 불가)'
     };
-  } else if (/중소기업자\s*간\s*경쟁|중소기업\s*확인서|중[·.\s]*소기업[·.\s]*소상공인\s*확인서|중소기업기본법[^.]{0,60}중소기업/.test(flat)) {
+  } else if (isGeneralSme) {
     enterpriseSizeLimit = {
       type: 'sme',
       label: '중소기업 제한',
-      detail: '중소기업 확인서 요건 (자사 보유 충족)'
+      detail: '중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족'
     };
   }
 

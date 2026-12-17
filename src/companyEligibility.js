@@ -1,5 +1,5 @@
 /**
- * 자사 보유 업등록 코드(14종) + 직접생산확인증명서(2종) + 본사 소재지(경기도 고양시) 기반
+ * 자사 보유 업등록 코드(14종) + 직접생산확인증명서(3종) + 본사 소재지(경기도 고양시) 기반
  * 조달청 입찰 지원 가능 여부 정밀 판정 엔진
  * 출처: 업등록_및_코드_261125.xlsx & 보유 업종(항공기사용사업·초경량비행장치사용사업 추가) & 자사 본사(경기도 고양시)
  */
@@ -9,7 +9,8 @@ const COMPANY_PROFILE = {
   headquartersSigungu: '고양시',
   headquartersLabel: '경기도 고양시',
   hasSmeCertificate: true,
-  smeCertLabel: '중소기업 확인서 보유'
+  enterpriseTier: 'medium', // 중기업 (중소기업 제한 충족, 소기업·소상공인 한정 불가)
+  smeCertLabel: '중소기업(중기업) 확인서 보유'
 };
 
 const COMPANY_LICENSES = [
@@ -35,7 +36,8 @@ const COMPANY_LICENSES = [
 
 const COMPANY_DIRECT_PRODUCTS = [
   { category: '직접생산확인', code: '8115169901', name: '공간정보DB구축서비스', shortName: '공간정보DB구축' },
-  { category: '직접생산확인', code: '8111159901', name: '정보시스템개발서비스', shortName: '정보시스템개발' }
+  { category: '직접생산확인', code: '8111159901', name: '정보시스템개발서비스', shortName: '정보시스템개발' },
+  { category: '직접생산확인', code: '8111159801', name: '패키지소프트웨어개발및도입서비스', shortName: '패키지SW개발및도입' }
 ];
 
 const COMPANY_LICENSE_CODE_SET = new Set(COMPANY_LICENSES.map(l => l.code));
@@ -194,18 +196,30 @@ function evaluateCompanyEligibility(bid) {
       ? ` · 직생 ${preDocDps.map(d => `[${d.code}] ${d.name}(${d.held ? '보유' : '미보유'})`).join(', ')}`
       : '';
 
+    const preSizeLimit = bid?.docEnterpriseSizeLimit || null;
+    const preSizeNote = preSizeLimit
+      ? (preSizeLimit.type === 'small_enterprise' && COMPANY_PROFILE.enterpriseTier !== 'small'
+        ? ' · 소기업·소상공인 한정(자사 중기업 미충족)'
+        : ' · 중소기업 제한(중기업 확인서 충족)')
+      : '';
+
     if (preSpecMatchState === 'all_held') {
-      label = '사전규격 · 업종충족';
-      reason = `규격서 원문 분석: 추출 업종 ${matchedCodes.length}종 자사 보유 충족${dpSummary} (본공고 시 최종 확정)`;
+      label = (preSizeLimit?.type === 'small_enterprise' && COMPANY_PROFILE.enterpriseTier !== 'small')
+        ? '사전규격 · 소기업제한'
+        : '사전규격 · 업종충족';
+      reason = `규격서 원문 분석: 추출 업종 ${matchedCodes.length}종 자사 보유 충족${dpSummary}${preSizeNote} (본공고 시 최종 확정)`;
     } else if (preSpecMatchState === 'partial') {
       label = '사전규격 · 미보유포함';
-      reason = `규격서 원문 분석: 일부 보유(${matchedCodes.map(m => m.code).join(',')}) / 미보유(${missingCodes.map(m => `[${m.code}] ${m.name}`).join(', ')})${dpSummary}`;
+      reason = `규격서 원문 분석: 일부 보유(${matchedCodes.map(m => m.code).join(',')}) / 미보유(${missingCodes.map(m => `[${m.code}] ${m.name}`).join(', ')})${dpSummary}${preSizeNote}`;
     } else if (preSpecMatchState === 'missing') {
       label = '사전규격 · 미보유포함';
-      reason = `규격서 원문 분석: 미보유 업종(${missingCodes.map(m => `[${m.code}] ${m.name}`).join(', ')})${dpSummary}`;
+      reason = `규격서 원문 분석: 미보유 업종(${missingCodes.map(m => `[${m.code}] ${m.name}`).join(', ')})${dpSummary}${preSizeNote}`;
     } else if (preDocDps.length > 0) {
       label = '사전규격 · 직생확인';
-      reason = `규격서 원문 분석: 업종 미기재${dpSummary} (본공고 시 최종 확정)`;
+      reason = `규격서 원문 분석: 업종 미기재${dpSummary}${preSizeNote} (본공고 시 최종 확정)`;
+    } else if (preSizeLimit?.type === 'small_enterprise' && COMPANY_PROFILE.enterpriseTier !== 'small') {
+      label = '사전규격 · 소기업제한';
+      reason = `규격서 원문 분석: 업종 미기재${preSizeNote} (본공고 시 최종 확정)`;
     }
 
     return {
@@ -222,6 +236,7 @@ function evaluateCompanyEligibility(bid) {
       licenseSource: bid?.licenseSource || (preLics.length > 0 ? 'spec_doc' : 'prespec_none'),
       noticeSourceFile: bid?.noticeSourceFile || null,
       docDirectProducts: preDocDps,
+      docEnterpriseSizeLimit: preSizeLimit,
       regionStatus: 'prespec',
       regionLabel: bid?.regionRestrictedInDoc ? '규격서 내 지역제한 문구 있음 (본공고 확정)' : '사전규격 (본공고 시 확정)',
       companySido: COMPANY_PROFILE.headquartersSido
@@ -332,6 +347,21 @@ function evaluateCompanyEligibility(bid) {
     };
   }
 
+  // (A-2) 소기업·소상공인 한정 공고 -> 자사 중기업으로 참여 불가
+  const sizeLimit = bid?.docEnterpriseSizeLimit || null;
+  if (sizeLimit && sizeLimit.type === 'small_enterprise' && COMPANY_PROFILE.enterpriseTier !== 'small') {
+    const licSummaryNote = licStatus === 'ok'
+      ? `업종(${totalReq}/${totalReq})은 충족하나 `
+      : (missingCodes.length > 0 ? `미보유 업종(${missingCodes.map(m => `[${m.code}] ${m.name}`).join(', ')}) 및 ` : '');
+    return {
+      ...baseMeta,
+      status: 'ineligible',
+      ineligibleType: 'enterprise_size',
+      label: '지원 불가',
+      reason: `${licSummaryNote}소기업·소상공인 한정 입찰 (자사 기업구분: 중기업 — 참여 불가)`
+    };
+  }
+
   // (B) 업종 100% 충족
   if (licStatus === 'ok') {
     const subNote = matchedCodes.some(m => m.isSubstitute) ? ' (허용대체 포함)' : '';
@@ -351,11 +381,8 @@ function evaluateCompanyEligibility(bid) {
       dpNote = ' · 직생(세부품명) 공고서 확인';
     }
 
-    const sizeLimit = bid?.docEnterpriseSizeLimit || null;
-    const sizeNote = sizeLimit
-      ? (sizeLimit.type === 'sme'
-        ? ' · 중소기업 제한 (확인서 보유)'
-        : ' · 소기업·소상공인 제한 (중소기업 확인서 구분 확인)')
+    const sizeNote = (sizeLimit && sizeLimit.type === 'sme')
+      ? ' · 중소기업 제한 (중기업 확인서 충족)'
       : '';
 
     if (regionEval.ok) {
