@@ -88,17 +88,14 @@ let lastLiveFetchTime = 0;
 let lastLiveAttemptTime = 0;
 let lastLiveFetchError = null;
 let liveDataVersion = 0;
-const LIVE_CACHE_TTL_MS = 15 * 60 * 1000; // 15분 캐시 (Stale-While-Revalidate 패턴)
-const LIVE_RETRY_COOLDOWN_MS = 60 * 1000; // 실패/0건 수신 시 1분 뒤 재시도 허용
+const LIVE_CACHE_TTL_MS = 60 * 60 * 1000; // 60분 캐시 (17개 키워드 일일 트래픽 절감 + 수동 즉시갱신 지원)
+const LIVE_RETRY_COOLDOWN_MS = 5 * 60 * 1000; // 실패/트래픽 초과 시 5분 뒤 재시도 허용
 let inFlightRealtimePromise = null;
 let inFlightIncludesApiFetch = false;
 
 function matchesAnyDefaultKeyword(title) {
   if (!title) return false;
-  const lower = String(title).toLowerCase();
-  return DEFAULT_SEARCH_KEYWORDS.some(kw =>
-    lower.includes(kw.toLowerCase()) && isValidKeywordMatch(title, kw)
-  );
+  return DEFAULT_SEARCH_KEYWORDS.some(kw => isValidKeywordMatch(title, kw));
 }
 
 function filterValidLiveBids(bids) {
@@ -522,7 +519,7 @@ const server = http.createServer(async (req, res) => {
         const crossMatch = findCrossMatch(b, projects, recFamilies);
         const derivedKws = Array.from(new Set([
           ...(Array.isArray(b.searchKeywords) ? b.searchKeywords.filter(kw => isValidKeywordMatch(b.bidNtceNm || '', kw)) : []),
-          ...DEFAULT_SEARCH_KEYWORDS.filter(kw => (b.bidNtceNm || '').toLowerCase().includes(kw.toLowerCase()) && isValidKeywordMatch(b.bidNtceNm || '', kw))
+          ...DEFAULT_SEARCH_KEYWORDS.filter(kw => isValidKeywordMatch(b.bidNtceNm || '', kw))
         ]));
         const prtcptPsblRgns = Array.isArray(b.prtcptPsblRgns) ? b.prtcptPsblRgns : [];
         const licenseLimits = Array.isArray(b.licenseLimits) ? b.licenseLimits : [];

@@ -106,7 +106,7 @@
         class="gov-card p-3 sm:p-3.5 bg-white border border-[#dcdfe3] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="flex items-center flex-wrap gap-x-2 gap-y-0.5">
           <span class="text-xs font-bold text-[#071952] shrink-0">데이터 조회 모드:</span>
-          <span class="text-xs text-[#6c757d] break-keep">조달청 OpenAPI 실시간 연계 (공간정보 · 도로대장 · GIS · 지하시설물 · 항공사진 · 위성영상 · 측량 · 드론 · BIM)</span>
+          <span class="text-xs text-[#6c757d] break-keep">조달청 OpenAPI 실시간 연계 (17개 키워드: 공간정보 · 도로대장 · GIS · 지하시설물 · 항공사진 · 위성영상 · 측량 · 드론 · BIM · 디지털트윈 · 국토이용 · 지형도면 · 기준점 · 위치탐사 · 지하공간 · 지하정보 · 부동산종합공부)</span>
         </div>
 
         <!-- 4단 전환 세그먼트 버튼 (접수중 / 마감 / 계약완료 / 전체 통합) -->
@@ -138,7 +138,7 @@
             <span id="strip-live-count" class="text-xl sm:text-2xl font-black text-[#1543a3]">12</span>
             <span class="text-xs text-[#1543a3] font-bold">건</span>
           </div>
-          <span class="text-[10px] text-[#6c757d]">공간정보 · 도로대장 · GIS · 지하시설물 · 항공사진 · 위성영상 · 측량 · 드론 · BIM</span>
+          <span class="text-[10px] text-[#6c757d]">공간정보 · GIS · 디지털트윈 · 국토이용 · 지형도면 · 기준점 · 부동산종합공부 등 17개 키워드</span>
         </div>
         <div class="p-3 bg-[#f8f9fa] rounded border border-[#dee2e6]">
           <span class="text-[11px] font-semibold text-[#495057] block mb-0.5">합산 배정예산</span>
@@ -306,7 +306,7 @@
 
           <!-- 실시간 검색 키워드 필터 칩 -->
           <div id="live-keyword-filters"
-            class="flex items-center space-x-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+            class="flex items-center flex-wrap gap-1.5 pb-1 text-xs">
             <span class="text-[#071952] font-bold shrink-0 px-1 py-0.5">검색키워드:</span>
             <button onclick="setLiveKeywordFilter('all')"
               class="live-kw-chip active shrink-0 px-2.5 py-1 rounded text-xs font-semibold border border-[#1543a3] bg-[#eef4ff] text-[#1543a3]"
@@ -338,6 +338,30 @@
             <button onclick="setLiveKeywordFilter('BIM')"
               class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
               data-live-kw="BIM">BIM (<span id="badge-live-kw-BIM">0</span>)</button>
+            <button onclick="setLiveKeywordFilter('디지털트윈')"
+              class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-kw="디지털트윈">디지털트윈 (<span id="badge-live-kw-디지털트윈">0</span>)</button>
+            <button onclick="setLiveKeywordFilter('국토이용')"
+              class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-kw="국토이용">국토이용 (<span id="badge-live-kw-국토이용">0</span>)</button>
+            <button onclick="setLiveKeywordFilter('지형도면')"
+              class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-kw="지형도면">지형도면 (<span id="badge-live-kw-지형도면">0</span>)</button>
+            <button onclick="setLiveKeywordFilter('기준점')"
+              class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-kw="기준점">기준점 (<span id="badge-live-kw-기준점">0</span>)</button>
+            <button onclick="setLiveKeywordFilter('위치탐사')"
+              class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-kw="위치탐사">위치탐사 (<span id="badge-live-kw-위치탐사">0</span>)</button>
+            <button onclick="setLiveKeywordFilter('지하공간')"
+              class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-kw="지하공간">지하공간 (<span id="badge-live-kw-지하공간">0</span>)</button>
+            <button onclick="setLiveKeywordFilter('지하정보')"
+              class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-kw="지하정보">지하정보 (<span id="badge-live-kw-지하정보">0</span>)</button>
+            <button onclick="setLiveKeywordFilter('부동산종합공부')"
+              class="live-kw-chip shrink-0 px-2.5 py-1 rounded text-xs border border-[#dee2e6] bg-white text-[#495057]"
+              data-live-kw="부동산종합공부">부동산종합공부 (<span id="badge-live-kw-부동산종합공부">0</span>)</button>
           </div>
 
           <!-- 실시간 지역제한 필터 칩 -->
@@ -1022,7 +1046,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block text-[11px] font-semibold text-[#6c757d] mb-1">검색 키워드 (쉼표 구분)</label>
-            <input type="text" id="input-openapi-keyword" value="공간정보, 도로대장, GIS, 지하시설물, 항공사진, 위성영상, 측량, 드론, BIM"
+            <input type="text" id="input-openapi-keyword" value="공간정보, 도로대장, GIS, 지하시설물, 항공사진, 위성영상, 측량, 드론, BIM, 디지털트윈, 국토이용, 지형도면, 기준점, 위치탐사, 지하공간, 지하정보, 부동산종합공부"
               class="w-full text-xs bg-white border border-[#ced4da] rounded px-3 py-2 text-[#212529]">
           </div>
           <div>

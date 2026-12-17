@@ -27,7 +27,20 @@ function normalizeServiceKey(key) {
 const DEFAULT_SERVICE_KEY = normalizeServiceKey(process.env.KONEPS_API_KEY || "");
 const BASE_ENDPOINT = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService02";
 const PRESPEC_BASE_ENDPOINT = "https://apis.data.go.kr/1230000/ao/HrcspSsstndrdInfoService";
-const DEFAULT_SEARCH_KEYWORDS = ["공간정보", "도로대장", "GIS", "지하시설물", "항공사진", "위성영상", "측량", "드론", "BIM"];
+const DEFAULT_SEARCH_KEYWORDS = [
+  "공간정보", "도로대장", "GIS", "지하시설물", "항공사진", "위성영상",
+  "측량", "드론", "BIM",
+  "디지털트윈", "국토이용", "지형도면", "기준점", "위치탐사", "지하공간", "지하정보", "부동산종합공부"
+];
+// OpenAPI 호출 시 띄어쓰기 변형까지 포착하기 위한 검색어 매핑 (예: '디지털트윈' -> '트윈' 조회 후 정규식 검증)
+const KEYWORD_API_QUERY_MAP = {
+  "디지털트윈": "트윈",
+  "디지털 트윈": "트윈"
+};
+function getApiQueryForKeyword(kw) {
+  const trimmed = String(kw || "").trim();
+  return KEYWORD_API_QUERY_MAP[trimmed] || trimmed;
+}
 const { parseBidNoticeQualifications, parsePreSpecDocumentQualifications } = require('./noticeParser');
 const { evaluateCompanyEligibility } = require('./companyEligibility');
 
@@ -58,8 +71,8 @@ function isReNotice(item) {
 
 function inferCategory(title) {
   const t = title || "";
-  if (/디지털트윈|3차원|3D|실감모형|LOD|가상공간|(?:^|[^A-Za-z])BIM(?:[^A-Za-z]|$)/i.test(t)) return "디지털트윈/융합";
-  if (/DB|데이터|측량|드론|무인비행|전산화|갱신|구축|수치지도|지적|지하매설물|지하시설물|도로대장|항공사진|정사영상|위성영상|원격탐사/.test(t)) return "DB/데이터구축";
+  if (/디지털\s*트윈|3차원|3D|실감모형|LOD|가상공간|(?:^|[^A-Za-z])BIM(?:[^A-Za-z]|$)/i.test(t)) return "디지털트윈/융합";
+  if (/DB|데이터|측량|드론|무인비행|전산화|갱신|구축|수치지도|지적|지형도면|기준점|위치탐사|지하공간|지하정보|지하매설물|지하시설물|도로대장|항공사진|정사영상|위성영상|원격탐사/.test(t)) return "DB/데이터구축";
   if (/유지보수|유지관리|운영|위탁운영|모니터링|헬프데스크/.test(t)) return "유지보수/운영";
   if (/연구|기획|전략|ISP|실태조사|방안|평가|타당성/.test(t)) return "기획/연구/ISP";
   return "시스템/SW구축";
@@ -79,14 +92,17 @@ function inferKeyThemes(title) {
     "공간정보": /공간정보/,
     "도로대장": /도로대장|도로관리|도로시설물/,
     "GIS": /gis|지리정보/i,
-    "디지털트윈": /디지털트윈|가상도시/,
+    "디지털트윈": /디지털\s*트윈|가상도시/,
     "3D/3차원": /3차원|3D|LOD/,
-    "지하시설물": /지하공간|지하시설물|지하매설물|상하수도|가스배관/,
+    "지하시설물": /지하공간|지하정보|지하시설물|지하매설물|위치탐사|상하수도|가스배관/,
     "항공사진": /항공사진|정사영상|공간영상|도화/,
     "위성영상": /위성영상|원격탐사|위성|센서/,
     "측량": /측량|지적측량|공공측량|측지측량|현황측량/,
     "드론": /드론|무인비행|무인항공|UAV/i,
     "BIM": /(^|[^A-Za-z])BIM([^A-Za-z]|$)/i,
+    "국토이용/KLIP": /국토이용|KLIP/i,
+    "지형도면/기준점": /지형도면|기준점/,
+    "부동산종합공부": /부동산종합공부|KRAS/i,
     "지적재조사": /지적|연속지적/,
     "수치지도": /수치지도|국가기본도/,
     "클라우드": /클라우드|네이티브/,
@@ -152,8 +168,13 @@ function generateDateRanges(beginDateStr, endDateStr) {
 }
 
 function isValidKeywordMatch(title, kw) {
-  if (!title || !kw) return true;
-  const upperKw = String(kw).trim().toUpperCase();
+  if (!title || !kw) return false;
+  const trimmedKw = String(kw).trim();
+  const upperKw = trimmedKw.toUpperCase();
+  if (trimmedKw === "디지털트윈" || trimmedKw === "디지털 트윈") {
+    // OpenAPI에서 '트윈'으로 폭넓게 조회한 뒤 /디지털\s*트윈/ 정규식으로 띄어쓰기 변형 포착 및 잡음(트윈타워 등) 차단
+    return /디지털\s*트윈/i.test(title);
+  }
   if (upperKw === "GIS") {
     // DGIST, GIST, LOGIS, REGIST 등 영문 단어 일부 오매칭 제외 (GIS 단독, GISDB, 한글·기호 인접만 허용)
     return /(^|[^A-Za-z])GIS(DB|[^A-Za-z]|$)/i.test(title);
@@ -162,20 +183,25 @@ function isValidKeywordMatch(title, kw) {
     // 영문 단어 일부 오매칭 제외 (BIM 단독, 한글·숫자·기호 인접만 허용)
     return /(^|[^A-Za-z])BIM([^A-Za-z]|$)/i.test(title);
   }
-  if (kw === "측량") {
+  if (trimmedKw === "측량") {
     // '예측량', '관측량', '계측량', '실측량', '추측량' 등 '양(量)' 의미 오매칭 제외
     const stripped = String(title).replace(/(?:예|관|계|실|추)측량/g, "");
     return /측량/.test(stripped);
   }
-  if (kw === "드론") {
+  if (trimmedKw === "기준점") {
+    // '기준점수'(평가 점수) 오매칭 제외
+    const stripped = String(title).replace(/기준점수/g, "");
+    return /기준점/.test(stripped);
+  }
+  if (trimmedKw === "드론") {
     const stripped = String(title).replace(/(?:하이|스쿼)드론/g, "");
     if (!/드론/.test(stripped)) return false;
     // 공간정보/측량과 무관한 축제·공연·스포츠성 드론 행사 공고 제외 (공간정보·측량·영상 키워드 동반 시 허용)
     const isEntertainmentNoise = /드론\s*(?:라이트\s*쇼|불꽃\s*쇼|불꽃|아트\s*쇼|공연|축제|축구|레이싱|경진\s*대회|체험\s*교실)/.test(stripped);
-    const hasSpatialContext = /공간정보|측량|GIS|BIM|정사영상|항공사진|매핑|지적|지도|3D|3차원|디지털트윈/i.test(stripped);
+    const hasSpatialContext = /공간정보|측량|GIS|BIM|정사영상|항공사진|매핑|지적|지도|3D|3차원|디지털\s*트윈|지형도면|기준점|위치탐사|지하공간|지하정보/i.test(stripped);
     return !isEntertainmentNoise || hasSpatialContext;
   }
-  return true;
+  return String(title).toLowerCase().includes(trimmedKw.toLowerCase());
 }
 
 /**
@@ -219,69 +245,71 @@ async function fetchKonepsBids({
   const chunks = generateDateRanges(beginDate, endDate);
   chunks.reverse(); // 최신 날짜 청크부터 우선 처리
 
-  // 키워드별로 병렬 요청(키워드당 최대 12건 동시 요청으로 공공데이터포털 Rate Limit 안전 준수)
+  // 키워드별 소배치(동시 3건 + 250ms 간격 + TPS 429 자동 재시도 + 일일 한도 초과 즉시 중단)
   const flatItems = [];
+  const TASK_CONCURRENCY = 3;
+  const TASK_DELAY_MS = 250;
+  let dailyQuotaHit = false;
   for (const kw of keywordList) {
-    const tasks = [];
+    if (dailyQuotaHit) break;
+    const apiQueryKw = getApiQueryForKeyword(kw);
+    const taskSpecs = [];
     for (const { op, workType } of operations) {
       const baseUrl = `${BASE_ENDPOINT}/${op}`;
       for (const chunk of chunks) {
-        tasks.push((async () => {
-          const collected = [];
-          const pageLimit = Math.max(1, Math.min(5, Number(maxPages) || 1));
-          for (let pageNo = 1; pageNo <= pageLimit; pageNo++) {
-            const params = new URLSearchParams({
-              serviceKey: cleanKey,
-              numOfRows: "100",
-              pageNo: String(pageNo),
-              inqryDiv: "1",
-              inqryBgnDt: chunk.bgn,
-              inqryEndDt: chunk.end,
-              bidNtceNm: kw,
-              type: "json"
-            });
-
-            const targetUrl = `${baseUrl}?${params.toString()}`;
-            try {
-              const response = await fetch(targetUrl, {
-                headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" },
-                signal: AbortSignal.timeout(10000)
-              });
-
-              const rawText = await response.text();
-              let data = null;
-              try {
-                data = JSON.parse(rawText);
-              } catch (err) {
-                break;
-              }
-
-              if (data?.nkoneps?.com?.response?.ResponseError) {
-                break;
-              }
-
-              const body = data?.response?.body;
-              if (!body || !body.items) {
-                break;
-              }
-
-              const items = Array.isArray(body.items) ? body.items : [body.items];
-              items.forEach(item => collected.push({ item, workType, matchedKeyword: kw }));
-
-              const totalCount = Number(body.totalCount || 0);
-              if (items.length < 100 || (totalCount > 0 && pageNo * 100 >= totalCount)) {
-                break;
-              }
-            } catch (e) {
-              break;
-            }
-          }
-          return collected;
-        })());
+        taskSpecs.push({ baseUrl, workType, chunk });
       }
     }
-    const kwResults = await Promise.all(tasks);
-    flatItems.push(...kwResults.flat());
+    for (let i = 0; i < taskSpecs.length; i += TASK_CONCURRENCY) {
+      if (dailyQuotaHit) break;
+      const batch = taskSpecs.slice(i, i + TASK_CONCURRENCY);
+      const batchResults = await Promise.all(batch.map(async ({ baseUrl, workType, chunk }) => {
+        const collected = [];
+        const pageLimit = Math.max(1, Math.min(5, Number(maxPages) || 1));
+        for (let pageNo = 1; pageNo <= pageLimit; pageNo++) {
+          if (dailyQuotaHit) break;
+          const params = new URLSearchParams({
+            serviceKey: cleanKey,
+            numOfRows: "100",
+            pageNo: String(pageNo),
+            inqryDiv: "1",
+            inqryBgnDt: chunk.bgn,
+            inqryEndDt: chunk.end,
+            bidNtceNm: apiQueryKw,
+            type: "json"
+          });
+
+          const targetUrl = `${baseUrl}?${params.toString()}`;
+          const { ok, dailyQuotaExceeded, data } = await fetchJsonWithRetry(targetUrl, 3);
+          if (dailyQuotaExceeded) {
+            if (!dailyQuotaHit) {
+              console.warn("⚠️ 조달청 본공고 OpenAPI 일일 트래픽 한도 초과(코드 22) — 추가 호출 즉시 중단");
+            }
+            dailyQuotaHit = true;
+            break;
+          }
+          if (!ok || !data) break;
+          if (data?.nkoneps?.com?.response?.ResponseError) break;
+
+          const body = data?.response?.body;
+          if (!body || !body.items) break;
+
+          const items = Array.isArray(body.items) ? body.items : [body.items];
+          items.forEach(item => collected.push({ item, workType, matchedKeyword: kw }));
+
+          const totalCount = Number(body.totalCount || 0);
+          if (items.length < 100 || (totalCount > 0 && pageNo * 100 >= totalCount)) {
+            break;
+          }
+          await sleep(TASK_DELAY_MS);
+        }
+        return collected;
+      }));
+      flatItems.push(...batchResults.flat());
+      if (!dailyQuotaHit && i + TASK_CONCURRENCY < taskSpecs.length) {
+        await sleep(TASK_DELAY_MS);
+      }
+    }
   }
 
   for (const { item, workType, matchedKeyword } of flatItems) {
@@ -483,39 +511,47 @@ async function fetchJsonWithRetry(url, maxRetries = 2) {
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
       const res = await fetch(url, {
-        headers: { "User-Agent": "Mozilla/5.0" },
-        signal: AbortSignal.timeout(8000)
+        headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" },
+        signal: AbortSignal.timeout(10000)
       });
       const text = await res.text();
-      if (res.status === 429 || text.includes("LIMITED_NUMBER_OF_SERVICE_REQUESTS")) {
+      // 코드 22 (일일 트래픽 초과)는 재시도해도 해소되지 않으므로 즉시 중단
+      if (text.includes("LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR") || text.includes('"returnReasonCode": "22"') || text.includes('"returnReasonCode":"22"')) {
+        return { ok: false, rateLimited: true, dailyQuotaExceeded: true, data: null };
+      }
+      if (res.status === 429 || text.includes("LIMITED_NUMBER_OF_SERVICE_REQUESTS_PER_SECOND")) {
         if (attempt < maxRetries) {
-          await sleep(1200 * (attempt + 1));
+          await sleep(1100 * (attempt + 1) + Math.floor(Math.random() * 400));
           continue;
         }
-        return { ok: false, rateLimited: true, data: null };
+        return { ok: false, rateLimited: true, dailyQuotaExceeded: false, data: null };
       }
       const data = JSON.parse(text);
       const headerCode = data?.response?.header?.resultCode;
       if (headerCode && headerCode !== "00") {
-        return { ok: false, rateLimited: false, data };
+        return { ok: false, rateLimited: false, dailyQuotaExceeded: false, data };
+      }
+      const errCode = String(data?.OpenAPI_ServiceResponse?.cmmMsgHeader?.returnReasonCode || "");
+      if (errCode === "22") {
+        return { ok: false, rateLimited: true, dailyQuotaExceeded: true, data };
       }
       if (data?.OpenAPI_ServiceResponse) {
         if (attempt < maxRetries) {
-          await sleep(1200 * (attempt + 1));
+          await sleep(1100 * (attempt + 1) + Math.floor(Math.random() * 400));
           continue;
         }
-        return { ok: false, rateLimited: true, data };
+        return { ok: false, rateLimited: true, dailyQuotaExceeded: false, data };
       }
-      return { ok: true, rateLimited: false, data };
+      return { ok: true, rateLimited: false, dailyQuotaExceeded: false, data };
     } catch (err) {
       if (attempt < maxRetries) {
         await sleep(600 * (attempt + 1));
         continue;
       }
-      return { ok: false, rateLimited: false, data: null };
+      return { ok: false, rateLimited: false, dailyQuotaExceeded: false, data: null };
     }
   }
-  return { ok: false, rateLimited: false, data: null };
+  return { ok: false, rateLimited: false, dailyQuotaExceeded: false, data: null };
 }
 
 /**
@@ -787,43 +823,54 @@ async function fetchKonepsPreSpecs({
   ];
 
   const flatItems = [];
+  const PRE_CONCURRENCY = 3;
+  const PRE_DELAY_MS = 200;
+  let preDailyQuotaHit = false;
   for (const kw of keywordList) {
-    const tasks = [];
+    if (preDailyQuotaHit) break;
+    const apiQueryKw = getApiQueryForKeyword(kw);
+    const taskSpecs = [];
     for (const { op, workType } of operations) {
       const baseUrl = `${PRESPEC_BASE_ENDPOINT}/${op}`;
       for (const chunk of chunks) {
-        tasks.push((async () => {
-          const params = new URLSearchParams({
-            serviceKey: cleanKey,
-            numOfRows: "100",
-            pageNo: "1",
-            inqryDiv: "1",
-            inqryBgnDt: chunk.bgn,
-            inqryEndDt: chunk.end,
-            prdctClsfcNoNm: kw,
-            type: "json"
-          });
-          const targetUrl = `${baseUrl}?${params.toString()}`;
-          try {
-            const response = await fetch(targetUrl, {
-              headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" },
-              signal: AbortSignal.timeout(8000)
-            });
-            if (!response.ok) return [];
-            const rawText = await response.text();
-            const data = JSON.parse(rawText);
-            const body = data?.response?.body;
-            if (!body || !body.items) return [];
-            const items = Array.isArray(body.items) ? body.items : [body.items];
-            return items.map(item => ({ item, workType, matchedKeyword: kw }));
-          } catch {
-            return [];
-          }
-        })());
+        taskSpecs.push({ baseUrl, workType, chunk });
       }
     }
-    const kwResults = await Promise.all(tasks);
-    flatItems.push(...kwResults.flat());
+    for (let i = 0; i < taskSpecs.length; i += PRE_CONCURRENCY) {
+      if (preDailyQuotaHit) break;
+      const batch = taskSpecs.slice(i, i + PRE_CONCURRENCY);
+      const batchResults = await Promise.all(batch.map(async ({ baseUrl, workType, chunk }) => {
+        if (preDailyQuotaHit) return [];
+        const params = new URLSearchParams({
+          serviceKey: cleanKey,
+          numOfRows: "100",
+          pageNo: "1",
+          inqryDiv: "1",
+          inqryBgnDt: chunk.bgn,
+          inqryEndDt: chunk.end,
+          prdctClsfcNoNm: apiQueryKw,
+          type: "json"
+        });
+        const targetUrl = `${baseUrl}?${params.toString()}`;
+        const { ok, dailyQuotaExceeded, data } = await fetchJsonWithRetry(targetUrl, 2);
+        if (dailyQuotaExceeded) {
+          if (!preDailyQuotaHit) {
+            console.warn("⚠️ 조달청 사전규격 OpenAPI 일일 트래픽 한도 초과(코드 22) — 추가 호출 즉시 중단");
+          }
+          preDailyQuotaHit = true;
+          return [];
+        }
+        if (!ok || !data) return [];
+        const body = data?.response?.body;
+        if (!body || !body.items) return [];
+        const items = Array.isArray(body.items) ? body.items : [body.items];
+        return items.map(item => ({ item, workType, matchedKeyword: kw }));
+      }));
+      flatItems.push(...batchResults.flat());
+      if (!preDailyQuotaHit && i + PRE_CONCURRENCY < taskSpecs.length) {
+        await sleep(PRE_DELAY_MS);
+      }
+    }
   }
 
   const itemMap = new Map();

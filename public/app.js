@@ -43,27 +43,38 @@ function normalizeBid(b) {
 
 let currentLiveQuickFilter = 'all';
 let currentLiveKeywordFilter = 'all';
-const LIVE_SEARCH_KEYWORDS = ['공간정보', '도로대장', 'GIS', '지하시설물', '항공사진', '위성영상', '측량', '드론', 'BIM'];
+const LIVE_SEARCH_KEYWORDS = [
+  '공간정보', '도로대장', 'GIS', '지하시설물', '항공사진', '위성영상',
+  '측량', '드론', 'BIM',
+  '디지털트윈', '국토이용', '지형도면', '기준점', '위치탐사', '지하공간', '지하정보', '부동산종합공부'
+];
 
 function isValidKeywordMatchUI(title, kw) {
   if (!title || !kw) return false;
+  const trimmedKw = String(kw).trim();
+  const upperKw = trimmedKw.toUpperCase();
+  if (trimmedKw === '디지털트윈') {
+    return /디지털\s*트윈/i.test(title);
+  }
   const lower = String(title).toLowerCase();
-  if (!lower.includes(String(kw).toLowerCase())) return false;
-  const upperKw = String(kw).trim().toUpperCase();
+  if (!lower.includes(trimmedKw.toLowerCase())) return false;
   if (upperKw === 'GIS') {
     return /(^|[^A-Za-z])GIS(DB|[^A-Za-z]|$)/i.test(title);
   }
   if (upperKw === 'BIM') {
     return /(^|[^A-Za-z])BIM([^A-Za-z]|$)/i.test(title);
   }
-  if (kw === '측량') {
+  if (trimmedKw === '측량') {
     return /측량/.test(String(title).replace(/(?:예|관|계|실|추)측량/g, ''));
   }
-  if (kw === '드론') {
+  if (trimmedKw === '기준점') {
+    return /기준점/.test(String(title).replace(/기준점수/g, ''));
+  }
+  if (trimmedKw === '드론') {
     const stripped = String(title).replace(/(?:하이|스쿼)드론/g, '');
     if (!/드론/.test(stripped)) return false;
     const isNoise = /드론\s*(?:라이트\s*쇼|불꽃\s*쇼|불꽃|아트\s*쇼|공연|축제|축구|레이싱|경진\s*대회|체험\s*교실)/.test(stripped);
-    const hasSpatial = /공간정보|측량|GIS|BIM|정사영상|항공사진|매핑|지적|지도|3D|3차원|디지털트윈/i.test(stripped);
+    const hasSpatial = /공간정보|측량|GIS|BIM|정사영상|항공사진|매핑|지적|지도|3D|3차원|디지털\s*트윈|지형도면|기준점|위치탐사|지하공간|지하정보/i.test(stripped);
     return !isNoise || hasSpatial;
   }
   return true;

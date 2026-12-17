@@ -86,6 +86,107 @@
     "noticeSourceFile": "과업지시서(26년도 수소드론 수리_수정).hwpx"
   },
   {
+    "bidNtceNo": "R26BD00317136",
+    "bidNtceOrd": "000",
+    "bfSpecRgstNo": "R26BD00317136",
+    "refNo": "도시계획과-1905호",
+    "bidNtceNm": "국토이용정보 통합플랫폼(KLIP) DB구축 및 관리용역",
+    "ntceInsttNm": "조달청 인천지방조달청",
+    "dminsttNm": "경기도 평택시",
+    "orgType": "지자체",
+    "category": "DB/데이터구축",
+    "workType": "일반용역",
+    "stageType": "사전규격",
+    "isPreSpec": true,
+    "noticeType": "사전규격공개",
+    "cntrctCnclsMthdNm": "사전규격공개",
+    "awardMethod": "본공고 시 확정",
+    "assignBdgtAmt": 146552990,
+    "presmptPrce": 133229991,
+    "bsisAmt": 0,
+    "bidNtceDt": "2026-12-17 10:52:15",
+    "bidClseDt": "2026-12-22 23:59:00",
+    "opengDt": "",
+    "bidPrcsTypeNm": "사전규격공개",
+    "bidNtceDtlUrl": "https://www.g2b.go.kr",
+    "isSuccessBidded": false,
+    "succBidAmt": null,
+    "succBidCorp": null,
+    "bidRate": null,
+    "isUnder500M": true,
+    "budgetTier": "1억~3억",
+    "keyThemes": [
+      "국토이용/KLIP"
+    ],
+    "searchKeywords": [
+      "국토이용"
+    ],
+    "ofclNm": "이민정",
+    "ofclTelNo": "070-4056-7870",
+    "swBizObjYn": "N",
+    "dlvrTmlmtDt": "2027-12-31 00:00:00",
+    "dlvrDaynum": "0",
+    "specDocFiles": [
+      {
+        "sno": "1",
+        "docType": "사전규격서",
+        "fileName": "국토이용정보 통합플랫폼(KLIP) DB구축 및 관리용역 - 규격서 첨부파일 1",
+        "fileUrl": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00317136&fileType=BFDTL&fileSeq=1",
+        "noticeDt": "2026-12-17 10:52",
+        "realFileName": "(붙임4) 2027년 평택시 국토이용정보 통합플랫폼(KLIP) DB구축 및 관리용역_제안요청서.hwpx"
+      }
+    ],
+    "prtcptPsblRgns": [],
+    "regionLimitYn": "",
+    "regionLimitLabel": "사전규격",
+    "licenseLimits": [
+      {
+        "rawName": "소프트웨어사업자(컴퓨터관련서비스사업)/1468",
+        "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+        "shortName": "컴퓨터관련서비스사업",
+        "code": "1468",
+        "permitted": "",
+        "groups": [
+          "1"
+        ],
+        "source": "spec_doc"
+      }
+    ],
+    "licenseLimitGroups": {
+      "1": [
+        {
+          "rawName": "소프트웨어사업자(컴퓨터관련서비스사업)/1468",
+          "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+          "shortName": "컴퓨터관련서비스사업",
+          "code": "1468",
+          "permitted": "",
+          "groups": [
+            "1"
+          ],
+          "source": "notice_doc"
+        }
+      ]
+    },
+    "docDirectProducts": [
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ],
+    "licenseSource": "spec_doc",
+    "specDocParsed": true,
+    "qualificationFetched": true,
+    "summary": "경기도 평택시에서 사전규격 공개 중인 국토이용정보 통합플랫폼(KLIP) DB구축 및 관리용역입니다. (담당: 이민정 / 070-4056-7870)",
+    "noticeSourceFile": "(붙임4) 2027년 평택시 국토이용정보 통합플랫폼(KLIP) DB구축 및 관리용역_제안요청서.hwpx",
+    "regionRestrictedInDoc": false,
+    "docEnterpriseSizeLimit": {
+      "type": "sme",
+      "label": "중소기업 제한",
+      "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
+    },
+    "specDocParsedAt": "2026-12-17T06:11:40.363Z"
+  },
+  {
     "bidNtceNo": "R26BK01910942-000",
     "bidNtceOrd": "000",
     "ntceKindNm": "등록공고",
@@ -705,6 +806,208 @@
     "licenseSource": "koneps_api",
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:13.823Z"
+  },
+  {
+    "bidNtceNo": "R26BD00317054",
+    "bidNtceOrd": "000",
+    "bfSpecRgstNo": "R26BD00317054",
+    "refNo": "안전관리과-32119",
+    "bidNtceNm": "임실군 소하천 종합계획 재수립 및 지형도면고시 용역(2권역)(긴급)",
+    "ntceInsttNm": "전북특별자치도 임실군",
+    "dminsttNm": "전북특별자치도 임실군",
+    "orgType": "지자체",
+    "category": "DB/데이터구축",
+    "workType": "기술용역",
+    "stageType": "사전규격",
+    "isPreSpec": true,
+    "noticeType": "사전규격공개",
+    "cntrctCnclsMthdNm": "사전규격공개",
+    "awardMethod": "본공고 시 확정",
+    "assignBdgtAmt": 3852900000,
+    "presmptPrce": 3502636364,
+    "bsisAmt": 0,
+    "bidNtceDt": "2026-12-17 09:20:45",
+    "bidClseDt": "2026-12-20 23:59:00",
+    "opengDt": "",
+    "bidPrcsTypeNm": "사전규격공개",
+    "bidNtceDtlUrl": "https://www.g2b.go.kr",
+    "isSuccessBidded": false,
+    "succBidAmt": null,
+    "succBidCorp": null,
+    "bidRate": null,
+    "isUnder500M": false,
+    "budgetTier": "5억 이상",
+    "keyThemes": [
+      "지형도면/기준점",
+      "해양/수자원"
+    ],
+    "searchKeywords": [
+      "지형도면"
+    ],
+    "ofclNm": "이현지",
+    "ofclTelNo": "063-640-2197",
+    "swBizObjYn": "N",
+    "dlvrTmlmtDt": "",
+    "dlvrDaynum": "720",
+    "specDocFiles": [
+      {
+        "sno": "1",
+        "docType": "사전규격서",
+        "fileName": "임실군 소하천 종합계획 재수립 및 지형도면고시 용역(2권역)(긴급) - 규격서 첨부파일 1",
+        "fileUrl": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00317054&fileType=BFDTL&fileSeq=1",
+        "noticeDt": "2026-12-17 09:20",
+        "realFileName": "2.임실군 소하천정비종합계획 재수립 및 지형도면고시 용역(2권역) 사업수행능력 평가기준 및 작성요령.hwpx"
+      },
+      {
+        "sno": "2",
+        "docType": "사전규격서",
+        "fileName": "임실군 소하천 종합계획 재수립 및 지형도면고시 용역(2권역)(긴급) - 규격서 첨부파일 2",
+        "fileUrl": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00317054&fileType=BFDTL&fileSeq=2",
+        "noticeDt": "2026-12-17 09:20",
+        "realFileName": "3.과업지시서(임실군 소하천정비종합계획 재수립 및 지형도면고시 용역)(2권역).hwpx"
+      }
+    ],
+    "prtcptPsblRgns": [],
+    "regionLimitYn": "",
+    "regionLimitLabel": "사전규격",
+    "licenseLimits": [
+      {
+        "rawName": "엔지니어링사업(토질·지질)/3588",
+        "name": "엔지니어링사업(토질·지질)",
+        "shortName": "토질·지질",
+        "code": "3588",
+        "permitted": "",
+        "groups": [
+          "1"
+        ],
+        "source": "spec_doc"
+      }
+    ],
+    "licenseLimitGroups": {
+      "1": [
+        {
+          "rawName": "엔지니어링사업(토질·지질)/3588",
+          "name": "엔지니어링사업(토질·지질)",
+          "shortName": "토질·지질",
+          "code": "3588",
+          "permitted": "",
+          "groups": [
+            "1"
+          ],
+          "source": "notice_doc"
+        }
+      ]
+    },
+    "docDirectProducts": [],
+    "licenseSource": "spec_doc",
+    "specDocParsed": true,
+    "qualificationFetched": true,
+    "summary": "전북특별자치도 임실군에서 사전규격 공개 중인 임실군 소하천 종합계획 재수립 및 지형도면고시 용역(2권역)(긴급)입니다. (담당: 이현지 / 063-640-2197)",
+    "noticeSourceFile": "2.임실군 소하천정비종합계획 재수립 및 지형도면고시 용역(2권역) 사업수행능력 평가기준 및 작성요령.hwpx",
+    "regionRestrictedInDoc": false,
+    "docEnterpriseSizeLimit": null,
+    "specDocParsedAt": "2026-12-17T06:11:40.500Z"
+  },
+  {
+    "bidNtceNo": "R26BD00317049",
+    "bidNtceOrd": "000",
+    "bfSpecRgstNo": "R26BD00317049",
+    "refNo": "안전관리과-32122",
+    "bidNtceNm": "임실군 소하천 종합계획 재수립 및 지형도면고시 용역(1권역)(긴급)",
+    "ntceInsttNm": "전북특별자치도 임실군",
+    "dminsttNm": "전북특별자치도 임실군",
+    "orgType": "지자체",
+    "category": "DB/데이터구축",
+    "workType": "기술용역",
+    "stageType": "사전규격",
+    "isPreSpec": true,
+    "noticeType": "사전규격공개",
+    "cntrctCnclsMthdNm": "사전규격공개",
+    "awardMethod": "본공고 시 확정",
+    "assignBdgtAmt": 4436500000,
+    "presmptPrce": 4033181818,
+    "bsisAmt": 0,
+    "bidNtceDt": "2026-12-17 09:18:30",
+    "bidClseDt": "2026-12-20 23:59:00",
+    "opengDt": "",
+    "bidPrcsTypeNm": "사전규격공개",
+    "bidNtceDtlUrl": "https://www.g2b.go.kr",
+    "isSuccessBidded": false,
+    "succBidAmt": null,
+    "succBidCorp": null,
+    "bidRate": null,
+    "isUnder500M": false,
+    "budgetTier": "5억 이상",
+    "keyThemes": [
+      "지형도면/기준점",
+      "해양/수자원"
+    ],
+    "searchKeywords": [
+      "지형도면"
+    ],
+    "ofclNm": "이현지",
+    "ofclTelNo": "063-640-2197",
+    "swBizObjYn": "N",
+    "dlvrTmlmtDt": "",
+    "dlvrDaynum": "720",
+    "specDocFiles": [
+      {
+        "sno": "1",
+        "docType": "사전규격서",
+        "fileName": "임실군 소하천 종합계획 재수립 및 지형도면고시 용역(1권역)(긴급) - 규격서 첨부파일 1",
+        "fileUrl": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00317049&fileType=BFDTL&fileSeq=1",
+        "noticeDt": "2026-12-17 09:18",
+        "realFileName": "2.임실군 소하천정비종합계획 재수립 및 지형도면고시 용역(1권역) 사업수행능력 평가기준 및 작성요령.hwpx"
+      },
+      {
+        "sno": "2",
+        "docType": "사전규격서",
+        "fileName": "임실군 소하천 종합계획 재수립 및 지형도면고시 용역(1권역)(긴급) - 규격서 첨부파일 2",
+        "fileUrl": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00317049&fileType=BFDTL&fileSeq=2",
+        "noticeDt": "2026-12-17 09:18",
+        "realFileName": "3.과업지시서(임실군 소하천정비종합계획 재수립 및 지형도면고시 용역)(1권역).hwpx"
+      }
+    ],
+    "prtcptPsblRgns": [],
+    "regionLimitYn": "",
+    "regionLimitLabel": "사전규격",
+    "licenseLimits": [
+      {
+        "rawName": "엔지니어링사업(토질·지질)/3588",
+        "name": "엔지니어링사업(토질·지질)",
+        "shortName": "토질·지질",
+        "code": "3588",
+        "permitted": "",
+        "groups": [
+          "1"
+        ],
+        "source": "spec_doc"
+      }
+    ],
+    "licenseLimitGroups": {
+      "1": [
+        {
+          "rawName": "엔지니어링사업(토질·지질)/3588",
+          "name": "엔지니어링사업(토질·지질)",
+          "shortName": "토질·지질",
+          "code": "3588",
+          "permitted": "",
+          "groups": [
+            "1"
+          ],
+          "source": "notice_doc"
+        }
+      ]
+    },
+    "docDirectProducts": [],
+    "licenseSource": "spec_doc",
+    "specDocParsed": true,
+    "qualificationFetched": true,
+    "summary": "전북특별자치도 임실군에서 사전규격 공개 중인 임실군 소하천 종합계획 재수립 및 지형도면고시 용역(1권역)(긴급)입니다. (담당: 이현지 / 063-640-2197)",
+    "noticeSourceFile": "2.임실군 소하천정비종합계획 재수립 및 지형도면고시 용역(1권역) 사업수행능력 평가기준 및 작성요령.hwpx",
+    "regionRestrictedInDoc": false,
+    "docEnterpriseSizeLimit": null,
+    "specDocParsedAt": "2026-12-17T06:11:40.433Z"
   },
   {
     "bidNtceNo": "R26BK01910236-001",
@@ -2653,6 +2956,72 @@
     "docQualificationChecked": true,
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-17T04:18:19.346Z"
+  },
+  {
+    "bidNtceNo": "R26BD00316218",
+    "bidNtceOrd": "000",
+    "bfSpecRgstNo": "R26BD00316218",
+    "refNo": "남서본(재무)-15528",
+    "bidNtceNm": "과천 주암지구 배전간선 설치공사 위치탐사용역",
+    "ntceInsttNm": "조달청",
+    "dminsttNm": "한국전력공사 남서울본부",
+    "orgType": "국가기관",
+    "category": "DB/데이터구축",
+    "workType": "기술용역",
+    "stageType": "사전규격",
+    "isPreSpec": true,
+    "noticeType": "사전규격공개",
+    "cntrctCnclsMthdNm": "사전규격공개",
+    "awardMethod": "본공고 시 확정",
+    "assignBdgtAmt": 466301982,
+    "presmptPrce": 423910893,
+    "bsisAmt": 0,
+    "bidNtceDt": "2026-12-15 13:07:37",
+    "bidClseDt": "2026-12-20 23:59:00",
+    "opengDt": "",
+    "bidPrcsTypeNm": "사전규격공개",
+    "bidNtceDtlUrl": "https://www.g2b.go.kr",
+    "isSuccessBidded": false,
+    "succBidAmt": null,
+    "succBidCorp": null,
+    "bidRate": null,
+    "isUnder500M": true,
+    "budgetTier": "3억~5억",
+    "keyThemes": [
+      "지하시설물"
+    ],
+    "searchKeywords": [
+      "위치탐사"
+    ],
+    "ofclNm": "김도현",
+    "ofclTelNo": "070-4056-7785",
+    "swBizObjYn": "N",
+    "dlvrTmlmtDt": "",
+    "dlvrDaynum": "120",
+    "specDocFiles": [
+      {
+        "sno": "1",
+        "docType": "사전규격서",
+        "fileName": "과천 주암지구 배전간선 설치공사 위치탐사용역 - 규격서 첨부파일 1",
+        "fileUrl": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00316218&fileType=BFDTL&fileSeq=1",
+        "noticeDt": "2026-12-15 13:07",
+        "realFileName": "일반 및 특기시방서(과천주암 위치탐사).hwp"
+      }
+    ],
+    "prtcptPsblRgns": [],
+    "regionLimitYn": "",
+    "regionLimitLabel": "사전규격",
+    "licenseLimits": [],
+    "licenseLimitGroups": {},
+    "docDirectProducts": [],
+    "licenseSource": "prespec_none",
+    "specDocParsed": true,
+    "qualificationFetched": true,
+    "summary": "한국전력공사 남서울본부에서 사전규격 공개 중인 과천 주암지구 배전간선 설치공사 위치탐사용역입니다. (담당: 김도현 / 070-4056-7785)",
+    "noticeSourceFile": null,
+    "regionRestrictedInDoc": false,
+    "docEnterpriseSizeLimit": null,
+    "specDocParsedAt": "2026-12-17T06:11:40.668Z"
   },
   {
     "bidNtceNo": "R26BK01905049-000",
@@ -11226,7 +11595,8 @@
       "디지털트윈"
     ],
     "searchKeywords": [
-      "공간정보"
+      "공간정보",
+      "디지털트윈"
     ],
     "indstrytyLmtYn": "N",
     "prdctClsfcLmtYn": "N",
@@ -18620,6 +18990,80 @@
     "qualificationFetchedAt": "2026-12-17T04:18:41.272Z"
   },
   {
+    "bidNtceNo": "R26BD00309566",
+    "bidNtceOrd": "000",
+    "bfSpecRgstNo": "R26BD00309566",
+    "refNo": "387",
+    "bidNtceNm": "디지털트윈 기반 통합운영플랫폼 시작품 구매",
+    "ntceInsttNm": "한국전기연구원",
+    "dminsttNm": "한국전기연구원",
+    "orgType": "국가기관",
+    "category": "디지털트윈/융합",
+    "workType": "일반용역",
+    "stageType": "사전규격",
+    "isPreSpec": true,
+    "noticeType": "사전규격공개",
+    "cntrctCnclsMthdNm": "사전규격공개",
+    "awardMethod": "본공고 시 확정",
+    "assignBdgtAmt": 100000000,
+    "presmptPrce": 90909091,
+    "bsisAmt": 0,
+    "bidNtceDt": "2026-12-01 14:56:27",
+    "bidClseDt": "2026-12-04 23:59:00",
+    "opengDt": "",
+    "bidPrcsTypeNm": "사전규격공개",
+    "bidNtceDtlUrl": "https://www.g2b.go.kr",
+    "isSuccessBidded": false,
+    "succBidAmt": null,
+    "succBidCorp": null,
+    "bidRate": null,
+    "isUnder500M": true,
+    "budgetTier": "1억~3억",
+    "keyThemes": [
+      "디지털트윈"
+    ],
+    "searchKeywords": [
+      "디지털트윈"
+    ],
+    "ofclNm": "",
+    "ofclTelNo": "",
+    "swBizObjYn": "N",
+    "dlvrTmlmtDt": "",
+    "dlvrDaynum": "120",
+    "specDocFiles": [
+      {
+        "sno": "1",
+        "docType": "사전규격서",
+        "fileName": "디지털트윈 기반 통합운영플랫폼 시작품 구매 - 규격서 첨부파일 1",
+        "fileUrl": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00309566&fileType=BFDTL&fileSeq=1",
+        "noticeDt": "2026-12-01 14:56",
+        "realFileName": "(제안요청서) 디지털트윈 기반 통합운영플랫폼 시작품 구매.hwpx"
+      },
+      {
+        "sno": "2",
+        "docType": "사전규격서",
+        "fileName": "디지털트윈 기반 통합운영플랫폼 시작품 구매 - 규격서 첨부파일 2",
+        "fileUrl": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00309566&fileType=BFDTL&fileSeq=2",
+        "noticeDt": "2026-12-01 14:56",
+        "realFileName": "긴급입찰 사유서.hwpx"
+      }
+    ],
+    "prtcptPsblRgns": [],
+    "regionLimitYn": "",
+    "regionLimitLabel": "사전규격",
+    "licenseLimits": [],
+    "licenseLimitGroups": {},
+    "docDirectProducts": [],
+    "licenseSource": "prespec_none",
+    "specDocParsed": true,
+    "qualificationFetched": true,
+    "summary": "한국전기연구원에서 사전규격 공개 중인 디지털트윈 기반 통합운영플랫폼 시작품 구매입니다.",
+    "noticeSourceFile": null,
+    "regionRestrictedInDoc": false,
+    "docEnterpriseSizeLimit": null,
+    "specDocParsedAt": "2026-12-17T06:11:41.471Z"
+  },
+  {
     "bidNtceNo": "R26BK01869368-000",
     "bidNtceOrd": "000",
     "ntceKindNm": "등록공고",
@@ -23119,7 +23563,8 @@
       "디지털트윈"
     ],
     "searchKeywords": [
-      "공간정보"
+      "공간정보",
+      "디지털트윈"
     ],
     "summary": "한국국토정보공사 인천경기남부지역본부에서 발주한 2027년 하남시 디지털트윈 공간정보 플랫폼 유지관리 실제 조달청 나라장터 공고입니다.",
     "indstrytyLmtYn": "N",
@@ -34735,7 +35180,8 @@
       "GIS"
     ],
     "searchKeywords": [
-      "GIS"
+      "GIS",
+      "측량"
     ],
     "summary": "서울특별시 성북구에서 발주한 2025년 하수시설물 보수공사(연간단가) 라이다 측량 및 GIS DB 구축 용역 실제 조달청 나라장터 공고입니다.",
     "indstrytyLmtYn": "Y",
@@ -36488,7 +36934,8 @@
       "위성영상"
     ],
     "searchKeywords": [
-      "위성영상"
+      "위성영상",
+      "드론"
     ],
     "indstrytyLmtYn": "Y",
     "prdctClsfcLmtYn": "N",
@@ -40965,7 +41412,10 @@
       "type": "sme",
       "label": "중소기업 제한",
       "detail": "중소기업(중기업·소기업·소상공인) 확인서 요건 — 자사 중기업 확인서 보유 충족"
-    }
+    },
+    "searchKeywords": [
+      "공간정보"
+    ]
   },
   {
     "bidNtceNo": "R26BK01801364-001",
@@ -41049,7 +41499,10 @@
     "qualificationFetched": true,
     "qualificationFetchedAt": "2026-12-01T04:35:36.115Z",
     "licenseSource": "koneps_api",
-    "searchKeywords": [],
+    "searchKeywords": [
+      "공간정보",
+      "드론"
+    ],
     "ntceKindNm": "변경공고",
     "chgNtceRsn": "[변경공고] 여수공업고등학교 드론공간정보과 학과재구조화 건축 공사 입찰 공고",
     "isCancelled": false
@@ -41117,7 +41570,11 @@
     "licenseSource": "koneps_api",
     "ntceKindNm": "등록공고",
     "chgNtceRsn": "",
-    "isCancelled": false
+    "isCancelled": false,
+    "searchKeywords": [
+      "공간정보",
+      "드론"
+    ]
   },
   {
     "bidNtceNo": "R26BK01796955-000",
@@ -41180,6 +41637,9 @@
     "licenseSource": "koneps_api",
     "ntceKindNm": "등록공고",
     "chgNtceRsn": "",
-    "isCancelled": false
+    "isCancelled": false,
+    "searchKeywords": [
+      "공간정보"
+    ]
   }
 ]
