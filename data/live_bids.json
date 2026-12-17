@@ -1,5 +1,372 @@
 [
   {
+    "bidNtceNo": "R26BK01877851-000",
+    "bidNtceOrd": "000",
+    "ntceKindNm": "등록공고",
+    "reNtceYn": "N",
+    "chgNtceRsn": "",
+    "isCancelled": false,
+    "bidNtceNm": "노하동 제봉골 하수관로 설치공사 외 28건 GIS DB구축 용역",
+    "ntceInsttNm": "경상북도 안동시",
+    "dminsttNm": "경상북도 안동시",
+    "orgType": "지자체",
+    "category": "DB/데이터구축",
+    "workType": "일반용역",
+    "noticeType": "수의계약",
+    "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+    "assignBdgtAmt": 99300000,
+    "presmptPrce": 90272727,
+    "bsisAmt": 0,
+    "bidNtceDt": "2026-12-03 17:25:32",
+    "bidClseDt": "2026-12-09 10:00:00",
+    "opengDt": "2026-12-09 11:00:00",
+    "bidPrcsTypeNm": "입찰공고중",
+    "bidNtceDtlUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01877851&bidPbancOrd=000",
+    "isSuccessBidded": false,
+    "succBidAmt": null,
+    "succBidCorp": null,
+    "bidRate": null,
+    "isUnder500M": true,
+    "budgetTier": "5천만~1억",
+    "keyThemes": [
+      "GIS"
+    ],
+    "searchKeywords": [
+      "GIS"
+    ],
+    "indstrytyLmtYn": "Y",
+    "prdctClsfcLmtYn": "Y",
+    "purchsObjPrdctList": "",
+    "arsltCmptYn": "N",
+    "bidPrtcptLmtYn": "N",
+    "cmmnSpldmdCorpRgnLmtYn": "N",
+    "cmmnSpldmdMethdNm": "(없음)공동수급불허",
+    "rgnLmtBidLocplcJdgmBssNm": "본사또는참여지사소재지",
+    "jntcontrctDutyRgnNm1": "",
+    "rgnDutyJntcontrctRt": "",
+    "pubPrcrmntClsfcNo": "81108989",
+    "pubPrcrmntClsfcNm": "기타기술용역",
+    "techAbltEvlRt": "",
+    "bidPrceEvlRt": "",
+    "bfSpecRgstNo": "",
+    "stageType": "본공고",
+    "isReNotice": false,
+    "isPreSpec": false,
+    "summary": "경상북도 안동시에서 발주한 노하동 제봉골 하수관로 설치공사 외 28건 GIS DB구축 용역 실제 조달청 나라장터 공고입니다.",
+    "prtcptPsblRgns": [
+      "경상북도 안동시"
+    ],
+    "regionLimitYn": "Y",
+    "regionLimitLabel": "투찰제한",
+    "licenseLimits": [
+      {
+        "rawName": "소프트웨어사업자(컴퓨터관련서비스사업)/1468",
+        "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+        "shortName": "컴퓨터관련서비스사업",
+        "code": "1468",
+        "permitted": "",
+        "groups": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "rawName": "측량업(측지측량업)/5021",
+        "name": "측량업(측지측량업)",
+        "shortName": "측지측량업",
+        "code": "5021",
+        "permitted": "",
+        "groups": [
+          "2"
+        ]
+      },
+      {
+        "rawName": "측량업(기타-공공측량업)/5023",
+        "name": "측량업(기타-공공측량업)",
+        "shortName": "공공측량업",
+        "code": "5023",
+        "permitted": "[측량업(측지측량업)/5021]",
+        "groups": [
+          "1"
+        ]
+      },
+      {
+        "rawName": "측량업(기타-수치지도제작업)/5029",
+        "name": "측량업(기타-수치지도제작업)",
+        "shortName": "수치지도제작업",
+        "code": "5029",
+        "permitted": "",
+        "groups": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "rawName": "측량업(기타-지하시설물측량업)/5031",
+        "name": "측량업(기타-지하시설물측량업)",
+        "shortName": "지하시설물측량업",
+        "code": "5031",
+        "permitted": "",
+        "groups": [
+          "1",
+          "2"
+        ]
+      }
+    ],
+    "licenseLimitGroups": {
+      "1": [
+        {
+          "rawName": "소프트웨어사업자(컴퓨터관련서비스사업)/1468",
+          "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+          "shortName": "컴퓨터관련서비스사업",
+          "code": "1468",
+          "permitted": ""
+        },
+        {
+          "rawName": "측량업(기타-공공측량업)/5023",
+          "name": "측량업(기타-공공측량업)",
+          "shortName": "공공측량업",
+          "code": "5023",
+          "permitted": "[측량업(측지측량업)/5021]"
+        },
+        {
+          "rawName": "측량업(기타-수치지도제작업)/5029",
+          "name": "측량업(기타-수치지도제작업)",
+          "shortName": "수치지도제작업",
+          "code": "5029",
+          "permitted": ""
+        },
+        {
+          "rawName": "측량업(기타-지하시설물측량업)/5031",
+          "name": "측량업(기타-지하시설물측량업)",
+          "shortName": "지하시설물측량업",
+          "code": "5031",
+          "permitted": ""
+        }
+      ],
+      "2": [
+        {
+          "rawName": "소프트웨어사업자(컴퓨터관련서비스사업)/1468",
+          "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+          "shortName": "컴퓨터관련서비스사업",
+          "code": "1468",
+          "permitted": ""
+        },
+        {
+          "rawName": "측량업(측지측량업)/5021",
+          "name": "측량업(측지측량업)",
+          "shortName": "측지측량업",
+          "code": "5021",
+          "permitted": ""
+        },
+        {
+          "rawName": "측량업(기타-수치지도제작업)/5029",
+          "name": "측량업(기타-수치지도제작업)",
+          "shortName": "수치지도제작업",
+          "code": "5029",
+          "permitted": ""
+        },
+        {
+          "rawName": "측량업(기타-지하시설물측량업)/5031",
+          "name": "측량업(기타-지하시설물측량업)",
+          "shortName": "지하시설물측량업",
+          "code": "5031",
+          "permitted": ""
+        }
+      ]
+    },
+    "licenseSource": "koneps_api",
+    "qualificationFetched": true,
+    "qualificationFetchedAt": "2026-12-03T08:25:43.844Z"
+  },
+  {
+    "bidNtceNo": "R26BD00311270",
+    "bidNtceOrd": "000",
+    "bfSpecRgstNo": "R26BD00311270",
+    "refNo": "화천군 상하수도사업소-16112",
+    "bidNtceNm": "화천통합취수시설 건설사업 외 1개소 GIS DB 구축용역",
+    "ntceInsttNm": "조달청 강원지방조달청",
+    "dminsttNm": "강원특별자치도 화천군",
+    "orgType": "지자체",
+    "category": "DB/데이터구축",
+    "workType": "일반용역",
+    "stageType": "사전규격",
+    "isPreSpec": true,
+    "noticeType": "사전규격공개",
+    "cntrctCnclsMthdNm": "사전규격공개",
+    "awardMethod": "본공고 시 확정 (SW사업대상)",
+    "assignBdgtAmt": 133646190,
+    "presmptPrce": 121496536,
+    "bsisAmt": 0,
+    "bidNtceDt": "2026-12-03 16:46:44",
+    "bidClseDt": "2026-12-08 23:59:00",
+    "opengDt": "",
+    "bidPrcsTypeNm": "사전규격공개",
+    "bidNtceDtlUrl": "https://www.g2b.go.kr",
+    "isSuccessBidded": false,
+    "succBidAmt": null,
+    "succBidCorp": null,
+    "bidRate": null,
+    "isUnder500M": true,
+    "budgetTier": "1억~3억",
+    "keyThemes": [
+      "GIS"
+    ],
+    "searchKeywords": [
+      "GIS"
+    ],
+    "ofclNm": "김경렬",
+    "ofclTelNo": "070-4056-8443",
+    "swBizObjYn": "Y",
+    "dlvrTmlmtDt": "",
+    "dlvrDaynum": "730",
+    "specDocFiles": [
+      {
+        "sno": "1",
+        "docType": "사전규격서",
+        "fileName": "화천통합취수시설 건설사업 외 1개소 GIS DB 구축용역 - 규격서 첨부파일 1",
+        "fileUrl": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00311270&fileType=BFDTL&fileSeq=1",
+        "noticeDt": "2026-12-03 16:46",
+        "realFileName": "제안요청서(화천 통합취수시설 건설사업 외 1개소 GIS DB 구축용역) 1부.hwpx"
+      }
+    ],
+    "prtcptPsblRgns": [],
+    "regionLimitYn": "",
+    "regionLimitLabel": "사전규격",
+    "licenseLimits": [
+      {
+        "rawName": "측량업(측지측량업)/5021",
+        "name": "측량업(측지측량업)",
+        "shortName": "측지측량업",
+        "code": "5021",
+        "permitted": "",
+        "groups": [
+          "1"
+        ],
+        "source": "spec_doc"
+      },
+      {
+        "rawName": "측량업(기타-공공측량업)/5023",
+        "name": "측량업(기타-공공측량업)",
+        "shortName": "공공측량업",
+        "code": "5023",
+        "permitted": "[측량업(측지측량업)/5021]",
+        "groups": [
+          "1"
+        ],
+        "source": "spec_doc"
+      },
+      {
+        "rawName": "측량업(기타-수치지도제작업)/5029",
+        "name": "측량업(기타-수치지도제작업)",
+        "shortName": "수치지도제작업",
+        "code": "5029",
+        "permitted": "",
+        "groups": [
+          "1"
+        ],
+        "source": "spec_doc"
+      },
+      {
+        "rawName": "측량업(기타-지하시설물측량업)/5031",
+        "name": "측량업(기타-지하시설물측량업)",
+        "shortName": "지하시설물측량업",
+        "code": "5031",
+        "permitted": "",
+        "groups": [
+          "1"
+        ],
+        "source": "spec_doc"
+      }
+    ],
+    "licenseLimitGroups": {
+      "1": [
+        {
+          "rawName": "측량업(측지측량업)/5021",
+          "name": "측량업(측지측량업)",
+          "shortName": "측지측량업",
+          "code": "5021",
+          "permitted": "",
+          "groups": [
+            "1"
+          ],
+          "source": "notice_doc"
+        },
+        {
+          "rawName": "측량업(기타-수치지도제작업)/5029",
+          "name": "측량업(기타-수치지도제작업)",
+          "shortName": "수치지도제작업",
+          "code": "5029",
+          "permitted": "",
+          "groups": [
+            "1"
+          ],
+          "source": "notice_doc"
+        },
+        {
+          "rawName": "측량업(기타-지하시설물측량업)/5031",
+          "name": "측량업(기타-지하시설물측량업)",
+          "shortName": "지하시설물측량업",
+          "code": "5031",
+          "permitted": "",
+          "groups": [
+            "1"
+          ],
+          "source": "notice_doc"
+        }
+      ],
+      "2": [
+        {
+          "rawName": "측량업(기타-공공측량업)/5023",
+          "name": "측량업(기타-공공측량업)",
+          "shortName": "공공측량업",
+          "code": "5023",
+          "permitted": "[측량업(측지측량업)/5021]",
+          "groups": [
+            "1"
+          ],
+          "source": "notice_doc"
+        },
+        {
+          "rawName": "측량업(기타-수치지도제작업)/5029",
+          "name": "측량업(기타-수치지도제작업)",
+          "shortName": "수치지도제작업",
+          "code": "5029",
+          "permitted": "",
+          "groups": [
+            "1"
+          ],
+          "source": "notice_doc"
+        },
+        {
+          "rawName": "측량업(기타-지하시설물측량업)/5031",
+          "name": "측량업(기타-지하시설물측량업)",
+          "shortName": "지하시설물측량업",
+          "code": "5031",
+          "permitted": "",
+          "groups": [
+            "1"
+          ],
+          "source": "notice_doc"
+        }
+      ]
+    },
+    "docDirectProducts": [
+      {
+        "code": "8115169901",
+        "name": "공간정보DB구축서비스"
+      }
+    ],
+    "licenseSource": "spec_doc",
+    "specDocParsed": true,
+    "qualificationFetched": true,
+    "summary": "강원특별자치도 화천군에서 사전규격 공개 중인 화천통합취수시설 건설사업 외 1개소 GIS DB 구축용역입니다. (담당: 김경렬 / 070-4056-8443)",
+    "noticeSourceFile": "제안요청서(화천 통합취수시설 건설사업 외 1개소 GIS DB 구축용역) 1부.hwpx",
+    "regionRestrictedInDoc": false,
+    "docEnterpriseSizeLimit": null,
+    "specDocParsedAt": "2026-12-03T08:21:26.588Z"
+  },
+  {
     "bidNtceNo": "R26BK01872832-000",
     "bidNtceOrd": "000",
     "ntceKindNm": "등록공고",

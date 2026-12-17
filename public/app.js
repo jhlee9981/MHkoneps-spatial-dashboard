@@ -43,7 +43,31 @@ function normalizeBid(b) {
 
 let currentLiveQuickFilter = 'all';
 let currentLiveKeywordFilter = 'all';
-const LIVE_SEARCH_KEYWORDS = ['공간정보', '도로대장', 'GIS', '지하시설물', '항공사진', '위성영상'];
+const LIVE_SEARCH_KEYWORDS = ['공간정보', '도로대장', 'GIS', '지하시설물', '항공사진', '위성영상', '측량', '드론', 'BIM'];
+
+function isValidKeywordMatchUI(title, kw) {
+  if (!title || !kw) return false;
+  const lower = String(title).toLowerCase();
+  if (!lower.includes(String(kw).toLowerCase())) return false;
+  const upperKw = String(kw).trim().toUpperCase();
+  if (upperKw === 'GIS') {
+    return /(^|[^A-Za-z])GIS(DB|[^A-Za-z]|$)/i.test(title);
+  }
+  if (upperKw === 'BIM') {
+    return /(^|[^A-Za-z])BIM([^A-Za-z]|$)/i.test(title);
+  }
+  if (kw === '측량') {
+    return /측량/.test(String(title).replace(/(?:예|관|계|실|추)측량/g, ''));
+  }
+  if (kw === '드론') {
+    const stripped = String(title).replace(/(?:하이|스쿼)드론/g, '');
+    if (!/드론/.test(stripped)) return false;
+    const isNoise = /드론\s*(?:라이트\s*쇼|불꽃\s*쇼|불꽃|아트\s*쇼|공연|축제|축구|레이싱|경진\s*대회|체험\s*교실)/.test(stripped);
+    const hasSpatial = /공간정보|측량|GIS|BIM|정사영상|항공사진|매핑|지적|지도|3D|3차원|디지털트윈/i.test(stripped);
+    return !isNoise || hasSpatial;
+  }
+  return true;
+}
 let currentLiveRegionFilter = 'all'; // 'all' | 'nationwide' | 'restricted' | 'sido:<시도명>'
 let currentLiveEligibilityFilter = 'all'; // 'all' | 'eligible' | 'eligible_nationwide' | 'eligible_gyeonggi' | 'partial_joint' | 'check_doc' | 'ineligible'
 let COMPANY_LICENSE_CODE_SET_UI = new Set(['5021', '5022', '5026', '5027', '5028', '5029', '5031', '1169', '1468', '1426', '1469', '1470']);
@@ -797,17 +821,17 @@ const CATEGORY_COLORS = {
 // 1. 초기 데이터 로드
 async function initApp() {
   try {
-    const infoRes = await fetch('/api/info');
+    const infoRes = await fetch('/api/info', { cache: 'no-store' });
     if (infoRes.ok) serverInfo = await infoRes.json();
 
-    const projRes = await fetch('/api/projects?limit=1000');
+    const projRes = await fetch('/api/projects?limit=1000', { cache: 'no-store' });
     if (projRes.ok) {
       const pData = await projRes.json();
       allProjects = pData.data || [];
     }
 
     // 3개년 계속사업 데이터 병렬 로드
-    fetch('/api/recurring').then(r => r.json()).then(rData => {
+    fetch('/api/recurring', { cache: 'no-store' }).then(r => r.json()).then(rData => {
       if (rData.success) {
         recurringData = rData;
         recurringFilteredFamilies = rData.data || [];
@@ -908,7 +932,7 @@ function getFilteredProjects() {
       const kwLower = currentLiveKeywordFilter.toLowerCase();
       list = list.filter(b => {
         if (Array.isArray(b.searchKeywords) && b.searchKeywords.some(k => k.toLowerCase() === kwLower)) return true;
-        return (b.bidNtceNm || '').toLowerCase().includes(kwLower);
+        return isValidKeywordMatchUI(b.bidNtceNm || '', currentLiveKeywordFilter);
       });
     }
     if (currentLiveEligibilityFilter && currentLiveEligibilityFilter !== 'all') {
@@ -1840,7 +1864,7 @@ document.addEventListener('DOMContentLoaded', () => {
 async function fetchRecurringDataIfNeeded() {
   if (!recurringData) {
     try {
-      const res = await fetch('/api/recurring');
+      const res = await fetch('/api/recurring', { cache: 'no-store' });
       if (res.ok) {
         recurringData = await res.json();
         recurringFilteredFamilies = recurringData.data || [];
@@ -2423,23 +2447,82 @@ function exportRecurringToExcel() {
 // 실시간 입찰공고 & 과거 수주 실적 통합 관제 모듈
 // ============================================================================
 
-async function fetchLiveBids(force = false) {
+let liveRefreshPollTimer = null;
+let liveRefreshPollAttempts = 0;
+let lastLiveDataVersion = -1;
+const MAX_LIVE_REFRESH_POLLS = 40; // 최대 약 2분 (3초 간격)
+
+function clearLiveRefreshPoll() {
+  if (liveRefreshPollTimer) {
+    clearTimeout(liveRefreshPollTimer);
+    liveRefreshPollTimer = null;
+  }
+  liveRefreshPollAttempts = 0;
+}
+
+function setLiveRefreshIndicator(isRefreshing, isManualForce = false) {
+  const btn = document.getElementById('btn-refresh-live-now');
+  if (!btn) return;
+  if (isRefreshing) {
+    btn.innerHTML = `<svg class="w-3 h-3 animate-spin inline mr-1" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> <span>${isManualForce ? '조달청 수신중...' : '최신 공고 자동 갱신중...'}</span>`;
+    btn.disabled = isManualForce;
+  } else {
+    btn.innerHTML = `<svg class="w-3 h-3 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg> <span>실시간 즉시 갱신</span>`;
+    btn.disabled = false;
+  }
+}
+
+async function fetchLiveBids(force = false, { isBackgroundPoll = false } = {}) {
   try {
-    const url = `/api/bids/live${force ? '?force=true' : ''}`;
-    const res = await fetch(url);
+    if (force) {
+      clearLiveRefreshPoll();
+    }
+    const qs = new URLSearchParams();
+    if (force) qs.set('force', 'true');
+    qs.set('_t', String(Date.now()));
+    const url = `/api/bids/live?${qs.toString()}`;
+    const res = await fetch(url, { cache: 'no-store' });
     if (res.ok) {
       const data = await res.json();
       liveBidsData = (data.data || []).map(normalizeBid);
       const summary = data.summary || {};
+      const nextVersion = typeof summary.dataVersion === 'number' ? summary.dataVersion : lastLiveDataVersion;
+      const versionChanged = lastLiveDataVersion !== -1 && nextVersion !== lastLiveDataVersion;
+      lastLiveDataVersion = nextVersion;
 
       if (summary.companyLicenses) {
         COMPANY_LICENSE_CODE_SET_UI = new Set(summary.companyLicenses.map(l => String(l.code || '').trim()).filter(Boolean));
         renderCompanyLicenseDrawer(summary.companyLicenses, summary.companyDirectProducts);
       }
       updateLiveModeBadgesAndStrip();
+
+      // 백그라운드 갱신이 진행 중이면 완료될 때까지 3초 간격 자동 재조회 후 UI 자동 갱신
+      if (summary.isRefreshing && !force) {
+        setLiveRefreshIndicator(true, false);
+        if (liveRefreshPollAttempts < MAX_LIVE_REFRESH_POLLS) {
+          liveRefreshPollAttempts += 1;
+          if (liveRefreshPollTimer) clearTimeout(liveRefreshPollTimer);
+          liveRefreshPollTimer = setTimeout(() => {
+            fetchLiveBids(false, { isBackgroundPoll: true });
+          }, 3000);
+        }
+      } else {
+        clearLiveRefreshPoll();
+        setLiveRefreshIndicator(false, false);
+        if (isBackgroundPoll) {
+          renderProjectsList();
+          if (versionChanged) {
+            showToast(`조달청 최신 실시간 공고가 자동 반영되었습니다. (누적 ${liveBidsData.length}건)`);
+          }
+        }
+      }
     }
   } catch (err) {
     console.error('실시간 공고 로드 실패:', err);
+    if (isBackgroundPoll) {
+      clearLiveRefreshPoll();
+      setLiveRefreshIndicator(false, false);
+    }
   }
 }
 
@@ -2521,7 +2604,7 @@ function updateLiveModeBadgesAndStrip() {
       const kwLower = kw.toLowerCase();
       el.innerText = pool.filter(b =>
         (Array.isArray(b.searchKeywords) && b.searchKeywords.some(k => k.toLowerCase() === kwLower)) ||
-        (b.bidNtceNm || '').toLowerCase().includes(kwLower)
+        isValidKeywordMatchUI(b.bidNtceNm || '', kw)
       ).length;
     }
   });
@@ -2566,16 +2649,14 @@ function updateLiveModeBadgesAndStrip() {
 }
 
 async function refreshLiveBidsNow() {
-  const btn = document.getElementById('btn-refresh-live-now');
-  if (btn) {
-    btn.innerHTML = `<svg class="w-3 h-3 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> <span>조달청 수신중...</span>`;
-    btn.disabled = true;
-  }
-  await fetchLiveBids(true);
-  renderProjectsList();
-  if (btn) {
-    btn.innerHTML = `<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg> <span>실시간 즉시 갱신</span>`;
-    btn.disabled = false;
+  clearLiveRefreshPoll();
+  setLiveRefreshIndicator(true, true);
+  try {
+    await fetchLiveBids(true);
+    renderProjectsList();
+    showToast(`조달청 실시간 공고 갱신이 완료되었습니다. (누적 ${liveBidsData.length}건)`);
+  } finally {
+    setLiveRefreshIndicator(false, false);
   }
 }
 
@@ -2836,7 +2917,7 @@ async function executeOpenApiRefresh() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         serviceKey: serviceKey || undefined,
-        keyword: document.getElementById('input-openapi-keyword')?.value || '공간정보,도로대장,GIS,지하시설물,항공사진,위성영상',
+        keyword: document.getElementById('input-openapi-keyword')?.value || LIVE_SEARCH_KEYWORDS.join(','),
         maxPages: parseInt(document.getElementById('select-openapi-pages')?.value || '3', 10)
       })
     });
@@ -2916,7 +2997,7 @@ async function loadModalAttachments(noticeNo, ord = '000', projectObj = null) {
 
   try {
     // 1. 첨부파일 조회
-    const resAtch = await fetch(`/api/bids/attachments?bidNtceNo=${cleanNo}&bidNtceOrd=${cleanOrd}`);
+    const resAtch = await fetch(`/api/bids/attachments?bidNtceNo=${cleanNo}&bidNtceOrd=${cleanOrd}`, { cache: 'no-store' });
     if (resAtch.ok) {
       const atchData = await resAtch.json();
       const files = atchData.data || [];
@@ -2962,7 +3043,7 @@ async function loadModalAttachments(noticeNo, ord = '000', projectObj = null) {
     }
 
     // 2. 공동도급/가산지역 정보 조회
-    const resJoint = await fetch(`/api/bids/joint-contract?bidNtceNo=${cleanNo}&bidNtceOrd=${cleanOrd}`);
+    const resJoint = await fetch(`/api/bids/joint-contract?bidNtceNo=${cleanNo}&bidNtceOrd=${cleanOrd}`, { cache: 'no-store' });
     if (resJoint.ok) {
       const jointData = await resJoint.json();
       const joints = jointData.jointContract || [];

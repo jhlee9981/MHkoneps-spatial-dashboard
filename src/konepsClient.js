@@ -13,7 +13,7 @@
 const DEFAULT_SERVICE_KEY = process.env.KONEPS_API_KEY || "";
 const BASE_ENDPOINT = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService02";
 const PRESPEC_BASE_ENDPOINT = "https://apis.data.go.kr/1230000/ao/HrcspSsstndrdInfoService";
-const DEFAULT_SEARCH_KEYWORDS = ["공간정보", "도로대장", "GIS", "지하시설물", "항공사진", "위성영상"];
+const DEFAULT_SEARCH_KEYWORDS = ["공간정보", "도로대장", "GIS", "지하시설물", "항공사진", "위성영상", "측량", "드론", "BIM"];
 const { parseBidNoticeQualifications, parsePreSpecDocumentQualifications } = require('./noticeParser');
 
 function isCancelledNotice(item) {
@@ -43,8 +43,8 @@ function isReNotice(item) {
 
 function inferCategory(title) {
   const t = title || "";
-  if (/디지털트윈|3차원|3D|실감모형|LOD|가상공간/.test(t)) return "디지털트윈/융합";
-  if (/DB|데이터|측량|전산화|갱신|구축|수치지도|지적|지하매설물|지하시설물|도로대장|항공사진|정사영상|위성영상|원격탐사/.test(t)) return "DB/데이터구축";
+  if (/디지털트윈|3차원|3D|실감모형|LOD|가상공간|(?:^|[^A-Za-z])BIM(?:[^A-Za-z]|$)/i.test(t)) return "디지털트윈/융합";
+  if (/DB|데이터|측량|드론|무인비행|전산화|갱신|구축|수치지도|지적|지하매설물|지하시설물|도로대장|항공사진|정사영상|위성영상|원격탐사/.test(t)) return "DB/데이터구축";
   if (/유지보수|유지관리|운영|위탁운영|모니터링|헬프데스크/.test(t)) return "유지보수/운영";
   if (/연구|기획|전략|ISP|실태조사|방안|평가|타당성/.test(t)) return "기획/연구/ISP";
   return "시스템/SW구축";
@@ -69,6 +69,9 @@ function inferKeyThemes(title) {
     "지하시설물": /지하공간|지하시설물|지하매설물|상하수도|가스배관/,
     "항공사진": /항공사진|정사영상|공간영상|도화/,
     "위성영상": /위성영상|원격탐사|위성|센서/,
+    "측량": /측량|지적측량|공공측량|측지측량|현황측량/,
+    "드론": /드론|무인비행|무인항공|UAV/i,
+    "BIM": /(^|[^A-Za-z])BIM([^A-Za-z]|$)/i,
     "지적재조사": /지적|연속지적/,
     "수치지도": /수치지도|국가기본도/,
     "클라우드": /클라우드|네이티브/,
@@ -135,9 +138,27 @@ function generateDateRanges(beginDateStr, endDateStr) {
 
 function isValidKeywordMatch(title, kw) {
   if (!title || !kw) return true;
-  if (kw.toUpperCase() === "GIS") {
+  const upperKw = String(kw).trim().toUpperCase();
+  if (upperKw === "GIS") {
     // DGIST, GIST, LOGIS, REGIST 등 영문 단어 일부 오매칭 제외 (GIS 단독, GISDB, 한글·기호 인접만 허용)
     return /(^|[^A-Za-z])GIS(DB|[^A-Za-z]|$)/i.test(title);
+  }
+  if (upperKw === "BIM") {
+    // 영문 단어 일부 오매칭 제외 (BIM 단독, 한글·숫자·기호 인접만 허용)
+    return /(^|[^A-Za-z])BIM([^A-Za-z]|$)/i.test(title);
+  }
+  if (kw === "측량") {
+    // '예측량', '관측량', '계측량', '실측량', '추측량' 등 '양(量)' 의미 오매칭 제외
+    const stripped = String(title).replace(/(?:예|관|계|실|추)측량/g, "");
+    return /측량/.test(stripped);
+  }
+  if (kw === "드론") {
+    const stripped = String(title).replace(/(?:하이|스쿼)드론/g, "");
+    if (!/드론/.test(stripped)) return false;
+    // 공간정보/측량과 무관한 축제·공연·스포츠성 드론 행사 공고 제외 (공간정보·측량·영상 키워드 동반 시 허용)
+    const isEntertainmentNoise = /드론\s*(?:라이트\s*쇼|불꽃\s*쇼|불꽃|아트\s*쇼|공연|축제|축구|레이싱|경진\s*대회|체험\s*교실)/.test(stripped);
+    const hasSpatialContext = /공간정보|측량|GIS|BIM|정사영상|항공사진|매핑|지적|지도|3D|3차원|디지털트윈/i.test(stripped);
+    return !isEntertainmentNoise || hasSpatialContext;
   }
   return true;
 }

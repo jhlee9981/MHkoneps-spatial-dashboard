@@ -82,20 +82,24 @@ function saveProjects(projects) {
   }
 }
 
-// 실시간 라이브 공고 캐시 & 실시간 API 수신기 (모듈 스코프)
+// 실시간 라이브 공고 캐시 & 실시간 API 수신기 (모듈 스코프, Single-Flight 패턴)
 let cachedLiveBids = null;
 let lastLiveFetchTime = 0;
+let liveDataVersion = 0;
 const LIVE_CACHE_TTL_MS = 15 * 60 * 1000; // 15분 캐시 (Stale-While-Revalidate 패턴)
-let isFetchingRealtime = false;
+let inFlightRealtimePromise = null;
+let inFlightIncludesApiFetch = false;
+
+function matchesAnyDefaultKeyword(title) {
+  if (!title) return false;
+  const lower = String(title).toLowerCase();
+  return DEFAULT_SEARCH_KEYWORDS.some(kw =>
+    lower.includes(kw.toLowerCase()) && isValidKeywordMatch(title, kw)
+  );
+}
 
 function filterValidLiveBids(bids) {
-  return (bids || []).filter(b => {
-    const title = b.bidNtceNm || '';
-    // 공간정보/도로대장/지하시설물/항공사진/위성영상이 포함되어 있으면 통과, GIS만 있는 경우 DGIST/GIST 등 영문 오매칭 제외
-    if (/공간정보|도로대장|지하시설물|항공사진|위성영상/.test(title)) return true;
-    if (isValidKeywordMatch(title, 'GIS')) return true;
-    return false;
-  });
+  return (bids || []).filter(b => matchesAnyDefaultKeyword(b?.bidNtceNm || ''));
 }
 
 function getBaseBidNo(b) {
@@ -242,6 +246,51 @@ function mergeLiveBidRecords(diskBids, freshBids, freshPreSpecs = []) {
   return Array.from(map.values()).sort((a, b) => (b.bidNtceDt || '').localeCompare(a.bidNtceDt || ''));
 }
 
+function runRealtimeRefreshTask({ includeApiFetch = true, sourceLabel = '실시간' } = {}) {
+  const promise = (async () => {
+    try {
+      let merged = (cachedLiveBids && cachedLiveBids.length > 0)
+        ? cachedLiveBids
+        : filterValidLiveBids(loadLiveBids());
+
+      let freshBidsCount = 0;
+      let freshPreSpecsCount = 0;
+      if (includeApiFetch) {
+        console.log(`🌐 [${sourceLabel}] 조달청 OpenAPI 실시간 본공고 + 사전규격 동시 호출 중 (키워드: ${DEFAULT_SEARCH_KEYWORDS.join(', ')})...`);
+        const [freshBids, freshPreSpecs] = await Promise.all([
+          fetchKonepsBids({ keywords: DEFAULT_SEARCH_KEYWORDS }),
+          fetchKonepsPreSpecs({ keywords: DEFAULT_SEARCH_KEYWORDS })
+        ]);
+        freshBidsCount = (freshBids || []).length;
+        freshPreSpecsCount = (freshPreSpecs || []).length;
+        if (freshBidsCount > 0 || freshPreSpecsCount > 0) {
+          merged = mergeLiveBidRecords(loadLiveBids(), freshBids || [], freshPreSpecs || []);
+        }
+      }
+
+      await enrichBidsWithQualifications(merged, { concurrency: 3, delayMs: 350 });
+      saveLiveBids(merged);
+      cachedLiveBids = merged;
+      lastLiveFetchTime = Date.now();
+      liveDataVersion += 1;
+      console.log(`✅ [${sourceLabel}] 조달청 OpenAPI 갱신 완료: 본공고 ${freshBidsCount}건, 사전규격 ${freshPreSpecsCount}건 (누적 ${merged.length}건, v${liveDataVersion})`);
+      return merged;
+    } catch (err) {
+      console.error(`[${sourceLabel}] OpenAPI 갱신 오류:`, err.message);
+      return cachedLiveBids || filterValidLiveBids(loadLiveBids());
+    } finally {
+      if (inFlightRealtimePromise === promise) {
+        inFlightRealtimePromise = null;
+        inFlightIncludesApiFetch = false;
+      }
+    }
+  })();
+
+  inFlightRealtimePromise = promise;
+  inFlightIncludesApiFetch = includeApiFetch;
+  return promise;
+}
+
 async function getLiveBidsRealtime(force = false) {
   if (!cachedLiveBids || cachedLiveBids.length === 0) {
     cachedLiveBids = filterValidLiveBids(loadLiveBids());
@@ -252,68 +301,37 @@ async function getLiveBidsRealtime(force = false) {
     (b.isPreSpec || b.stageType === '사전규격') ? !b.specDocParsed : !b.qualificationFetched
   );
 
-  // 1. 캐시가 유효하고 강제 갱신이 아니며 자격 정보도 모두 채워진 경우 즉시 반환 (0ms)
-  if (!force && !isExpired && !hasMissingQuals && cachedLiveBids && cachedLiveBids.length > 0) {
+  // 1. force=true 인 경우: 동시 호출 시 스킵하지 않고 진행 중인 갱신을 대기하거나 즉시 전체 재수신
+  if (force) {
+    if (inFlightRealtimePromise) {
+      const hadApiFetch = inFlightIncludesApiFetch;
+      await inFlightRealtimePromise;
+      if (hadApiFetch) {
+        return cachedLiveBids || filterValidLiveBids(loadLiveBids());
+      }
+      // 직전 작업이 자격 보강 전용이었다면 전체 API 강제 재수신 이어서 실행
+    }
+    return await runRealtimeRefreshTask({ includeApiFetch: true, sourceLabel: '강제 즉시 갱신' });
+  }
+
+  // 2. 캐시가 유효하고 강제 갱신이 아니며 자격 정보도 모두 채워진 경우 즉시 반환 (0ms)
+  if (!isExpired && !hasMissingQuals && cachedLiveBids && cachedLiveBids.length > 0) {
     return cachedLiveBids;
   }
 
-  // 2. 강제 갱신이 아니고 이미 캐시가 있는 경우: 즉시 캐시 반환 후 백그라운드 비동기 갱신 + 자격 보강
-  if (!force && cachedLiveBids && cachedLiveBids.length > 0) {
-    if (!isFetchingRealtime) {
-      isFetchingRealtime = true;
-      (async () => {
-        try {
-          let merged = cachedLiveBids;
-          if (isExpired) {
-            const [freshBids, freshPreSpecs] = await Promise.all([
-              fetchKonepsBids({ keywords: DEFAULT_SEARCH_KEYWORDS }),
-              fetchKonepsPreSpecs({ keywords: DEFAULT_SEARCH_KEYWORDS })
-            ]);
-            if ((freshBids && freshBids.length > 0) || (freshPreSpecs && freshPreSpecs.length > 0)) {
-              merged = mergeLiveBidRecords(loadLiveBids(), freshBids || [], freshPreSpecs || []);
-            }
-          }
-          await enrichBidsWithQualifications(merged, { concurrency: 3, delayMs: 350 });
-          saveLiveBids(merged);
-          cachedLiveBids = merged;
-          lastLiveFetchTime = Date.now();
-          console.log(`✅ [백그라운드 비동기] 조달청 OpenAPI 본공고·사전규격·입찰자격 갱신 완료: 누적 ${merged.length}건`);
-        } catch (err) {
-          console.error('백그라운드 OpenAPI 갱신 오류:', err.message);
-        } finally {
-          isFetchingRealtime = false;
-        }
-      })();
+  // 3. 강제 갱신이 아니고 이미 캐시가 있는 경우: 즉시 캐시 반환 후 백그라운드 비동기 갱신 + 자격 보강 (프론트는 isRefreshing 플래그로 자동 재조회)
+  if (cachedLiveBids && cachedLiveBids.length > 0) {
+    if (!inFlightRealtimePromise) {
+      runRealtimeRefreshTask({ includeApiFetch: isExpired, sourceLabel: '백그라운드 비동기' });
     }
     return cachedLiveBids;
   }
 
-  // 3. force=true 인 경우 실시간 동기 호출 (본공고 + 사전규격 동시 수집) + 공식 입찰자격 일괄 보강
-  if (!isFetchingRealtime) {
-    isFetchingRealtime = true;
-    try {
-      console.log(`🌐 조달청 OpenAPI 실시간 본공고 + 사전규격 동시 호출 중 (키워드: ${DEFAULT_SEARCH_KEYWORDS.join(', ')})...`);
-      const [freshBids, freshPreSpecs] = await Promise.all([
-        fetchKonepsBids({ keywords: DEFAULT_SEARCH_KEYWORDS }),
-        fetchKonepsPreSpecs({ keywords: DEFAULT_SEARCH_KEYWORDS })
-      ]);
-      const merged = ((freshBids && freshBids.length > 0) || (freshPreSpecs && freshPreSpecs.length > 0))
-        ? mergeLiveBidRecords(loadLiveBids(), freshBids || [], freshPreSpecs || [])
-        : filterValidLiveBids(loadLiveBids());
-      await enrichBidsWithQualifications(merged, { concurrency: 3, delayMs: 350 });
-      saveLiveBids(merged);
-      cachedLiveBids = merged;
-      lastLiveFetchTime = Date.now();
-      console.log(`✅ 조달청 OpenAPI 실시간 수신 완료: 본공고 ${(freshBids || []).length}건, 사전규격 ${(freshPreSpecs || []).length}건 (누적 ${merged.length}건)`);
-      return merged;
-    } catch (err) {
-      console.error('실시간 OpenAPI 호출 실패, 보관된 데이터 폴백 사용:', err.message);
-    } finally {
-      isFetchingRealtime = false;
-    }
+  // 4. 캐시가 완전히 비어있는 최초 호출: 동기 대기 후 반환
+  if (inFlightRealtimePromise) {
+    return await inFlightRealtimePromise;
   }
-
-  return cachedLiveBids || filterValidLiveBids(loadLiveBids());
+  return await runRealtimeRefreshTask({ includeApiFetch: true, sourceLabel: '초기 동기 수신' });
 }
 
 function getLocalIpv4List() {
@@ -355,9 +373,12 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // API 라우팅
+  // API 라우팅 (항상 최신 응답 보장을 위해 캐시 금지 헤더 명시)
   if (pathname.startsWith('/api/')) {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
 
     // 1. GET /api/info
     if (pathname === '/api/info' && method === 'GET') {
@@ -479,8 +500,8 @@ const server = http.createServer(async (req, res) => {
 
         const crossMatch = findCrossMatch(b, projects, recFamilies);
         const derivedKws = Array.from(new Set([
-          ...(Array.isArray(b.searchKeywords) ? b.searchKeywords : []),
-          ...DEFAULT_SEARCH_KEYWORDS.filter(kw => isValidKeywordMatch(b.bidNtceNm || '', kw) && (b.bidNtceNm || '').toLowerCase().includes(kw.toLowerCase()))
+          ...(Array.isArray(b.searchKeywords) ? b.searchKeywords.filter(kw => isValidKeywordMatch(b.bidNtceNm || '', kw)) : []),
+          ...DEFAULT_SEARCH_KEYWORDS.filter(kw => (b.bidNtceNm || '').toLowerCase().includes(kw.toLowerCase()) && isValidKeywordMatch(b.bidNtceNm || '', kw))
         ]));
         const prtcptPsblRgns = Array.isArray(b.prtcptPsblRgns) ? b.prtcptPsblRgns : [];
         const licenseLimits = Array.isArray(b.licenseLimits) ? b.licenseLimits : [];
@@ -625,7 +646,10 @@ const server = http.createServer(async (req, res) => {
           eligibilitySummary,
           companyLicenses: COMPANY_LICENSES,
           companyDirectProducts: COMPANY_DIRECT_PRODUCTS,
-          lastUpdated: new Date(lastLiveFetchTime || Date.now()).toISOString(),
+          lastUpdated: lastLiveFetchTime ? new Date(lastLiveFetchTime).toISOString() : null,
+          isRefreshing: Boolean(inFlightRealtimePromise),
+          isStale: Boolean(inFlightRealtimePromise) || ((Date.now() - lastLiveFetchTime) > LIVE_CACHE_TTL_MS),
+          dataVersion: liveDataVersion,
           isLiveRealtime: true
         },
         data: bids
@@ -645,6 +669,10 @@ const server = http.createServer(async (req, res) => {
             res.writeHead(400);
             res.end(JSON.stringify({ success: false, message: '공공데이터포털 일반 인증키(serviceKey)가 필요합니다.' }));
             return;
+          }
+
+          if (inFlightRealtimePromise) {
+            await inFlightRealtimePromise;
           }
 
           const [fetched, fetchedPreSpecs] = await Promise.all([
@@ -670,6 +698,7 @@ const server = http.createServer(async (req, res) => {
           saveLiveBids(merged);
           cachedLiveBids = merged;
           lastLiveFetchTime = Date.now();
+          liveDataVersion += 1;
 
           res.writeHead(200);
           res.end(JSON.stringify({
@@ -991,32 +1020,69 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // 정적 파일 서빙
-  let filePath = path.join(PUBLIC_DIR, pathname === '/' ? 'index.html' : pathname);
-  const ext = path.extname(filePath).toLowerCase();
-  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+  // 정적 파일 서빙 (확장자별 Cache-Control + ETag 재검증 지원)
+  const safeRelPath = path.normalize(pathname === '/' ? 'index.html' : pathname).replace(/^(\.\.[\/\\])+/, '');
+  const resolvedPath = path.resolve(PUBLIC_DIR, safeRelPath.replace(/^[\/\\]+/, ''));
+  const filePath = resolvedPath.startsWith(PUBLIC_DIR) ? resolvedPath : path.join(PUBLIC_DIR, 'index.html');
 
-  fs.readFile(filePath, (err, content) => {
-    if (err) {
-      if (err.code === 'ENOENT') {
-        fs.readFile(path.join(PUBLIC_DIR, 'index.html'), (fErr, fContent) => {
-          if (fErr) {
-            res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-            res.end('404 Not Found');
-          } else {
-            res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-            res.end(fContent);
-          }
+  const serveStaticFile = (targetPath, fallbackOnNotFound = true) => {
+    const targetExt = path.extname(targetPath).toLowerCase();
+    const targetMime = MIME_TYPES[targetExt] || 'application/octet-stream';
+
+    fs.stat(targetPath, (statErr, stats) => {
+      if (statErr || !stats.isFile()) {
+        if (fallbackOnNotFound && (!statErr || statErr.code === 'ENOENT')) {
+          return serveStaticFile(path.join(PUBLIC_DIR, 'index.html'), false);
+        }
+        const statusCode = (statErr && statErr.code === 'ENOENT') ? 404 : 500;
+        res.writeHead(statusCode, {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'no-store'
         });
-      } else {
-        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-        res.end(`서버 오류: ${err.code}`);
+        res.end(statusCode === 404 ? '404 Not Found' : `서버 오류: ${statErr?.code || 'UNKNOWN'}`);
+        return;
       }
-    } else {
-      res.writeHead(200, { 'Content-Type': contentType });
-      res.end(content);
-    }
-  });
+
+      const etag = `W/"${stats.size}-${Math.floor(stats.mtimeMs).toString(16)}"`;
+      const isHtml = targetExt === '.html';
+      const isCodeAsset = targetExt === '.js' || targetExt === '.css' || targetExt === '.json';
+
+      const headers = {
+        'Content-Type': targetMime,
+        'ETag': etag,
+        'Last-Modified': stats.mtime.toUTCString()
+      };
+
+      if (isHtml) {
+        headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
+        headers['Pragma'] = 'no-cache';
+        headers['Expires'] = '0';
+      } else if (isCodeAsset) {
+        // 배포 즉시 최신 JS/CSS 반영을 위해 매 요청 ETag 재검증 (변경 없을 시 304 반환)
+        headers['Cache-Control'] = 'no-cache, must-revalidate';
+      } else {
+        headers['Cache-Control'] = 'public, max-age=86400';
+      }
+
+      if (!isHtml && req.headers['if-none-match'] === etag) {
+        res.writeHead(304, headers);
+        res.end();
+        return;
+      }
+
+      fs.readFile(targetPath, (readErr, content) => {
+        if (readErr) {
+          res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+          res.end(`서버 오류: ${readErr.code}`);
+          return;
+        }
+        res.writeHead(200, headers);
+        res.end(content);
+      });
+    });
+  };
+
+  serveStaticFile(filePath, true);
 });
 
 server.listen(PORT, '0.0.0.0', () => {
